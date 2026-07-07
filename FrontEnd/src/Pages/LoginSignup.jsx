@@ -81,36 +81,36 @@ const LoginSignup = () => {
       alert("Please enter email and password");
       return;
     }
-
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/login`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-        }),
-      }
-    );
-
-    const data = await res.json();
-
-    if (data.success) {
-      localStorage.setItem("auth-token", data.token);
-
-      // ✅ SAVE USER INFO
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          name: data.name || "User",
-          email: formData.email,
-        })
+    try {
+      const res = await fetch(
+        `${import.meta.env.VITE_API_BACKEND_URL}/login`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+          }),
+        }
       );
 
-      window.location.replace("/");
-    } else {
-      alert("Invalid credentials");
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem("auth-token", data.token);
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            name: data.name || "User",
+            email: formData.email,
+          })
+        );
+        window.location.replace("/");
+      } else {
+        alert(data.message || data.errors || "Invalid credentials");
+      }
+    } catch {
+      alert("Unable to connect to the server. Please try again.");
     }
   };
 
@@ -133,29 +133,30 @@ const LoginSignup = () => {
       return;
     }
 
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/signup`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
-      }
-    );
-
-    const data = await res.json();
-
-    if (data.success) {
-      localStorage.setItem("auth-token", data.token);
-
-      // ✅ SAVE USER INFO
-      localStorage.setItem(
-        "user",
-        JSON.stringify({ name: data.name || name, email: data.email || email })
+    try {
+      const res = await fetch(
+        `${import.meta.env.VITE_API_BACKEND_URL}/signup`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password }),
+        }
       );
 
-      window.location.replace("/");
-    } else {
-      alert(data.message || "Signup failed");
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem("auth-token", data.token);
+        localStorage.setItem(
+          "user",
+          JSON.stringify({ name: data.name || name, email: data.email || email })
+        );
+        window.location.replace("/");
+      } else {
+        alert(data.message || data.errors || "Signup failed");
+      }
+    } catch {
+      alert("Unable to connect to the server. Please try again.");
     }
   };
 
