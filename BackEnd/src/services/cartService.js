@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Product = require("../models/Product");
 
 const MAX_QTY_PER_PRODUCT = 10;
 
@@ -14,6 +15,18 @@ const normalizeItemId = (itemId) => {
 
 const addToCart = async (userId, itemId) => {
   const safeId = normalizeItemId(itemId);
+  const product = await Product.findOne({ id: Number(safeId) }).select("stock available").lean();
+  if (!product || product.available === false) {
+    const err = new Error("Product is unavailable");
+    err.status = 404;
+    throw err;
+  }
+  const stock = Number(product.stock);
+  if (Number.isFinite(stock) && stock <= 0) {
+    const err = new Error("Product is out of stock");
+    err.status = 409;
+    throw err;
+  }
   const user = await User.findById(userId);
   if (!user) {
     const err = new Error("User not found");
@@ -26,7 +39,8 @@ const addToCart = async (userId, itemId) => {
   }
 
   const currentQty = Number(user.cartData[safeId]) || 0;
-  user.cartData[safeId] = Math.min(currentQty + 1, MAX_QTY_PER_PRODUCT);
+  const stockLimit = Number.isFinite(stock) ? Math.max(0, stock) : MAX_QTY_PER_PRODUCT;
+  user.cartData[safeId] = Math.min(currentQty + 1, stockLimit, MAX_QTY_PER_PRODUCT);
   user.markModified("cartData");
   await user.save();
   return "Added";
