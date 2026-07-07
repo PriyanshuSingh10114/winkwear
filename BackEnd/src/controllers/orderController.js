@@ -8,6 +8,12 @@ const placeOrder = async (req, res, next) => {
       orderId,
     });
   } catch (error) {
+    if (error.status) {
+      return res.status(error.status).json({
+        success: false,
+        message: error.message,
+      });
+    }
     if (error.message.includes("Invalid")) {
       return res.status(400).json({
         success: false,

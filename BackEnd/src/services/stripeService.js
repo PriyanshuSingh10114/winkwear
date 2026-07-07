@@ -36,6 +36,16 @@ const createCheckoutSession = async (userId, payload = {}) => {
     const qty = Math.min(Math.max(Math.floor(Number(item.quantity) || 1), 1), 10);
     const dbProduct = dbProductMap.get(pId);
 
+    if (dbProduct) {
+      if (dbProduct.available === false) {
+        throw new Error(`Product #${pId} is unavailable`);
+      }
+      const stock = Number(dbProduct.stock);
+      if (Number.isFinite(stock) && stock < qty) {
+        throw new Error(`Insufficient stock for product #${pId}`);
+      }
+    }
+
     const productName = dbProduct ? dbProduct.name : (item.name || `Fashion Item #${pId}`);
     const unitPrice = dbProduct ? Number(dbProduct.new_price) : Number(item.price);
     const productImage = dbProduct ? (dbProduct.images || dbProduct.image || "") : (item.image || "");
