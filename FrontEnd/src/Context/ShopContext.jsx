@@ -15,7 +15,13 @@ const loadSavedCart = () => {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+
+    return Object.fromEntries(
+      Object.entries(parsed)
+        .filter(([id, qty]) => /^\d+$/.test(id) && Number.isInteger(Number(qty)) && Number(qty) > 0)
+        .map(([id, qty]) => [id, Math.min(Number(qty), MAX_QTY_PER_PRODUCT)])
+    );
   } catch {
     return {};
   }
@@ -34,17 +40,13 @@ const isFriday = () => new Date().getDay() === 5;
 
 /* ================= HELPERS ================= */
 const mergeProducts = (local, remote = []) => {
-  const seen = new Set();
-  const merged = [];
-
+  const merged = new Map();
   [...local, ...remote].forEach((product) => {
-    if (product?.id && !seen.has(product.id)) {
-      merged.push(product);
-      seen.add(product.id);
+    if (product?.id !== undefined && product?.id !== null) {
+      merged.set(String(product.id), product);
     }
   });
-
-  return merged;
+  return [...merged.values()];
 };
 
 /* ================= CONTEXT PROVIDER ================= */
@@ -79,11 +81,24 @@ const ShopContextProvider = ({ children }) => {
   /* ================= FETCH PRODUCTS ================= */
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_BACKEND_URL}/allproducts`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
+        return res.json();
+      })
       .then((data) => {
         const merged = mergeProducts(all_product_local, Array.isArray(data) ? data : []);
         setAll_Product(merged);
         setCartItems((prev) => ({ ...buildInitialCart(merged), ...prev }));
+        setCartItems((prev) => {
+          const normalized = {};
+          Object.entries(prev).forEach(([id, qty]) => {
+            const product = merged.find((item) => String(item.id) === String(id));
+            const stock = Number(product?.stock);
+            const safeStock = Number.isFinite(stock) && stock >= 0 ? stock : MAX_QTY_PER_PRODUCT;
+            normalized[id] = Math.min(Number(qty) || 0, safeStock, MAX_QTY_PER_PRODUCT);
+          });
+          return normalized;
+        });
       })
       .catch(() => {
         setAll_Product(all_product_local);
@@ -105,17 +120,25 @@ const addToCart = (id, qty = 1) => {
   return;
 }
 
+  const quantity = Math.max(1, Math.floor(Number(qty) || 1));
+  const product = all_product.find((item) => String(item.id) === String(id));
+  const stock = Number(product?.stock);
+  const safeStock = Number.isFinite(stock) && stock >= 0 ? stock : MAX_QTY_PER_PRODUCT;
+
   setCartItems((prev) => ({
     ...prev,
-    [id]: Math.min((prev[id] || 0) + qty, MAX_QTY_PER_PRODUCT),
+    [id]: Math.min((Number(prev[id]) || 0) + quantity, safeStock, MAX_QTY_PER_PRODUCT),
   }));
-  trackEvent("product_added_to_cart", { product_id: id, quantity: qty });
+  trackEvent("product_added_to_cart", { product_id: id, quantity });
 };
 
   const incrementQuantity = (id) => {
+    const product = all_product.find((item) => String(item.id) === String(id));
+    const stock = Number(product?.stock);
+    const safeStock = Number.isFinite(stock) && stock >= 0 ? stock : MAX_QTY_PER_PRODUCT;
     setCartItems((prev) => ({
       ...prev,
-      [id]: Math.min((prev[id] || 0) + 1, MAX_QTY_PER_PRODUCT),
+      [id]: Math.min((Number(prev[id]) || 0) + 1, safeStock, MAX_QTY_PER_PRODUCT),
     }));
   };
 
