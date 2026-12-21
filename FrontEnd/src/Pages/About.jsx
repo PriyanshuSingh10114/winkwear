@@ -47,6 +47,14 @@ const TeamMemberCard = ({ member }) => {
             : "Profile biography pending confirmation."}
         </p>
 
+        {Array.isArray(member.highlights) && member.highlights.length > 0 && (
+          <ul className="team-card-highlights" aria-label={`Focus areas for ${member.name}`}>
+            {member.highlights.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+        )}
+
         {hasLinks && (
           <div className="team-card-links" aria-label={`Social links for ${member.name}`}>
             {member.github && (
