@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const compression = require("compression");
 const helmet = require("helmet");
+const mongoose = require("mongoose");
 const { rateLimit } = require("express-rate-limit");
 const env = require("./config/env");
 
@@ -57,15 +58,19 @@ app.use((req, res, next) => {
 /* ================= CORS ================= */
 const allowedOrigins = new Set(
   [
+    env.FRONTEND_URL,
     env.VITE_API_FRONTEND_URL,
     env.CLIENT_URL,
     env.ADMIN_URL,
+    ...env.CORS_ORIGINS,
     "https://winkandwear.com",
     "https://www.winkandwear.com",
     ...(env.IS_PRODUCTION
       ? []
       : ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000"]),
-  ].filter(Boolean)
+  ]
+    .filter(Boolean)
+    .map((o) => String(o).replace(/\/+$/, ""))
 );
 
 app.use(
@@ -181,8 +186,15 @@ app.get("/sitemap.xml", seoController.getSitemap);
 app.get("/robots.txt", seoController.getRobots);
 app.get("/", (_, res) => res.send("Express App is Running"));
 app.get("/health", (_, res) =>
-  res.json({ success: true, message: "Backend is running" })
+  res.json({ success: true, status: "ok", message: "Backend is running" })
 );
+app.get("/ready", (_, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  return res.status(ready ? 200 : 503).json({
+    success: ready,
+    status: ready ? "ready" : "not_ready",
+  });
+});
 
 /* ================= 404 HANDLER ================= */
 app.use((req, res) => {

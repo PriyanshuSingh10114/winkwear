@@ -16,5 +16,16 @@ const connectDB = async () => {
   }
 };
 
-module.exports = connectDB;
+const disconnectDB = async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.connection.close(false);
+    console.log("🛑 MongoDB connection closed gracefully");
+  }
+};
 
+const isDBReady = () => mongoose.connection.readyState === 1;
+
+connectDB.disconnectDB = disconnectDB;
+connectDB.isDBReady = isDBReady;
+
+module.exports = connectDB;

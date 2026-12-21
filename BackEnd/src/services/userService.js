@@ -20,7 +20,7 @@ const createHttpError = (status, message) => {
 
 const generateToken = (user) => {
   return jwt.sign({ user: { id: user._id } }, env.JWT_SECRET, {
-    expiresIn: "7d",
+    expiresIn: env.JWT_EXPIRES_IN || "7d",
   });
 };
 

@@ -5,8 +5,15 @@ const mongoose = require("mongoose");
 const Product = require("../src/models/Product");
 
 const isDryRun = process.argv.includes("--dry-run");
+const confirmProdSeed = process.argv.includes("--confirm-production-seed");
 
 async function runSeed() {
+  if (!isDryRun && String(process.env.NODE_ENV || "").toLowerCase() === "production" && !confirmProdSeed) {
+    console.error(
+      "Refusing live database seed in NODE_ENV=production. Use --dry-run or pass --confirm-production-seed explicitly."
+    );
+    process.exit(1);
+  }
   console.log("==================================================");
   console.log("       WINK & WEAR — PRODUCT CATALOG SEEDER       ");
   console.log("==================================================");
