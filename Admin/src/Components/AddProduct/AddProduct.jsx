@@ -1,6 +1,8 @@
 import './AddProduct.css'
 import upload_area from '../../Assets/upload_area.svg'
 import { useState } from 'react';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
 const AddProduct = () => {
 
     const [image, setImage] = useState(false);
@@ -28,26 +30,29 @@ const AddProduct = () => {
         let formData=new FormData();
         formData.append('product', image);
 
-        await fetch('http://localhost:4000/uploads',{
+        const headers = { Accept: 'application/json' };
+        const adminToken = sessionStorage.getItem('auth-token') || localStorage.getItem('auth-token');
+        const adminKey = sessionStorage.getItem('admin-api-key') || localStorage.getItem('admin-api-key');
+        if (adminToken) headers['auth-token'] = adminToken;
+        if (adminKey) headers['x-admin-api-key'] = adminKey;
+
+        await fetch(`${API_BASE_URL}/api/products/upload`,{
             method: 'POST',
-            headers:{
-                Accept:'application/json',
-            },
+            headers,
             body: formData
         }).then((resp)=>resp.json()).then((data)=>{responseData=data});
 
-        if(responseData.success){
+        if(responseData?.success){
             product.images=responseData.imageUrl;
-            console.log(product);
-            await fetch('http://localhost:4000/addproduct',{
+            await fetch(`${API_BASE_URL}/addproduct`,{
                 method: 'POST',
                 headers: {
-                    'Accept': 'application/json',
+                    ...headers,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(product)
             }).then((resp)=>resp.json()).then((data)=>{
-                data.success ? alert('Product Added Successfully') : alert('Something went wrong');
+                data.success ? alert('Product Added Successfully') : alert(data.message || 'Something went wrong');
             })
         }
     }

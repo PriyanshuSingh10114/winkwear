@@ -7,7 +7,6 @@ import SEO from "../Components/SEO/SEO";
 import CategoryHero from "../Components/CategoryHero/CategoryHero";
 import { PAGE_SEO, SITE_URL } from "../config/seoConfig";
 import { createProductSlug } from "../utils/slugify";
-import { Link } from "react-router-dom";
 
 const Products = () => {
   const { all_product } = useContext(ShopContext);

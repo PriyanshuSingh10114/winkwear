@@ -123,6 +123,11 @@ const LoginSignup = () => {
       return;
     }
 
+    if (password.length < 8) {
+      alert("Password must be at least 8 characters long");
+      return;
+    }
+
     if (password !== confirmPassword) {
       alert("Passwords do not match");
       return;
@@ -145,12 +150,12 @@ const LoginSignup = () => {
       // ✅ SAVE USER INFO
       localStorage.setItem(
         "user",
-        JSON.stringify({ name, email })
+        JSON.stringify({ name: data.name || name, email: data.email || email })
       );
 
       window.location.replace("/");
     } else {
-      alert("Signup failed");
+      alert(data.message || "Signup failed");
     }
   };
 

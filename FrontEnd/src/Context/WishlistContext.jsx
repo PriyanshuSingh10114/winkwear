@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import { trackEvent } from "../utils/analytics";
 
 export const WishlistContext = createContext(null);
 
@@ -26,6 +27,10 @@ export const WishlistContextProvider = ({ children }) => {
       if (exists) {
         return prev.filter((item) => item.id !== product.id);
       } else {
+        trackEvent("product_added_to_wishlist", {
+          product_id: product.id,
+          category: product.category || "",
+        });
         return [...prev, product];
       }
     });

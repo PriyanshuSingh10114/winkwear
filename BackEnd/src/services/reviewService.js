@@ -2,23 +2,40 @@ const Review = require("../models/Review");
 const User = require("../models/User");
 
 const addReview = async (userId, productId, rating, comment) => {
+  const numProductId = Number(productId);
+  const numRating = Number(rating);
+  const cleanComment = String(comment || "").trim();
+
+  if (!Number.isInteger(numProductId) || numProductId <= 0) {
+    return false;
+  }
+  if (!Number.isFinite(numRating) || numRating < 1 || numRating > 5) {
+    return false;
+  }
+  if (!cleanComment || cleanComment.length > 2000) {
+    return false;
+  }
+
   const existing = await Review.findOne({
-    productId,
+    productId: numProductId,
     userId,
-  });
+  }).lean();
 
   if (existing) {
     return false;
   }
 
-  const user = await User.findById(userId);
+  const user = await User.findById(userId).select("name").lean();
+  if (!user) {
+    return false;
+  }
 
   const review = new Review({
-    productId,
-    rating,
-    comment,
+    productId: numProductId,
+    rating: Math.round(numRating),
+    comment: cleanComment,
     userId,
-    userName: user.name,
+    userName: user.name || "Customer",
   });
 
   await review.save();
@@ -26,17 +43,19 @@ const addReview = async (userId, productId, rating, comment) => {
 };
 
 const getReviewsByProduct = async (productId) => {
-  return await Review.find({
-    productId: Number(productId),
-  })
+  const numProductId = Number(productId);
+  if (!Number.isFinite(numProductId)) return [];
+  return await Review.find({ productId: numProductId })
     .sort({ date: -1 })
-    .select("productId userId userName rating comment date")
+    .select("productId userName rating comment date")
     .lean();
 };
 
 const getRatingByProduct = async (productId) => {
+  const numProductId = Number(productId);
+  if (!Number.isFinite(numProductId)) return { avgRating: 0, count: 0 };
   const result = await Review.aggregate([
-    { $match: { productId: Number(productId) } },
+    { $match: { productId: numProductId } },
     {
       $group: {
         _id: "$productId",
@@ -54,4 +73,3 @@ module.exports = {
   getReviewsByProduct,
   getRatingByProduct,
 };
-

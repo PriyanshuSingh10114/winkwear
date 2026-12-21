@@ -1,0 +1,259 @@
+.b2b-page {
+  max-width: 1120px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
+  color: var(--color-text-secondary);
+}
+
+.b2b-hero {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 40px;
+}
+
+.b2b-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.b2b-hero h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0 0 14px;
+}
+
+.b2b-lead {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.b2b-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.b2b-pillar-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.b2b-pillar-card svg {
+  font-size: 24px;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.b2b-pillar-card h2 {
+  font-size: 18px;
+  color: var(--color-text-main);
+  margin: 0 0 8px;
+}
+
+.b2b-pillar-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.b2b-form-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.b2b-form-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.b2b-form-header svg {
+  color: var(--color-gold);
+  font-size: 22px;
+}
+
+.b2b-form-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--color-text-main);
+}
+
+.b2b-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.b2b-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.b2b-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.b2b-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.b2b-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.b2b-field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.b2b-field input,
+.b2b-field select,
+.b2b-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.b2b-field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.b2b-field input:focus-visible,
+.b2b-field select:focus-visible,
+.b2b-field textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 1px;
+  border-color: var(--color-gold);
+}
+
+.b2b-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(230, 57, 70, 0.12);
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  color: #e63946;
+  font-size: 14px;
+}
+
+.b2b-submit-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-gold);
+  color: #0d0d0d;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.b2b-submit-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.b2b-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.b2b-confirmation {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.b2b-confirmation svg {
+  font-size: 42px;
+  color: #2ecc71;
+  margin-bottom: 12px;
+}
+
+.b2b-confirmation h3 {
+  font-size: 22px;
+  color: var(--color-text-main);
+  margin: 0 0 8px;
+}
+
+.b2b-confirmation p {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 0 0 12px;
+}
+
+.b2b-ref {
+  font-size: 14px;
+  color: var(--color-gold);
+}
+
+.b2b-confirmation .b2b-submit-btn {
+  align-self: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .b2b-pillars,
+  .b2b-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .b2b-page {
+    margin: 24px auto;
+    padding: 0 14px 48px;
+  }
+
+  .b2b-pillars,
+  .b2b-grid-2,
+  .b2b-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .b2b-form-card {
+    padding: 20px 16px;
+  }
+
+  .b2b-submit-btn {
+    width: 100%;
+  }
+}

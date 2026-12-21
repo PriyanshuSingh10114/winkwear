@@ -102,7 +102,7 @@ html, body {
   padding: 0;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-bg-primary);
   color: var(--color-text-main);
   font-family: var(--font-primary);

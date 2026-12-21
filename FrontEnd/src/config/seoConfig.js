@@ -3,7 +3,7 @@
  * Domain: https://winkandwear.com
  */
 
-export const SITE_URL = import.meta.env.VITE_API_FRONTEND_URL || "https://winkandwear.com";
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://winkandwear.com").replace(/\/+$/, "");
 
 export const DEFAULT_SEO = {
   title: "Wink & Wear | Online Fashion Store for Men, Women & Kids",
@@ -59,6 +59,11 @@ export const PAGE_SEO = {
     title: "Return & Exchange Policy | Wink & Wear",
     description: "Learn about hassle-free returns, exchanges, and refund policies at Wink & Wear.",
     canonical: "/return-exchange",
+  },
+  businessEnquiries: {
+    title: "Bulk Orders & Business Partnerships | Wink & Wear",
+    description: "Submit wholesale, bulk purchasing, corporate gifting, or partnership enquiries directly to Wink & Wear.",
+    canonical: "/business-enquiries",
   },
 };
 

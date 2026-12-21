@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react';
 import './ListProduct.css';
 import crossIcon from '../../Assets/cross_icon.png';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
 const ListProduct = () => {
   const [allProducts, setAllProducts] = useState([]);
 
   const fetchProducts = async () => {
-    const res = await fetch('http://localhost:4000/allproducts');
+    const res = await fetch(`${API_BASE_URL}/allproducts`);
     const data = await res.json();
-    setAllProducts(data);
+    setAllProducts(Array.isArray(data) ? data : []);
   };
 
   useEffect(() => {
@@ -16,11 +18,15 @@ const ListProduct = () => {
   }, []);
 
   const removeProduct = async (id) => {
-    await fetch('http://localhost:4000/removeproduct', {
+    const headers = { 'Content-Type': 'application/json' };
+    const adminToken = sessionStorage.getItem('auth-token') || localStorage.getItem('auth-token');
+    const adminKey = sessionStorage.getItem('admin-api-key') || localStorage.getItem('admin-api-key');
+    if (adminToken) headers['auth-token'] = adminToken;
+    if (adminKey) headers['x-admin-api-key'] = adminKey;
+
+    await fetch(`${API_BASE_URL}/removeproduct`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body: JSON.stringify({ id }),
     });
     fetchProducts();

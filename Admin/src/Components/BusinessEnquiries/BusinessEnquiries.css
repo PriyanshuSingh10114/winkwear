@@ -1,0 +1,76 @@
+.admin-b2b {
+  flex: 1;
+  padding: 24px;
+  min-width: 0;
+}
+
+.admin-b2b-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-b2b-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.admin-b2b-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-b2b-controls select,
+.admin-b2b-controls button,
+.admin-b2b-table select {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-b2b-msg {
+  color: #4b5563;
+}
+
+.admin-b2b-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.admin-b2b-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.admin-b2b-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.admin-b2b-table th,
+.admin-b2b-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.admin-b2b-req {
+  max-width: 280px;
+  white-space: pre-wrap;
+}

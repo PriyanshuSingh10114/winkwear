@@ -11,7 +11,7 @@ const Footer = () => {
     <footer className="footer" role="contentinfo">
       <Link to="/" className="footer-logo" aria-label="Wink & Wear Homepage">
         <img src={logo} alt="Wink & Wear Footer Logo" width="48" height="48" loading="lazy" />
-        <p>Wιɳƙ&Wҽαɾ</p>
+        <p aria-hidden="true">Wιɳƙ&Wҽαɾ</p>
       </Link>
 
       <ul className="footer-links" aria-label="Footer Navigation">
@@ -32,6 +32,9 @@ const Footer = () => {
         </li>
         <li>
           <Link className="nav-link" to="/contact">Contact Support</Link>
+        </li>
+        <li>
+          <Link className="nav-link" to="/business-enquiries">Bulk Orders &amp; B2B</Link>
         </li>
         <li>
           <Link className="nav-link" to="/privacy-policy">Privacy Policy</Link>

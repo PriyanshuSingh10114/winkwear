@@ -8,7 +8,8 @@ import { formatPrice } from "../../utils/formatPrice";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Item from "../Item/Item";
-import { FaHeart, FaRegHeart, FaRulerHorizontal, FaTimes, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaHeart, FaRegHeart, FaRulerHorizontal, FaTimes, FaShareAlt, FaWhatsapp } from "react-icons/fa";
+import { trackEvent } from "../../utils/analytics";
 
 const sizes = ["S", "M", "L", "XL", "XXL"];
 const MAX_QTY_PER_PRODUCT = 10;
@@ -16,7 +17,7 @@ const MAX_QTY_PER_PRODUCT = 10;
 const ProductDisplay = ({ product }) => {
   const navigate = useNavigate();
 
-  const { addToCart, getTotalCartItems, all_product } = useContext(ShopContext);
+  const { addToCart, all_product } = useContext(ShopContext);
   const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
 
   const [selectedSize, setSelectedSize] = useState("");
@@ -387,6 +388,43 @@ const ProductDisplay = ({ product }) => {
             <p className="productdisplay-right-category">
               <span>Occasion:</span> {product.occasion}
             </p>
+            <p className="productdisplay-right-category">
+              <span>Returns:</span> 7-day return &amp; exchange for unused items with tags intact.
+            </p>
+            <div className="pd-share-row">
+              <button
+                type="button"
+                className="pd-share-btn"
+                onClick={async () => {
+                  const shareUrl = window.location.href;
+                  const shareText = `Check out ${product.name} at Wink & Wear`;
+                  trackEvent("product_shared", { product_id: product.id, method: navigator.share ? "native" : "clipboard" });
+                  if (navigator.share) {
+                    try {
+                      await navigator.share({ title: product.name, text: shareText, url: shareUrl });
+                    } catch {
+                      // User cancelled native share
+                    }
+                  } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(shareUrl);
+                    alert("Product link copied to clipboard!");
+                  }
+                }}
+                aria-label="Share this product"
+              >
+                <FaShareAlt aria-hidden="true" /> Share
+              </button>
+              <a
+                className="pd-share-btn whatsapp"
+                href={`https://wa.me/?text=${encodeURIComponent(`Check out ${product.name} on Wink & Wear: ${window.location.href}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("product_shared", { product_id: product.id, method: "whatsapp" })}
+                aria-label="Share on WhatsApp"
+              >
+                <FaWhatsapp aria-hidden="true" /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </div>

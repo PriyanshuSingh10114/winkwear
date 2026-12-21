@@ -1,21 +1,13 @@
 const axios = require("axios");
-const https = require("https");
-
-const agent = new https.Agent({
-  rejectUnauthorized: false,
-});
 
 const getPincodeDetails = async (pincode) => {
   try {
     const res = await axios.get(
-      `https://api.postalpincode.in/pincode/${pincode}`,
-      {
-        httpsAgent: agent,
-      }
+      `https://api.postalpincode.in/pincode/${encodeURIComponent(pincode)}`,
+      { timeout: 5000 }
     );
 
     const postOffice = res.data?.[0]?.PostOffice?.[0];
-
     if (!postOffice) return null;
 
     return {
@@ -24,7 +16,7 @@ const getPincodeDetails = async (pincode) => {
       country: postOffice.Country,
     };
   } catch (error) {
-    console.error(error.message);
+    console.error("Pincode lookup error:", error.message);
     return null;
   }
 };

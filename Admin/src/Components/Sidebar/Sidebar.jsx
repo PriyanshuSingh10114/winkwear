@@ -19,6 +19,13 @@ const Sidebar = () => {
           <p>Product List</p>
         </div>
       </Link>
+
+      <Link to="/businessenquiries" className="sidebar-link">
+        <div className="sidebar-item">
+          <img src={listProductIcon} alt="Business Enquiries" />
+          <p>B2B Enquiries</p>
+        </div>
+      </Link>
     </aside>
   );
 };

@@ -343,8 +343,8 @@
 @media (max-width: 600px) {
 
     .chatbot-container {
-        bottom: 14px;
-        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        right: 12px;
     }
 
     /* Floating icon smaller */
@@ -353,13 +353,13 @@
         height: 52px;
     }
 
-    /* Compact chat window (PC-style) */
+    /* Compact chat window (viewport-clamped to prevent overflow on 320px screens) */
     .chat-window {
         position: absolute;
         bottom: 68px;
         right: 0;
-        width: 320px;
-        height: 420px;
+        width: min(320px, calc(100vw - 24px));
+        height: min(420px, calc(100dvh - 108px));
         border-radius: 18px;
         box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
     }

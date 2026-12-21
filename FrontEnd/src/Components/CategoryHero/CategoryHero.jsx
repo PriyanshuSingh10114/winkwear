@@ -67,7 +67,7 @@ const CategoryHero = ({ category = "products", subcategory = "", title, intro, c
           {/* Left Column: Details & Subcategories */}
           <div className="cat-hero-left">
             <span className="cat-hero-badge">
-              {category.toUpperCase()} • 2026 COLLECTION
+              {category.toUpperCase()} • 2026 COLLECTION{count ? ` • ${count} STYLES` : ""}
             </span>
 
             <h1 className="cat-hero-title">{title}</h1>

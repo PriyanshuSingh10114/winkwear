@@ -1,6 +1,42 @@
 const Product = require("../models/Product");
 
-const addProduct = async (productData) => {
+const ALLOWED_FIELDS = [
+  "name",
+  "images",
+  "image",
+  "gallery",
+  "category",
+  "gender",
+  "type",
+  "season",
+  "style",
+  "occasion",
+  "description",
+  "new_price",
+  "old_price",
+  "stock",
+  "sizes",
+  "colors",
+  "brand",
+  "sku",
+  "slug",
+  "available",
+];
+
+const addProduct = async (productData = {}) => {
+  if (!productData.name || typeof productData.name !== "string") {
+    const err = new Error("Product name is required.");
+    err.status = 400;
+    throw err;
+  }
+
+  const newPrice = Number(productData.new_price);
+  if (!Number.isFinite(newPrice) || newPrice <= 0) {
+    const err = new Error("Valid positive product price is required.");
+    err.status = 400;
+    throw err;
+  }
+
   const lastProduct = await Product.findOne({})
     .sort({ id: -1 })
     .select("id")
@@ -8,22 +44,49 @@ const addProduct = async (productData) => {
 
   const id = lastProduct && typeof lastProduct.id === "number" ? lastProduct.id + 1 : 1;
 
-  const product = new Product({ id, ...productData });
+  const safeData = {};
+  ALLOWED_FIELDS.forEach((field) => {
+    if (productData[field] !== undefined) {
+      safeData[field] = productData[field];
+    }
+  });
+  safeData.name = productData.name.trim();
+  safeData.new_price = newPrice;
+  if (productData.old_price !== undefined && productData.old_price !== "") {
+    const oldPrice = Number(productData.old_price);
+    if (Number.isFinite(oldPrice) && oldPrice >= 0) {
+      safeData.old_price = oldPrice;
+    }
+  }
+
+  const product = new Product({ id, ...safeData });
   await product.save();
   return product;
 };
 
 const removeProduct = async (id) => {
-  return await Product.findOneAndDelete({ id });
+  const numId = Number(id);
+  if (!Number.isInteger(numId) || numId <= 0) {
+    const err = new Error("Valid product id is required.");
+    err.status = 400;
+    throw err;
+  }
+  return await Product.findOneAndDelete({ id: numId });
 };
 
 const getAllProducts = async (filters = {}) => {
   const query = {};
-  if (filters.category) {
-    query.category = filters.category;
+
+  // Coerce query parameters to primitives to prevent NoSQL operator injection
+  if (typeof filters.category === "string" && filters.category.trim()) {
+    query.category = filters.category.trim();
   }
   if (filters.available !== undefined) {
-    query.available = filters.available;
+    if (filters.available === "true" || filters.available === true) {
+      query.available = true;
+    } else if (filters.available === "false" || filters.available === false) {
+      query.available = false;
+    }
   }
 
   let dbQuery = Product.find(query).lean();
@@ -59,4 +122,3 @@ module.exports = {
   getNewCollection,
   getPopularInWomen,
 };
-

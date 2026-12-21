@@ -44,6 +44,7 @@ const getSitemap = async (req, res, next) => {
       { url: "/contact", priority: "0.5", changefreq: "monthly" },
       { url: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
       { url: "/return-exchange", priority: "0.4", changefreq: "monthly" },
+      { url: "/business-enquiries", priority: "0.6", changefreq: "monthly" },
     ];
 
     staticPages.forEach((page) => {
@@ -91,6 +92,7 @@ Allow: /about
 Allow: /contact
 Allow: /privacy-policy
 Allow: /return-exchange
+Allow: /business-enquiries
 Allow: /product/
 
 # Disallow Private User & Administrative Routes

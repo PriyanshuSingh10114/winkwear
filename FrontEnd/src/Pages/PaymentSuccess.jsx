@@ -4,6 +4,8 @@ import axios from "axios";
 import { ShopContext } from "../Context/ShopContext";
 import { formatPrice } from "../utils/formatPrice";
 import SEO from "../Components/SEO/SEO";
+import CheckoutSteps from "../Components/CheckoutSteps/CheckoutSteps";
+import { trackEvent } from "../utils/analytics";
 import { FaCheckCircle, FaTimesCircle, FaSpinner, FaShoppingBag, FaBoxOpen } from "react-icons/fa";
 import "./CSS/PaymentSuccess.css";
 
@@ -11,7 +13,6 @@ const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const orderId = searchParams.get("order_id");
-  const sessionId = searchParams.get("session_id");
 
   const { clearCart } = useContext(ShopContext);
 
@@ -57,6 +58,11 @@ const PaymentSuccess = () => {
           if (orderData.paymentStatus === "paid") {
             setLoading(false);
             if (!cartClearedRef.current) {
+              trackEvent("purchase_completed", {
+                order_id: orderData.orderId,
+                total: orderData.total,
+                payment_method: orderData.paymentMethod || "Stripe",
+              });
               clearCart();
               cartClearedRef.current = true;
             }
@@ -90,7 +96,9 @@ const PaymentSuccess = () => {
   }, [orderId, pollCount, navigate, clearCart]);
 
   return (
-    <div className="payment-success-wrapper">
+    <>
+      <CheckoutSteps activeStep={3} />
+      <div className="payment-success-wrapper">
       <SEO title="Payment Status | Wink & Wear" robots="noindex, nofollow" />
 
       <div className="payment-success-card">
@@ -207,7 +215,8 @@ const PaymentSuccess = () => {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

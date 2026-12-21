@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import "./DescriptionBox.css";
 import axios from "axios";
 import { FaStar } from "react-icons/fa";
@@ -16,27 +16,38 @@ const DescriptionBox = ({ product }) => {
   const token = localStorage.getItem("auth-token");
 
   /* ---------------- FETCH DATA ---------------- */
-  const loadReviews = async () => {
-    const res = await axios.get(
-      `${import.meta.env.VITE_API_BACKEND_URL}/reviews/${product.id}`
-    );
-    setReviews(res.data);
-  };
+  const loadReviews = useCallback(async () => {
+    if (!product?.id) return;
+    try {
+      const res = await axios.get(
+        `${import.meta.env.VITE_API_BACKEND_URL}/reviews/${product.id}`
+      );
+      setReviews(res.data);
+    } catch {
+      setReviews([]);
+    }
+  }, [product?.id]);
 
-  const loadRating = async () => {
-    const res = await axios.get(
-      `${import.meta.env.VITE_API_BACKEND_URL}/rating/${product.id}`
-    );
-    setAvgRating(res.data.avgRating || 0);
-    setCount(res.data.count || 0);
-  };
+  const loadRating = useCallback(async () => {
+    if (!product?.id) return;
+    try {
+      const res = await axios.get(
+        `${import.meta.env.VITE_API_BACKEND_URL}/rating/${product.id}`
+      );
+      setAvgRating(res.data.avgRating || 0);
+      setCount(res.data.count || 0);
+    } catch {
+      setAvgRating(0);
+      setCount(0);
+    }
+  }, [product?.id]);
 
   useEffect(() => {
     if (activeTab === "reviews" && product?.id) {
       loadReviews();
       loadRating();
     }
-  }, [activeTab, product]);
+  }, [activeTab, product?.id, loadReviews, loadRating]);
 
   /* ---------------- SUBMIT REVIEW ---------------- */
   const submitReview = async () => {
@@ -128,6 +139,8 @@ const DescriptionBox = ({ product }) => {
             {/* COMMENT */}
             <textarea
               placeholder="Write your review..."
+              aria-label="Write your review"
+              maxLength={2000}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />

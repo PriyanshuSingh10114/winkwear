@@ -1,12 +1,25 @@
 import { createContext, useEffect, useState } from "react";
 import all_product_local from "../Components/Assets/all_product";
 import { toast } from "react-toastify";
+import { trackEvent } from "../utils/analytics";
 import "./ShopContext.css";
 
 export const ShopContext = createContext(null);
 
 /* ================= CONFIG ================= */
 const MAX_QTY_PER_PRODUCT = 10;
+const CART_STORAGE_KEY = "ww_cart_v1";
+
+const loadSavedCart = () => {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+};
 
 /* ================= PROMO CONFIG ================= */
 const PROMO_CODES = {
@@ -38,8 +51,21 @@ const mergeProducts = (local, remote = []) => {
 const ShopContextProvider = ({ children }) => {
   // ✅ SAFE DEFAULT (NEVER EMPTY / UNDEFINED)
   const [all_product, setAll_Product] = useState(all_product_local);
-  const [cartItems, setCartItems] = useState({});
+  const [cartItems, setCartItems] = useState(loadSavedCart);
   const [appliedCode, setAppliedCode] = useState("");
+
+  /* ================= PERSIST CART ================= */
+  useEffect(() => {
+    try {
+      const compact = {};
+      Object.entries(cartItems || {}).forEach(([id, qty]) => {
+        if (Number(qty) > 0) compact[id] = Number(qty);
+      });
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(compact));
+    } catch {
+      // Ignore storage quota or restricted-mode errors
+    }
+  }, [cartItems]);
 
   /* ================= INITIAL CART ================= */
   const buildInitialCart = (products) => {
@@ -55,14 +81,13 @@ const ShopContextProvider = ({ children }) => {
     fetch(`${import.meta.env.VITE_API_BACKEND_URL}/allproducts`)
       .then((res) => res.json())
       .then((data) => {
-        const merged = mergeProducts(all_product_local, data);
+        const merged = mergeProducts(all_product_local, Array.isArray(data) ? data : []);
         setAll_Product(merged);
-        setCartItems(buildInitialCart(merged));
+        setCartItems((prev) => ({ ...buildInitialCart(merged), ...prev }));
       })
       .catch(() => {
-        // 🔥 HARD FALLBACK (NO CRASH EVER)
         setAll_Product(all_product_local);
-        setCartItems(buildInitialCart(all_product_local));
+        setCartItems((prev) => ({ ...buildInitialCart(all_product_local), ...prev }));
       });
   }, []);
 
@@ -84,6 +109,7 @@ const addToCart = (id, qty = 1) => {
     ...prev,
     [id]: Math.min((prev[id] || 0) + qty, MAX_QTY_PER_PRODUCT),
   }));
+  trackEvent("product_added_to_cart", { product_id: id, quantity: qty });
 };
 
   const incrementQuantity = (id) => {

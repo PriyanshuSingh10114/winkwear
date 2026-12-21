@@ -11,6 +11,7 @@ Allow: /about
 Allow: /contact
 Allow: /privacy-policy
 Allow: /return-exchange
+Allow: /business-enquiries
 Allow: /product/
 
 # Disallow Private User & Administrative Routes

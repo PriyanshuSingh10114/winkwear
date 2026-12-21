@@ -28,7 +28,7 @@ const OrderDetails = () => {
           }
         );
         setOrder(res.data);
-      } catch (err) {
+      } catch {
         toast.error("Unable to load order");
       } finally {
         setLoading(false);
@@ -131,7 +131,7 @@ const OrderDetails = () => {
       </div>
 
       {/* ================= CANCEL ================= */}
-      {order.status !== "Delivered" && order.status !== "Cancelled" && (
+      {(order.status === "Placed" || order.status === "Processing") && (
         <button
           className="cancel-btn"
           onClick={handleCancelOrder}

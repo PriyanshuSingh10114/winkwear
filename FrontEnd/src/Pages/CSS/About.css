@@ -1,13 +1,13 @@
 /* ----------------------------------------
-   ABOUT PAGE — Elegant Matte Dark Theme
+   ABOUT PAGE — Elegant Matte Dark & Light Theme
 ----------------------------------------- */
 
 .about-container {
   max-width: 1200px;
   margin: 60px auto;
   padding: 40px 20px;
-  font-family: 'Inter', sans-serif;
-  color: #e6e6e6; /* Soft white */
+  font-family: var(--font-primary);
+  color: var(--color-text-secondary);
 }
 
 /* Layout */
@@ -22,10 +22,9 @@
   width: 420px;
   flex-shrink: 0;
   position: sticky;
-  top: 80px;
+  top: 96px;
   align-self: flex-start;
   z-index: 2;
-  margin-left: 0; /* Removed overflow issue */
 }
 
 .about-image {
@@ -35,47 +34,244 @@
   object-position: center;
   border-radius: 14px;
   background: #1a1a1a;
-  border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Hover depth effect */
 .about-image:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 38px rgba(0,0,0,0.65);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-elevated);
 }
 
 /* Text Section */
 .about-text {
   flex: 1;
-  padding-top: 20px;
+  padding-top: 8px;
 }
 
-/* Headings */
 .about-text h1 {
-  font-size: 38px;
+  font-size: 36px;
+  line-height: 1.25;
   font-weight: 700;
-  margin-bottom: 20px;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-  border-left: 4px solid #d4a045; /* Gold premium bar */
+  margin: 0 0 22px;
+  color: var(--color-text-main);
+  letter-spacing: 0.3px;
+  border-left: 4px solid var(--color-gold);
   padding-left: 16px;
 }
 
-/* Paragraphs */
 .about-text p {
-  font-size: 17px;
+  font-size: 16.5px;
   line-height: 1.75;
-  margin-bottom: 18px;
-  color: #cfcfcf;
+  margin: 0 0 18px;
+  color: var(--color-text-secondary);
+}
+
+.about-highlights {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 12px;
+}
+
+.about-highlights h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0 0 12px;
+}
+
+.about-highlights ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.about-highlights li {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.about-signoff {
+  margin-top: 20px;
+  color: var(--color-text-main);
+}
+
+/* ----------------------------------------
+   OUR TEAM SECTION — 3 Balanced Cards
+----------------------------------------- */
+
+.team-section {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.team-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.team-section-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.team-section-header h2 {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0 0 14px;
+}
+
+.team-section-subtitle {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-elevated);
+}
+
+.team-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg-tertiary);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.team-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.team-card-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-gold-subtle);
+  border: 1px solid var(--color-border-medium);
+  color: var(--color-gold);
+  font-size: 40px;
+}
+
+.team-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.team-card-name {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.team-card-role {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-gold);
+  letter-spacing: 0.3px;
+  margin: 0 0 14px;
+}
+
+.team-card-bio {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  margin: 0;
+  flex: 1;
+}
+
+.team-card-bio-pending {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.team-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.team-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text-main);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-medium);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.team-social-link:hover,
+.team-social-link:focus-visible {
+  background: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 /* ----------------------------------------
    RESPONSIVE DESIGN
 ----------------------------------------- */
 
-/* LARGE TABLETS */
+/* TABLETS */
 @media (max-width: 992px) {
   .image-container {
     width: 340px;
@@ -86,158 +282,92 @@
   }
 
   .about-text h1 {
-    font-size: 34px;
+    font-size: 32px;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 }
 
-/* MOBILE / TABLET */
+/* SMALL TABLETS / LARGE PHONES */
 @media (max-width: 768px) {
-  .about-content {
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .image-container {
-    width: 100%;
-    position: static; /* Removes sticky for mobile */
-  }
-
-  .about-image {
-    height: 400px;
-  }
-
-  .about-text h1 {
-    font-size: 30px;
-  }
-}
-
-/* ===============================
-   ABOUT PAGE — LARGE MOBILE (≤ 540px)
-   Similar to 480px
-================================ */
-@media (max-width: 540px) {
-
   .about-container {
-    margin: 24px auto;
-    padding: 20px 18px;
+    margin: 32px auto;
+    padding: 24px 18px;
   }
 
-  /* Stack content */
   .about-content {
     flex-direction: column;
-    gap: 28px;
+    gap: 32px;
   }
 
-  /* Image section */
   .image-container {
     width: 100%;
     position: static;
   }
 
   .about-image {
-    width: 100%;
-    height: 300px;          /* slightly taller than 480px */
-    object-fit: cover;
-    border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-  }
-
-  /* Touch-safe */
-  .about-image:hover {
-    transform: none;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-  }
-
-  /* Text section */
-  .about-text {
-    padding-top: 0;
+    height: 360px;
   }
 
   .about-text h1 {
-    font-size: 24px;
-    margin-bottom: 14px;
-    padding-left: 12px;
-    border-left-width: 4px;
+    font-size: 28px;
   }
 
-  .about-text p {
-    font-size: 15px;
-    line-height: 1.65;
-    margin-bottom: 16px;
+  .team-section {
+    margin-top: 56px;
+    padding-top: 44px;
+  }
+
+  .team-section-header h2 {
+    font-size: 26px;
   }
 }
 
-/* ===== STRICT MOBILE ABOUT PAGE (PHONES ONLY) ===== */
-@media (max-width: 480px) {
+/* PHONES */
+@media (max-width: 640px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
 
+@media (max-width: 480px) {
   .about-container {
     margin: 20px auto;
     padding: 18px 14px;
   }
 
-  /* Stack content */
-  .about-content {
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  /* Image section */
-  .image-container {
-    width: 100%;
-    position: static;
-    top: auto;
-  }
-
   .about-image {
-    width: 100%;
-    height: 260px;          /* compact, not dominating */
-    object-fit: cover;
+    height: 260px;
     border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
   }
 
-  /* Disable hover depth on touch */
-  .about-image:hover {
+  .about-image:hover,
+  .team-card:hover {
     transform: none;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-  }
-
-  /* Text section */
-  .about-text {
-    padding-top: 0;
   }
 
   .about-text h1 {
-    font-size: 22px;
-    margin-bottom: 12px;
-    padding-left: 10px;
+    font-size: 23px;
+    margin-bottom: 14px;
+    padding-left: 12px;
     border-left-width: 3px;
   }
 
   .about-text p {
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .team-card-body {
+    padding: 20px;
   }
 }
 
-/* ================= LIGHT MODE ================= */
-[data-theme="light"] .about-container {
-  color: #141414;
-}
-
+/* LIGHT MODE OVERRIDES */
 [data-theme="light"] .about-image {
   background: #f0f2f5;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
 }
-
-[data-theme="light"] .about-text h1 {
-  color: #141414;
-}
-
-[data-theme="light"] .about-text p {
-  color: #4a4a4a;
-}
-
-

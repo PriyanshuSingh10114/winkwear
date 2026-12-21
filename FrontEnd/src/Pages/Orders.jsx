@@ -8,20 +8,44 @@ import SEO from "../Components/SEO/SEO";
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    const token = localStorage.getItem("auth-token");
+    if (!token) {
+      setError("Please login to view your orders.");
+      setLoading(false);
+      return;
+    }
+
     axios
       .get(`${import.meta.env.VITE_API_BACKEND_URL}/api/orders/myorders`, {
-        headers: { "auth-token": localStorage.getItem("auth-token") },
+        headers: { "auth-token": token },
       })
-      .then((res) => setOrders(res.data))
+      .then((res) => setOrders(Array.isArray(res.data) ? res.data : []))
+      .catch(() => setError("Unable to load your orders right now."))
       .finally(() => setLoading(false));
   }, []);
 
   if (loading) return <div className="orders-page"><SEO title="My Orders | Wink & Wear" robots="noindex, nofollow" />Loading...</div>;
 
+  if (error)
+    return (
+      <div className="orders-page">
+        <SEO title="My Orders | Wink & Wear" robots="noindex, nofollow" />
+        <p>{error}</p>
+        <Link to="/login" className="view-btn">Go to Login →</Link>
+      </div>
+    );
+
   if (!orders.length)
-    return <div className="orders-page"><SEO title="My Orders | Wink & Wear" robots="noindex, nofollow" />No orders found</div>;
+    return (
+      <div className="orders-page">
+        <SEO title="My Orders | Wink & Wear" robots="noindex, nofollow" />
+        <p>No orders found yet.</p>
+        <Link to="/products" className="view-btn">Browse Products →</Link>
+      </div>
+    );
 
   return (
     <div className="orders-page">

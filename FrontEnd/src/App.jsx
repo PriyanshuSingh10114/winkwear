@@ -1,9 +1,11 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import './App.css';
 import Navbar from './Components/Navbar/Navbar';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Footer from './Components/Footer/Footer';
 import Shop from './Pages/Shop';
+import BackToTop from './Components/BackToTop/BackToTop';
+import { captureUtmParams } from './utils/analytics';
 
 // Route-level Code Splitting for ultra-fast initial page bundle
 const ShopCategory = lazy(() => import('./Pages/ShopCategory'));
@@ -19,6 +21,7 @@ const About = lazy(() => import('./Pages/About'));
 const PrivacyPolicy = lazy(() => import('./Pages/PrivacyPolicy'));
 const ReturnExchange = lazy(() => import('./Pages/ReturnExchange'));
 const Contact = lazy(() => import('./Pages/Contact'));
+const BusinessEnquiries = lazy(() => import('./Pages/BusinessEnquiries'));
 const Profile = lazy(() => import('./Pages/Profile'));
 const Wishlist = lazy(() => import('./Pages/Wishlist'));
 const NotFound = lazy(() => import('./Pages/NotFound'));
@@ -31,6 +34,10 @@ const PageLoader = () => (
 );
 
 function App() {
+  useEffect(() => {
+    captureUtmParams();
+  }, []);
+
   return (
     <div>
       <BrowserRouter>
@@ -50,6 +57,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/return-exchange" element={<ReturnExchange />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/business-enquiries" element={<BusinessEnquiries />} />
 
             {/* PRODUCT DETAILS ROUTES */}
             <Route path="/product" element={<Product />}>
@@ -75,6 +83,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Chatbot />
+          <BackToTop />
         </Suspense>
         <Footer />
       </BrowserRouter>

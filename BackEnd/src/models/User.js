@@ -11,6 +11,11 @@ const UserSchema = new mongoose.Schema({
     lowercase: true,
   },
   password: String,
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  },
 
   phone: String,
   gender: String,
@@ -28,4 +33,3 @@ const UserSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model("Users", UserSchema);
-

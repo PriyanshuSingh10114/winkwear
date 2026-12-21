@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../Components/SEO/SEO";
 import "./CSS/NotFound.css";
-import { FaHome, FaShoppingBag, FaSearch } from "react-icons/fa";
+import { FaHome, FaShoppingBag } from "react-icons/fa";
 
 const NotFound = () => {
   return (

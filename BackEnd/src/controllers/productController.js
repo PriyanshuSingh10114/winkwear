@@ -1,4 +1,18 @@
 const productService = require("../services/productService");
+const env = require("../config/env");
+
+const uploadProductImage = (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ success: false, message: "No image uploaded" });
+  }
+  const baseUrl = env.VITE_API_BACKEND_URL
+    ? env.VITE_API_BACKEND_URL.replace(/\/+$/, "")
+    : `${req.protocol}://${req.get("host")}`;
+  res.json({
+    success: true,
+    imageUrl: `${baseUrl}/uploads/${req.file.filename}`,
+  });
+};
 
 const addProduct = async (req, res, next) => {
   try {
@@ -49,6 +63,7 @@ const getPopularInWomen = async (req, res, next) => {
 module.exports = {
   addProduct,
   removeProduct,
+  uploadProductImage,
   getAllProducts,
   getNewCollection,
   getPopularInWomen,

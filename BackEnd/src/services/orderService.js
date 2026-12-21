@@ -1,11 +1,19 @@
+const mongoose = require("mongoose");
 const Order = require("../models/Order");
+const Product = require("../models/Product");
 const emailSender = require("../utils/emailSender");
+const { escapeHtml } = require("../utils/escapeHtml");
+const { calculateOrderTotals } = require("../utils/promoUtils");
+const env = require("../config/env");
 
-const placeOrder = async (userId, orderData) => {
-  const { email, name, order, address, items } = orderData;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const placeOrder = async (userId, orderData = {}) => {
+  const { email, name, order, address, items, couponCode } = orderData;
 
   if (
     !email ||
+    !EMAIL_REGEX.test(String(email).trim()) ||
     !name ||
     !order ||
     !address ||
@@ -15,42 +23,80 @@ const placeOrder = async (userId, orderData) => {
     throw new Error("Invalid order payload");
   }
 
-  const detailedItems = items
-    .filter(
-      (item) =>
-        item.productId &&
-        item.quantity > 0 &&
-        item.name &&
-        typeof item.price === "number"
-    )
-    .map((item) => ({
-      productId: item.productId,
-      name: item.name,
-      price: item.price,
-      quantity: item.quantity,
-      image: item.image || "",
-    }));
+  // Fetch authoritative prices from MongoDB when products exist in DB
+  const productIds = items.map((i) => Number(i.productId)).filter(Boolean);
+  const dbProducts = await Product.find({ id: { $in: productIds } }).lean();
+  const dbProductMap = new Map(dbProducts.map((p) => [p.id, p]));
+
+  const detailedItems = [];
+  let subtotal = 0;
+
+  for (const item of items) {
+    const productId = Number(item.productId);
+    const quantity = Math.min(Math.max(Math.floor(Number(item.quantity) || 0), 0), 10);
+    if (!productId || quantity <= 0) continue;
+
+    const dbProduct = dbProductMap.get(productId);
+    const unitPrice = dbProduct ? Number(dbProduct.new_price) : Number(item.price);
+    const itemName = dbProduct ? String(dbProduct.name) : String(item.name || "").trim();
+    const itemImage = dbProduct ? String(dbProduct.images || dbProduct.image || "") : String(item.image || "");
+
+    if (!itemName || !Number.isFinite(unitPrice) || unitPrice <= 0) {
+      throw new Error(`Invalid price or item data for product #${productId}`);
+    }
+
+    subtotal += unitPrice * quantity;
+    detailedItems.push({
+      productId,
+      name: itemName,
+      price: unitPrice,
+      quantity,
+      image: itemImage,
+    });
+  }
 
   if (!detailedItems.length) {
     throw new Error("Invalid cart items");
+  }
+
+  // Recompute totals authoritatively server-side
+  const totals = calculateOrderTotals(subtotal, couponCode || order.promoCode || "");
+  const allowedPaymentMethod = order.paymentMethod === "COD" ? "COD" : "COD";
+
+  // Duplicate order guard: block accidental double-submit within 15 seconds
+  const recentCutoff = new Date(Date.now() - 15 * 1000);
+  const duplicate = await Order.findOne({
+    userId,
+    paymentMethod: allowedPaymentMethod,
+    total: totals.total,
+    status: "Placed",
+    createdAt: { $gte: recentCutoff },
+  })
+    .select("_id")
+    .lean();
+
+  if (duplicate) {
+    return duplicate._id;
   }
 
   const newOrder = new Order({
     userId,
     items: detailedItems,
     address: {
-      name,
-      phone: address.phone,
-      street: address.street,
-      city: address.city,
-      state: address.state,
-      pincode: address.pincode || address.zipCode,
-      country: address.country || "India",
+      name: String(name).trim().slice(0, 100),
+      phone: String(address.phone || "").trim().slice(0, 20),
+      street: String(address.street || "").trim().slice(0, 200),
+      city: String(address.city || "").trim().slice(0, 100),
+      state: String(address.state || "").trim().slice(0, 100),
+      pincode: String(address.pincode || address.zipCode || "").trim().slice(0, 20),
+      country: String(address.country || "India").trim().slice(0, 80),
     },
-    subtotal: order.subtotal,
-    shipping: order.shipping,
-    total: order.total,
-    paymentMethod: order.paymentMethod || "COD",
+    subtotal: totals.subtotal,
+    discount: totals.discount,
+    shipping: totals.shipping,
+    total: totals.total,
+    promoCode: totals.appliedCode,
+    paymentMethod: allowedPaymentMethod,
     status: "Placed",
     tracking: [{ step: "Order Placed", date: new Date() }],
   });
@@ -60,33 +106,27 @@ const placeOrder = async (userId, orderData) => {
   const itemsHtml = detailedItems
     .map(
       (item) =>
-        `<tr><td>${item.name}</td><td align="center">${item.quantity}</td><td align="right">${item.price}</td></tr>`
+        `<tr><td>${escapeHtml(item.name)}</td><td align="center">${item.quantity}</td><td align="right">${escapeHtml(item.price.toFixed(2))}</td></tr>`
     )
     .join("");
 
-  // Non-blocking asynchronous email dispatch - does not delay order confirmation response
+  const fromAddress = env.EMAIL_USER ? `"Wink & Wear" <${env.EMAIL_USER}>` : undefined;
+
   emailSender
     .sendEmail({
-      from: '"Wink&Wear" <artisinghstp5313@gmail.com>',
-      to: email,
+      from: fromAddress,
+      to: String(email).trim(),
       subject: `Order Confirmation • ${newOrder._id}`,
       html: `
         <div style="font-family:Arial,Helvetica,sans-serif; background:#f6f6f6; padding:30px;">
           <div style="max-width:600px; margin:auto; background:#ffffff; padding:24px; border-radius:8px;">
-            
-            <h2 style="margin-bottom:8px;">Hi ${name},</h2>
-            <p>Thank you for shopping with <strong>Wink&Wear</strong> 🎉</p>
-
+            <h2 style="margin-bottom:8px;">Hi ${escapeHtml(newOrder.address.name)},</h2>
+            <p>Thank you for shopping with <strong>Wink &amp; Wear</strong> 🎉</p>
             <hr style="margin:20px 0;" />
-
-            <p><strong>Order ID:</strong> ${newOrder._id}</p>
-            <p><strong>Order Date:</strong> ${new Date(
-              newOrder.createdAt
-            ).toDateString()}</p>
-            <p><strong>Payment Method:</strong> ${newOrder.paymentMethod}</p>
-
+            <p><strong>Order ID:</strong> ${escapeHtml(newOrder._id)}</p>
+            <p><strong>Order Date:</strong> ${escapeHtml(new Date(newOrder.createdAt).toDateString())}</p>
+            <p><strong>Payment Method:</strong> ${escapeHtml(newOrder.paymentMethod)}</p>
             <h3 style="margin-top:24px;">Items Ordered</h3>
-
             <table width="100%" style="border-collapse:collapse;">
               <thead>
                 <tr style="border-bottom:1px solid #ddd;">
@@ -99,33 +139,26 @@ const placeOrder = async (userId, orderData) => {
                 ${itemsHtml}
               </tbody>
             </table>
-
             <hr style="margin:20px 0;" />
-
-            <p><strong>Subtotal:</strong> ${newOrder.subtotal}</p>
-            <p><strong>Shipping:</strong> ${newOrder.shipping}</p>
+            <p><strong>Subtotal:</strong> ${escapeHtml(newOrder.subtotal.toFixed(2))}</p>
+            ${newOrder.discount > 0 ? `<p><strong>Discount:</strong> -${escapeHtml(newOrder.discount.toFixed(2))}</p>` : ""}
+            <p><strong>Shipping:</strong> ${escapeHtml(newOrder.shipping.toFixed(2))}</p>
             <p style="font-size:18px;">
-              <strong>Total Paid:</strong> ${newOrder.total}
+              <strong>Total:</strong> ${escapeHtml(newOrder.total.toFixed(2))}
             </p>
-
             <h3 style="margin-top:24px;">Delivery Address</h3>
             <p>
-              ${newOrder.address.name}<br/>
-              ${newOrder.address.street}<br/>
-              ${newOrder.address.city}, ${newOrder.address.state} – ${newOrder.address.pincode}<br/>
-              ${newOrder.address.country}<br/>
-              📞 ${newOrder.address.phone}
+              ${escapeHtml(newOrder.address.name)}<br/>
+              ${escapeHtml(newOrder.address.street)}<br/>
+              ${escapeHtml(newOrder.address.city)}, ${escapeHtml(newOrder.address.state)} – ${escapeHtml(newOrder.address.pincode)}<br/>
+              ${escapeHtml(newOrder.address.country)}<br/>
+              📞 ${escapeHtml(newOrder.address.phone)}
             </p>
-
             <hr style="margin:20px 0;" />
-
-            <p>
-              📦 Your order will be delivered within <strong>5–7 business days</strong>.
-            </p>
-
+            <p>📦 Your order will be delivered within <strong>5–7 business days</strong>.</p>
             <p style="margin-top:30px;">
-              — Team <strong>Wink&Wear</strong><br/>
-              <small>Need help? Reply to this email.</small>
+              — Team <strong>Wink &amp; Wear</strong><br/>
+              <small>Need help? Contact support@winkandwear.com</small>
             </p>
           </div>
         </div>
@@ -139,27 +172,23 @@ const placeOrder = async (userId, orderData) => {
 };
 
 const getMyOrders = async (userId) => {
-  return await Order.find({ userId })
-    .sort({
-      createdAt: -1,
-    })
-    .lean();
+  return await Order.find({ userId }).sort({ createdAt: -1 }).lean();
 };
 
 const getOrderById = async (userId, orderId) => {
-  return await Order.findOne({
-    _id: orderId,
-    userId,
-  }).lean();
+  if (!mongoose.Types.ObjectId.isValid(orderId)) {
+    return null;
+  }
+  return await Order.findOne({ _id: orderId, userId }).lean();
 };
 
 const cancelOrder = async (userId, orderId) => {
-  const order = await Order.findOne({
-    _id: orderId,
-    userId,
-  });
+  if (!mongoose.Types.ObjectId.isValid(orderId)) {
+    return false;
+  }
+  const order = await Order.findOne({ _id: orderId, userId });
 
-  if (!order || order.status === "Delivered") {
+  if (!order || !["Placed", "Processing"].includes(order.status)) {
     return false;
   }
 
@@ -174,11 +203,13 @@ const cancelOrder = async (userId, orderId) => {
 };
 
 const getPaymentStatus = async (userId, orderId) => {
-  return await Order.findOne({
-    _id: orderId,
-    userId,
-  })
-    .select("paymentStatus status total subtotal discount shipping items createdAt address tracking stripeSessionId paymentMethod")
+  if (!mongoose.Types.ObjectId.isValid(orderId)) {
+    return null;
+  }
+  return await Order.findOne({ _id: orderId, userId })
+    .select(
+      "paymentStatus status total subtotal discount shipping items createdAt address tracking stripeSessionId paymentMethod"
+    )
     .lean();
 };
 
@@ -189,4 +220,3 @@ module.exports = {
   cancelOrder,
   getPaymentStatus,
 };
-

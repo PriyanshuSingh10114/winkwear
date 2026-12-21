@@ -9,6 +9,8 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import SEO from "../Components/SEO/SEO";
+import CheckoutSteps from "../Components/CheckoutSteps/CheckoutSteps";
+import { trackEvent } from "../utils/analytics";
 
 const PlaceOrder = () => {
 
@@ -41,8 +43,10 @@ const PlaceOrder = () => {
         position: "top-center",
         autoClose: 4000,
       });
+    } else {
+      trackEvent("checkout_initiated", { total: orderSummary.total });
     }
-  }, []);
+  }, [orderSummary.total]);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -209,6 +213,7 @@ const PlaceOrder = () => {
           email: formData.email,
           name: `${formData.firstName} ${formData.lastName}`.trim(),
           items,
+          couponCode: orderSummary.appliedCode || "",
           order: {
             subtotal: orderSummary.subtotal,
             shipping: orderSummary.shipping,
@@ -251,7 +256,9 @@ const PlaceOrder = () => {
   };
 
   return (
-    <div className="place-order-container">
+    <>
+      <CheckoutSteps activeStep={2} />
+      <div className="place-order-container">
       <SEO title="Checkout | Wink & Wear" robots="noindex, nofollow" />
       <ToastContainer />
 
@@ -279,6 +286,9 @@ const PlaceOrder = () => {
 
         <input
           className="input-box"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
           placeholder="Email Address"
           name="email"
           value={formData.email}
@@ -313,13 +323,18 @@ const PlaceOrder = () => {
         <div className="input-group">
           <input
             className="input-box"
+            type="text"
+            inputMode="numeric"
+            autoComplete="postal-code"
             placeholder="Pincode"
+            name="zipCode"
             value={formData.zipCode}
             onChange={handlePincodeChange}
             maxLength={6}
           />
           <input
             className="input-box"
+            autoComplete="country-name"
             placeholder="Country"
             name="country"
             value={formData.country}
@@ -329,6 +344,9 @@ const PlaceOrder = () => {
 
         <input
           className="input-box"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
           placeholder="Phone Number"
           name="phone"
           value={formData.phone}
@@ -388,7 +406,8 @@ const PlaceOrder = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -1,0 +1,67 @@
+.checkout-steps {
+  width: 100%;
+  max-width: 720px;
+  margin: 24px auto 8px;
+  padding: 0 16px;
+}
+
+.checkout-steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkout-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.checkout-step-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-border-medium);
+  background: var(--color-card-bg);
+  font-size: 12.5px;
+}
+
+.checkout-step.active {
+  color: var(--color-gold);
+}
+
+.checkout-step.active .checkout-step-num {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: #0d0d0d;
+}
+
+.checkout-step.done {
+  color: var(--color-text-main);
+}
+
+.checkout-step.done .checkout-step-num {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+@media (max-width: 540px) {
+  .checkout-step {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}

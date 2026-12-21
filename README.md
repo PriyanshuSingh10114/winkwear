@@ -1,254 +1,166 @@
-# Wink & Wear | Premium E-Commerce Platform
+# Wink & Wear — E-Commerce Platform
 
-**Live Website:** https://winkandwear.com/
----
+**Live Storefront:** https://winkandwear.com/
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" />
-  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" />
-  <img src="https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Context_API-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/REST_API-02569B?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/stars/PriyanshuSingh10114/winkwear?style=for-the-badge" />
-  <img src="https://img.shields.io/github/forks/PriyanshuSingh10114/winkwear?style=for-the-badge" />
-  <img src="https://img.shields.io/github/last-commit/PriyanshuSingh10114/winkwear?style=for-the-badge" />
-</p>
-
----
-## 📖 Overview
-
-Wink & Wear is a high-performance, full-stack e-commerce application built on the robust **MERN stack** (MongoDB, Express, React, Node.js). It features a premium, matte-dark UI/UX designed to captivate users and provide an elegant shopping journey. At the core of the platform is an integration with **Google Gemini AI** to deliver an intelligent, personalized shopping experience through our custom AI assistant, "Winkie".
-
-Whether you're looking for the latest fashion trends or exploring exclusive collections, Wink & Wear offers a seamless, intuitive, and highly responsive environment tailored for the modern digital consumer.
-
----
-<p align="center">
-  <img src="winkandwear.png" alt="Wink & Wear Dashboard" width="800" />
-</p>
----
-
-## ✨ Key Features
-
-- **Intelligent AI Chatbot (Winkie):** Integrated with Google Gemini 1.0 Pro to assist customers in real-time, offering product recommendations and answering queries.
-- **Premium User Interface:** A meticulously crafted matte-dark theme providing a sleek, modern aesthetic and reducing eye strain.
-- **Secure Authentication:** Robust user registration and login flows protected by SHA-256 Hashing and JWT Session Management.
-- **Comprehensive Product Catalog:** A dynamic inventory system allowing users to browse, filter, and discover products effortlessly.
-- **Seamless Cart Management:** Synchronized shopping cart state ensuring users never lose their selected items, even across sessions.
-- **Responsive Design:** Fully optimized for desktop, tablet, and mobile devices to ensure a flawless experience anywhere.
+Wink & Wear is a full-stack **MERN** e-commerce platform for Men's, Women's, and Kids' fashion apparel, featuring dual dark/light theming, Stripe Hosted Checkout, Cash on Delivery (COD), and **Winkie**, a Google Gemini powered shopping assistant.
 
 ---
 
-## 🏗️ System Architecture
+## Architecture
 
-The platform is designed with a scalable, modular architecture, facilitating a seamless transition from a local development environment to a robust, production-grade cloud ecosystem.
-
-```mermaid
-flowchart TD
-    %% ================= CLIENT LAYER =================
-    subgraph CL["Client Layer (Frontend)"]
-        UI[React Application]
-        CHAT[AI Chatbot UI<br/>Winkie]
-        UI --> CHAT
-    end
-
-    %% ================= SERVER LAYER =================
-    subgraph SL["Server Layer (Backend)"]
-        API[Node.js + Express API]
-        AUTH[Auth & User Routes]
-        PROD[Product & Cart Routes]
-        BOT[Chatbot Service Layer]
-        
-        API --> AUTH
-        API --> PROD
-        CHAT --> BOT
-    end
-
-    %% ================= EXTERNAL SERVICES =================
-    subgraph ES["External AI Services"]
-        GEMINI[Google Gemini AI API]
-    end
-
-    %% ================= DATA LAYER =================
-    subgraph DL["Data Layer"]
-        DB[(MongoDB Atlas)]
-    end
-
-    %% ================= CONNECTIONS =================
-    UI --> API
-    BOT --> GEMINI
-    AUTH --> DB
-    PROD --> DB
-    BOT --> DB
-
-```
-
-### Infrastructure Strategy
-- **Development**: Hosted via Render/Vercel with MongoDB Atlas for scalable database management.
-- **Production (Planned)**: Containerized deployment utilizing **Docker** and **Kubernetes**, hosted on **AWS (EC2, S3, CloudFront)** for global low-latency delivery and high availability.
-
----
-
-## 🤖 AI Shopping Assistant (Winkie)
-
-"Winkie" is not just a standard chatbot; it leverages the power of **Google Gemini 1.0 Pro** to assist customers dynamically and intelligently in real-time.
-
-- **Hybrid Logic**: Uses a custom "Fast Path" for common policy queries (e.g., returns, support, shipping) to ensure instant responses, and falls back to Gemini for complex natural language understanding and contextual reasoning.
-- **Context-Aware**: Dynamically queries the MongoDB database to provide real-time, accurate product recommendations, pricing, and availability based on the user's explicit intent.
-- **Optimized UX**: Implements streaming responses for an interactive, real-time consultation experience, mimicking a natural human conversation.
-
----
-
-## 💻 Tech Stack
-
-### Frontend
-- **Framework:** React.js
-- **Routing:** React Router DOM
-- **State Management:** Context API
-- **Styling:** Vanilla CSS (Premium Matte Design philosophy)
-
-### Backend
-- **Runtime:** Node.js
-- **Framework:** Express.js
-- **Authentication:** JWT (JSON Web Tokens), OAuth 2.0 (Planned)
-- **API Architecture:** RESTful APIs
-
-### Database
-- **Database:** MongoDB
-- **ODM:** Mongoose
-
-### AI & Machine Learning
-- **Core AI Engine:** Google Generative AI (Gemini 1.0 Pro)
-
-### Security
-- **Data Protection:** SHA-256 Hashing for sensitive data
-- **Session Control:** JWT Session Management
-
----
-
-## 🔌 API Reference (Core)
-
-Below is an overview of the primary endpoints used in the platform. The API follows REST principles and uses JSON for data exchange.
-
-| Endpoint | Method | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `/signup` | POST | User registration & secure JWT generation | No |
-| `/login` | POST | User authentication and session initiation | No |
-| `/allproducts` | GET | Retrieve full product inventory and details | No |
-| `/addtocart` | POST | Synchronize shopping cart state and add items | Yes |
-| `/chat` | POST | Interact with the AI Assistant (Winkie) | No |
-
-*Note: Additional endpoints exist for user profile management, order processing, and admin controls.*
-
----
-
-## 📂 Project Structure
+This repository is a three-package monorepo:
 
 ```text
-winkwear/
-├── Admin/                 # Admin Dashboard (if applicable)
-├── BackEnd/               # Node.js/Express server and API logic
+WinkWear/
+├── FrontEnd/               # React 19 + Vite 6 + React Router 7 storefront
+│   ├── public/             # robots.txt, sitemap.xml, llms.txt, _redirects
 │   ├── src/
-│   │   ├── controllers/   # Request handling logic
-│   │   ├── models/        # Mongoose database schemas
-│   │   ├── routes/        # API endpoint definitions
-│   │   └── services/      # Business logic and AI integration
-│   └── .env               # Backend environment variables
-├── FrontEnd/              # React frontend application
+│   │   ├── Components/     # Reusable UI, SEO, Chatbot, Cart, Product views
+│   │   ├── Context/        # ShopContext, WishlistContext, ThemeContext
+│   │   ├── Pages/          # Route-level pages (lazy-loaded)
+│   │   ├── config/         # Centralized SEO configuration
+│   │   ├── data/           # Reusable data modules (e.g., teamMembers.js)
+│   │   └── utils/          # Currency formatting (USD -> INR) & URL slugify
+│   ├── Dockerfile          # Multi-stage production build (Node 20 -> Nginx)
+│   └── nginx.conf          # SPA routing, security headers & cache policies
+├── BackEnd/                # Node.js >=20 + Express 5 + Mongoose 9 REST API
 │   ├── src/
-│   │   ├── Components/    # Reusable UI components
-│   │   ├── Pages/         # Page-level components
-│   │   └── Context/       # Global state management
-│   └── .env               # Frontend environment variables
-└── README.md              # Project documentation
+│   │   ├── config/         # Environment, MongoDB connection, Stripe client
+│   │   ├── controllers/    # HTTP request/response layer
+│   │   ├── middleware/     # JWT/Admin auth, Multer uploads, error handling
+│   │   ├── models/         # User, Product, Order, Review schemas
+│   │   ├── routes/         # Express route modules
+│   │   ├── services/       # Business logic & external integrations
+│   │   └── utils/          # Email sender, promo totals, HTML escaping
+│   ├── data/               # Product seed data
+│   ├── scripts/            # Catalog generator & seeding scripts
+│   └── Dockerfile          # Multi-stage non-root production image (Node 20)
+├── Admin/                  # React 19 + Vite 6 admin interface
+├── deploy/                 # AWS deployment helper (PowerShell) & validator
+├── docs/                   # Additional documentation (product seeding)
+├── .github/
+│   ├── dependabot.yml      # Weekly grouped dependency checks
+│   └── workflows/ci.yml    # Lint, syntax, build & audit CI workflow
+└── MAINTENANCE_REPORT.md   # Production audit & upgrade report
 ```
 
 ---
 
-## 🚀 Setup & Installation
+## Tech Stack
 
-Follow these steps to set up the project locally for development and testing.
+- **FrontEnd:** React 19.3, React Router 7.18, Vite 6.4, Tailwind CSS 4.3 (`@tailwindcss/vite`), `react-helmet-async`, Axios, React Toastify, React Icons
+- **BackEnd:** Node.js `>=20`, Express 5.2, Mongoose 9.13 (MongoDB Atlas), Helmet 9, `express-rate-limit` 8, CORS, Compression, JWT, `bcryptjs`, Multer 2.5, Nodemailer 10.6, Stripe 22.2, `@google/generative-ai`, `google-auth-library`
+- **Admin:** React 19.3, React Router 7.18, Vite 6.4
+- **Infrastructure:** Docker, Nginx, AWS (S3, CloudFront, EC2/App Runner compatible), GitHub Actions & Dependabot
+
+---
+
+## Key Features
+
+- **Product Catalog & Discovery:** Men, Women, Kids, and All Products views with subcategory routes, season/style/occasion filters, sorting, search overlay, wishlist, and quick view.
+- **SEO & Structured Data:** Dynamic page titles, meta descriptions, canonical URLs, Open Graph/Twitter cards, Organization/WebSite/Product/BreadcrumbList/FAQPage JSON-LD, `robots.txt`, dynamic `/sitemap.xml`, and static fallback sitemap.
+- **Authentication:** Email/password signup & login (`bcryptjs` hashing, expiring 7-day JWT tokens) and Google Sign-In (`google-auth-library`).
+- **Checkout & Orders:** Server-side price & promo code recalculation (`SAVE15`, `SAVE25`, `FLAT50`, `FREESHIP`, `BLACKFRIDAY`), Stripe Hosted Checkout with verified raw-body webhook handling, COD orders, pincode lookup, order tracking, and cancellation for `Placed`/`Processing` orders.
+- **AI Shopping Assistant (Winkie):** Fast-path policy answers (7-day return & exchange policy, `support@winkandwear.com`) backed by Google Gemini (`gemini-2.5-flash`) with bounded caching.
+- **Security Controls:** Helmet headers, strict CORS allowlist, per-route rate limiting, admin RBAC middleware (`requireAdmin`), validated image-only Multer uploads (max 5 MB, UUID filenames), HTML-escaped emails, and zero hardcoded secrets.
+
+---
+
+## Core API Endpoints
+
+| Endpoint | Method | Description | Auth |
+| :--- | :--- | :--- | :--- |
+| `/health` | GET | Service health check | Public |
+| `/allproducts` | GET | Product catalog (supports `category`, `available`, `page`, `limit`) | Public |
+| `/newcollection` | GET | Latest 8 available products | Public |
+| `/popularinwomen` | GET | Latest 4 women's products | Public |
+| `/addproduct` | POST | Create a product | Admin |
+| `/removeproduct` | POST | Delete a product by numeric `id` | Admin |
+| `/signup` | POST | Register user & return 7-day JWT | Public (rate-limited) |
+| `/login` | POST | Authenticate user & return 7-day JWT | Public (rate-limited) |
+| `/auth/google` | POST | Google OAuth ID token login | Public (rate-limited) |
+| `/user/profile` | GET / PUT | Read or update user profile | User JWT |
+| `/user/avatar` | POST | Upload profile image (JPG/PNG/WebP/GIF, max 5 MB) | User JWT |
+| `/addtocart`, `/removefromcart`, `/getcart` | POST | Cart state endpoints | User JWT |
+| `/api/orders/placeorder` | POST | Place COD order (server-side pricing) | User JWT |
+| `/api/orders/myorders` | GET | List authenticated user's orders | User JWT |
+| `/api/orders/:id` | GET | Retrieve single order owned by user | User JWT |
+| `/api/orders/:id/payment-status` | GET | Poll order payment status | User JWT |
+| `/api/orders/cancel/:id` | PUT | Cancel `Placed` or `Processing` order | User JWT |
+| `/api/payment/create-checkout-session` | POST | Create Stripe Hosted Checkout session | User JWT |
+| `/api/payment/webhook` | POST | Verified Stripe webhook (raw JSON body) | Stripe Signature |
+| `/reviews/:productId`, `/rating/:productId` | GET | Fetch product reviews & rating aggregate | Public |
+| `/addreview` | POST | Submit product review | User JWT |
+| `/subscribe` | POST | Newsletter subscription email | Public (rate-limited) |
+| `/api/pincode/:pincode` | GET | Indian 6-digit pincode lookup | Public |
+| `/api/chatbot/chat` | POST | Chat with Winkie AI assistant | Public (rate-limited) |
+| `/sitemap.xml`, `/robots.txt` | GET | Dynamic sitemap & crawler instructions | Public |
+
+---
+
+## Local Development Setup
 
 ### Prerequisites
-Before you begin, ensure you have the following installed:
-- Node.js (v16.0.0 or higher)
-- npm or yarn package manager
-- MongoDB Atlas account (or a Local MongoDB instance running)
-- Google Gemini API Key
+- Node.js `>=20.0.0` and npm
+- MongoDB Atlas (or local MongoDB instance)
+- Optional keys for Stripe, Google OAuth, Google Gemini, and Gmail/SMTP
 
-### Quick Start
+### 1. Install Dependencies
+```bash
+npm install --prefix BackEnd
+npm install --prefix FrontEnd
+npm install --prefix Admin
+```
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/PriyanshuSingh10114/winkwear.git
-   cd winkwear
-   ```
+### 2. Configure Environment Variables
+Copy each `.env.example` to `.env` and fill in your values (never commit `.env` files):
 
-2. **Install Dependencies**:
-   Install both frontend and backend dependencies using the recursive flag, or navigate to each folder.
-   ```bash
-   npm install --recursive
-   ```
-   *(Alternatively, run `npm install` inside both `FrontEnd` and `BackEnd` directories.)*
+- `BackEnd/.env` — see [BackEnd/.env.example](BackEnd/.env.example)
+- `FrontEnd/.env` — see [FrontEnd/.env.example](FrontEnd/.env.example)
+- `Admin/.env` — see [Admin/.env.example](Admin/.env.example)
 
-3. **Environment Configuration**: 
-   You will need to set up environment variables for both the backend and frontend.
+> **Important:** In production (`NODE_ENV=production`), `MONGODB_URI` and `JWT_SECRET` are required. Do not deploy with weak or default secrets.
 
-   **Backend (`BackEnd/.env`):**
-   Create a `.env` file in the `BackEnd/` directory and add:
-   ```env
-   PORT=4000
-   MONGO_URI=your_mongodb_connection_string
-   GOOGLE_GEMINI_API=your_gemini_api_key
-   JWT_SECRET=your_jwt_secret_key
-   ```
+### 3. Run Services
+```bash
+npm start --prefix BackEnd      # Runs on PORT (default 5000)
+npm run dev --prefix FrontEnd   # Runs on http://localhost:5173
+npm run dev --prefix Admin      # Runs on http://localhost:3000
+```
 
-   **Frontend (`FrontEnd/.env`):**
-   Create a `.env` file in the `FrontEnd/` directory and add any necessary frontend variables (e.g., API base URL):
-   ```env
-   REACT_APP_API_URL=http://localhost:4000
-   ```
-
-4. **Run the Services**:
-   Open two terminal windows or tabs to run the frontend and backend concurrently.
-
-   - **Start the Backend Server**:
-     ```bash
-     npm start --prefix BackEnd
-     ```
-   - **Start the Frontend Application**:
-     ```bash
-     npm run dev --prefix FrontEnd
-     ```
-
-5. **Access the Application**:
-   Open your browser and navigate to `http://localhost:5173` (or the port specified by your frontend bundler) to view the app!
+### 4. Lint, Check & Build
+```bash
+npm run check --prefix BackEnd
+npm run lint --prefix FrontEnd && npm run build --prefix FrontEnd
+npm run lint --prefix Admin && npm run build --prefix Admin
+```
 
 ---
 
-## 👥 Development Team
+## Deployment & Maintenance
 
-- **Priyanshu Singh**  
-  *Cloud Architect & Lead Developer*  
-  GitHub: https://github.com/PriyanshuSingh10114
-
-- **Priyansh Singh**  
-  *AI Integration & System Optimization*  
-  GitHub: https://github.com/priyanshsingh11
+- **Frontend Container:** Multi-stage Docker build serving `dist/` via Nginx with SPA fallback, gzip, cache headers, and basic security headers (`FrontEnd/Dockerfile`, `FrontEnd/nginx.conf`).
+- **Backend Container:** Multi-stage Node 20 Alpine image running as non-root `nodejs` user with `/health` healthcheck (`BackEnd/Dockerfile`).
+- **AWS Helpers:** See `FrontEnd/deploy-frontend.sh`, `deploy/aws-deploy.ps1`, and `deploy/validate-production.js`. Verify S3 bucket names and CloudFront distribution IDs before running (see [MAINTENANCE_REPORT.md](MAINTENANCE_REPORT.md) for current discrepancies).
+- **Automated Maintenance:**
+  - `.github/dependabot.yml` checks npm (`BackEnd`, `FrontEnd`, `Admin`), Dockerfiles, and GitHub Actions weekly every Monday.
+  - `.github/workflows/ci.yml` runs syntax checks, ESLint, production builds, and `npm audit --audit-level=high` on pushes and PRs to `main`.
 
 ---
 
-> [!NOTE]
-> This project is currently in active development, transitioning towards a production-grade Kubernetes-managed architecture. Expect continuous updates and improvements to the infrastructure and feature set.
+## Documentation & Reports
+- [ISSUE_RESOLUTION_REPORT.md](ISSUE_RESOLUTION_REPORT.md)
+- [MOBILE_RESPONSIVENESS_REPORT.md](MOBILE_RESPONSIVENESS_REPORT.md)
+- [SECURITY_AUDIT.md](SECURITY_AUDIT.md)
+- [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)
+- [FEATURE_CHANGELOG.md](FEATURE_CHANGELOG.md)
+- [GROWTH_STRATEGY.md](GROWTH_STRATEGY.md)
+- [TEST_REPORT.md](TEST_REPORT.md)
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+- [MAINTENANCE_REPORT.md](MAINTENANCE_REPORT.md)
+
+## Team
+
+- **Priyanshu Singh** — Lead Developer / Visionary ([GitHub](https://github.com/PriyanshuSingh10114))
+- **Priyanshu Singh** — Frontend Developer / Logic Analyzer ([GitHub](https://github.com/priyanshsingh11)) *(Note: previously listed as "Priyansh Singh" in earlier repo history; please confirm preferred public spelling.)*
+- **Rajat Ranjan Mishra** — Team Member *(profile details pending confirmation)*

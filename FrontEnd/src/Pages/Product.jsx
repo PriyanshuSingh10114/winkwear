@@ -5,9 +5,13 @@ import Breadcrums from "../Components/Breadcrums/Breadcrums";
 import ProductDisplay from "../Components/ProductDisplay/ProductDisplay";
 import DescriptionBox from "../Components/DescriptionBox/DescriptionBox";
 import RelatedProducts from "../Components/RelatedProducts/RelatedProducts";
+import RecentlyViewed from "../Components/RecentlyViewed/RecentlyViewed";
 import SEO from "../Components/SEO/SEO";
 import { SITE_URL } from "../config/seoConfig";
 import { createProductSlug, parseProductId } from "../utils/slugify";
+import { convertUsdToInr } from "../utils/formatPrice";
+import { getRecentlyViewed, recordRecentlyViewed } from "../utils/recentlyViewed";
+import { trackEvent } from "../utils/analytics";
 import axios from "axios";
 
 const Product = () => {
@@ -15,6 +19,7 @@ const Product = () => {
   const { productId } = useParams();
 
   const [ratingData, setRatingData] = useState({ avgRating: 0, count: 0 });
+  const [recentItems, setRecentItems] = useState([]);
 
   const idNum = parseProductId(productId);
   const product = all_product.find(
@@ -23,6 +28,17 @@ const Product = () => {
 
   useEffect(() => {
     if (product?.id) {
+      const prior = getRecentlyViewed().filter(
+        (item) => String(item.id) !== String(product.id)
+      );
+      setRecentItems(prior);
+      recordRecentlyViewed(product);
+      trackEvent("product_viewed", {
+        product_id: product.id,
+        category: product.category || "",
+        price: product.new_price,
+      });
+
       axios
         .get(`${import.meta.env.VITE_API_BACKEND_URL}/rating/${product.id}`)
         .then((res) => {
@@ -76,7 +92,7 @@ const Product = () => {
       "@type": "Offer",
       "url": `${SITE_URL}${productSlug}`,
       "priceCurrency": "INR",
-      "price": product.new_price,
+      "price": Math.round(convertUsdToInr(product.new_price)),
       "priceValidUntil": "2027-12-31",
       "itemCondition": "https://schema.org/NewCondition",
       "availability": product.available !== false ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
@@ -140,6 +156,7 @@ const Product = () => {
       <ProductDisplay product={product} />
       <DescriptionBox product={product} />
       <RelatedProducts category={product.category} />
+      <RecentlyViewed items={recentItems} />
     </div>
   );
 };

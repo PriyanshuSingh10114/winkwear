@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./CSS/Profile.css";
 import axios from "axios";
 import SEO from "../Components/SEO/SEO";
 
 const Profile = () => {
+  const token = localStorage.getItem("auth-token");
 
   const [user, setUser] = useState(null);
   const [form, setForm] = useState({
@@ -16,13 +18,17 @@ const Profile = () => {
 
   /* ================= FETCH PROFILE ================= */
   useEffect(() => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
     const fetchProfile = async () => {
       try {
         const res = await axios.get(
           `${import.meta.env.VITE_API_BACKEND_URL}/user/profile`,
           {
             headers: {
-              "auth-token": localStorage.getItem("auth-token"),
+              "auth-token": token,
             },
           }
         );
@@ -43,7 +49,7 @@ const Profile = () => {
     };
 
     fetchProfile();
-  }, []);
+  }, [token]);
 
   /* ================= INPUT HANDLER ================= */
   const handleChange = (e) => {
@@ -106,7 +112,13 @@ const Profile = () => {
   }
 
   if (!user) {
-    return <div className="profile-page">User not found</div>;
+    return (
+      <div className="profile-page">
+        <SEO title="User Profile | Wink & Wear" robots="noindex, nofollow" />
+        <p>Please sign in to view your profile.</p>
+        <Link to="/login">Go to Login</Link>
+      </div>
+    );
   }
 
   return (
@@ -124,7 +136,7 @@ const Profile = () => {
                 ? user.avatar
                 : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
             }
-            alt=""
+            alt={`${user.name || "User"} profile avatar`}
             className="profile-avatar"
             onError={(e) => {
               e.target.src =
@@ -133,7 +145,12 @@ const Profile = () => {
           />
           <label className="avatar-upload">
             Change Avatar
-            <input type="file" hidden onChange={handleAvatarUpload} />
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              hidden
+              onChange={handleAvatarUpload}
+            />
           </label>
         </div>
 

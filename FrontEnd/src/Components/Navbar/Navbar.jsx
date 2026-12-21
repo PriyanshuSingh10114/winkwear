@@ -1,7 +1,6 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
 import "./Navbar.css";
 import logo from "../Assets/new_logo3.png";
-import cart_icon from "../Assets/cart_icon.png";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ShopContext } from "../../Context/ShopContext";
 import { WishlistContext } from "../../Context/WishlistContext";
@@ -247,9 +246,9 @@ const Navbar = () => {
             <FaBars />
           </button>
 
-          <Link to="/" className="nav-brand" onClick={() => window.scrollTo(0, 0)}>
+          <Link to="/" className="nav-brand" aria-label="Wink & Wear Homepage" onClick={() => window.scrollTo(0, 0)}>
             <img src={logo} alt="Wink & Wear Logo" className="nav-brand-logo" />
-            <span className="nav-brand-text">Wιɳƙ&Wҽαɾ</span>
+            <span className="nav-brand-text" aria-hidden="true">Wιɳƙ&Wҽαɾ</span>
           </Link>
         </div>
 

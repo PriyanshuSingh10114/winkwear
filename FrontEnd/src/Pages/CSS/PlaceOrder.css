@@ -29,12 +29,9 @@
     --radius-lg: 16px;
   }
 
-  /* ============================
-    GLOBAL RESET
-    ============================ */
-  * {
-    margin: 0;
-    padding: 0;
+  /* Scoped reset — avoid global * reset leaking across routes */
+  .place-order-container,
+  .place-order-container * {
     box-sizing: border-box;
   }
 
@@ -384,7 +381,7 @@
 
     /* Input rows stack vertically */
     .input-group {
-      flex-direction: column;
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
@@ -417,8 +414,8 @@
   .place-order-container {
     width: 100%;
     max-width: 100%;
-    margin: 0;
-    padding: 0;
+    margin: 12px auto 32px;
+    padding: 0 12px;
   }
 
   /* Cards */
@@ -467,7 +464,7 @@
   }
 
   .input-group {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 14px;
   }
 
@@ -549,7 +546,7 @@
     }
 
     .input-group {
-      flex-direction: column;
+      grid-template-columns: 1fr;
       gap: clamp(8px, 3vw, 12px);
     }
 
@@ -613,7 +610,7 @@
 
     /* Inputs */
     .input-group {
-      flex-direction: column;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 

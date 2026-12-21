@@ -1,0 +1,44 @@
+# Wink & Wear — Issue Resolution Report
+
+**Date:** 2026-12-22  
+**Verified Issues Tracked:** 34 distinct issues (reported honestly rather than inflating to 50)  
+**Resolved:** 29 | **Open / Blocked (Owner Action or External Env):** 5
+
+> Note: Live GitHub open issues & Dependabot API alerts were not accessible locally (`gh` CLI not installed); counts reflect verified repository, dependency, security, mobile, SEO, build, and runtime findings.
+
+| ID | Description | Affected Files / Module | Root Cause | Severity | Proposed Solution | Status | Validation |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| WW-001 | Hardcoded Gmail credentials in source code | `BackEnd/src/config/env.js`, `orderService.js`, `stripeService.js`, `newsletterService.js` | Secrets committed as fallbacks | Critical | Remove hardcoded values; read from env only; **owner must rotate app password** | Resolved (code) / Rotation Pending | Automated scan confirms absent from `BackEnd/src` |
+| WW-002 | Weak hardcoded `JWT_SECRET` fallback `"secret_ecom"` | `BackEnd/src/config/env.js` | Static fallback string | Critical | Throw in production if unset; CSPRNG ephemeral fallback in dev | Resolved | Automated scan + startup test passed |
+| WW-003 | Unauthenticated `/addproduct` & `/removeproduct` | `BackEnd/src/routes/productRoutes.js` | Missing admin auth middleware | Critical | Add `requireAdmin` + `User.role` field | Resolved | HTTP 401 verified unauth |
+| WW-004 | 8 critical & 21 high npm audit vulnerabilities | `BackEnd`, `FrontEnd`, `Admin` lockfiles | Outdated/unused dependencies | Critical | Remove unused packages; patch-upgrade; `npm audit fix` (no `--force`) | Resolved | 0 vulnerabilities in all 3 apps |
+| WW-005 | Permissive CORS allowing all origins with credentials | `BackEnd/src/app.js` | `else { callback(null, true); }` | Critical | Strict `Set` allowlist rejecting unknown origins with 403 | Resolved | 403 verified for `evil.example`; 200 for `winkandwear.com` |
+| WW-006 | Unrestricted Multer file upload (SVG XSS, unlimited size) | `BackEnd/src/middleware/uploadMiddleware.js` | No MIME filter, size limit, or safe filename | Critical | Allowlist JPG/PNG/WebP/GIF, UUID filenames, 5 MB max, `nosniff` | Resolved | Syntax & middleware check passed |
+| WW-007 | TLS certificate verification disabled | `BackEnd/src/services/pincodeService.js` | `rejectUnauthorized: false` | High | Remove insecure HTTPS agent; add 5 s timeout | Resolved | Code review & 400 validation check |
+| WW-008 | Missing Helmet headers & rate limiting | `BackEnd/src/app.js` | Security middleware not installed | High | Add `helmet` & per-route `express-rate-limit` | Resolved | Headers (`nosniff`, no `x-powered-by`) verified |
+| WW-009 | JWT issued without expiration | `BackEnd/src/services/userService.js` | `jwt.sign` omitted `expiresIn` | High | Set `expiresIn: "7d"` and validate payload | Resolved | Code verified |
+| WW-010 | COD orders trusted client-submitted prices/totals | `BackEnd/src/services/orderService.js` | No server-side recomputation | High | Lookup DB product prices + `calculateOrderTotals` | Resolved | `promoUtils` checks passed |
+| WW-011 | HTML injection in outbound order/Stripe emails | `orderService.js`, `stripeService.js` | Raw template interpolation | High | Add & apply `escapeHtml()` helper | Resolved | `escapeHtml` unit check passed |
+| WW-012 | Mass assignment in `signup` & `addProduct` | `userService.js`, `productService.js` | Spreading `req.body` directly | High | Explicit field allowlists & input validation | Resolved | Code verified |
+| WW-013 | Cart prototype pollution & missing `markModified` | `BackEnd/src/services/cartService.js` | Unvalidated `itemId` on `Object` field | High | Numeric `itemId` regex check + `markModified("cartData")` | Resolved | Code verified |
+| WW-014 | `@google/generative-ai` missing from `BackEnd/package.json` | `BackEnd/package.json`, `chatbotService.js` | Imported via transitive dependency only | High | Declare directly in `dependencies` | Resolved | `npm ci` / `app.js` load passed |
+| WW-015 | FrontEnd Dockerfile ran `vite dev` in production | `FrontEnd/Dockerfile` | Incorrect CMD & single-stage image | High | Multi-stage Node 20 → Nginx + `nginx.conf` + `.dockerignore` | Resolved | Dockerfile review passed (`docker build` blocked locally) |
+| WW-016 | NoSQL operator risk on `/allproducts` query params | `BackEnd/src/services/productService.js` | Raw `filters.category` passed to Mongoose | High | Coerce query params to primitives | Resolved | Code verified |
+| WW-017 | Missing `POST /api/products/upload` endpoint for Admin | `productRoutes.js`, `Admin/AddProduct.jsx` | Admin called non-existent `/uploads` | High | Add admin-protected `POST /api/products/upload` | Resolved | HTTP 401 verified unauth |
+| WW-018 | Hardcoded `http://localhost:4000` in Admin | `Admin/AddProduct.jsx`, `ListProduct.jsx` | Hardcoded local dev URL | High | Use `VITE_API_BASE_URL` + session auth headers | Resolved | Admin lint & build passed |
+| WW-019 | Mobile horizontal overflow on Cart & Checkout | `CartItems.css`, `PlaceOrder.css` | `width: 100%` + horizontal margins; `flex-direction: column` on CSS Grid | High | Scoped `padding`, `grid-template-columns: 1fr` on mobile | Resolved | Build & responsive audit passed |
+| WW-020 | Mobile 3-column cramped product grid | `ShopCategory.css` | `repeat(3, 1fr)` on `<=640px` / `<=360px` | Medium | 2-col (`<=640px`), 1-col (`<=340px`); tablet filter bar (`<=768px`) | Resolved | Chrome CDP `/mens` & `/products` 11/11 viewports clean |
+| WW-021 | Chatbot mobile window overflows 320px viewport | `Chatbot.css` | Fixed `width: 320px` + `right: 14px` | Medium | `width: min(320px, calc(100vw - 24px))` + safe-area | Resolved | Verified across 11 viewports |
+| WW-022 | `ProductDisplay.css` fixed `min-width: 520px` / `320px` | `ProductDisplay.css` | Non-fluid min widths | Medium | `min-width: 0; width: 100%; max-width: 560px;` | Resolved | Build passed |
+| WW-023 | Global `* { margin: 0; padding: 0; }` leak in `PlaceOrder.css` | `PlaceOrder.css` | Unscoped reset inside route CSS | Medium | Scope box-sizing to `.place-order-container` | Resolved | Build passed |
+| WW-024 | Product JSON-LD emitted raw USD as `INR` | `FrontEnd/src/Pages/Product.jsx` | Missing `convertUsdToInr()` | Medium | Wrap price with `Math.round(convertUsdToInr(...))` | Resolved | Code verified |
+| WW-025 | Canonical `SITE_URL` tied to `VITE_API_FRONTEND_URL` | `FrontEnd/src/config/seoConfig.js` | Could leak localhost/staging canonicals | Medium | Lock to `VITE_SITE_URL || "https://winkandwear.com"` | Resolved | `dist/index.html` canonical verified |
+| WW-026 | Invalid HTML & extra team profile on About page | `About.jsx`, `About.css`, `teamMembers.js` | Nested `<h3>` in `<p>` & unrequested profile | Medium | Semantic 3-card layout with exact 3 profiles; removed extra profile | Resolved | Chrome CDP verified 3 cards, 0 extra name hits |
+| WW-027 | Chatbot policy/email mismatch (30-day / `winkwear.com`) | `chatbotService.js` | Stale prompt copy | Medium | Align to 7-day policy & `support@winkandwear.com` | Resolved | Live HTTP test passed |
+| WW-028 | Non-functional Contact form & masked fake phone | `Contact.jsx` | Missing `onSubmit`; `+91 9XXXXXXXXX` | Medium | Controlled form with `mailto:` + B2B link | Resolved | Chrome CDP `/contact` 11/11 viewports clean |
+| WW-029 | Cart wiped on refresh; missing UX/B2B/PWA foundations | `ShopContext.jsx`, `App.jsx`, `public/` | No persistence, B2B form, or manifest | Medium | Added `localStorage` cart, Recently Viewed, BackToTop, Share, B2B API/UI, safe PWA | Resolved | Build + 27/27 tests passed |
+| WW-030 | ESLint errors in `FrontEnd` (5) & `Admin` (3) | Multiple JSX files | Unused imports/vars | Low | Removed unused code; fixed `useCallback` deps | Resolved | `FrontEnd`: 0 errors; `Admin`: 0 errors, 0 warnings |
+| WW-031 | Docker daemon not running / config access blocked | Host environment | Sandbox access / stopped daemon | Medium | Run `docker build` locally when Docker Desktop is active | **Blocked** | Documented in `TEST_REPORT.md` |
+| WW-032 | S3 bucket mismatch between deploy scripts | `deploy-frontend.sh` vs `aws-deploy.ps1` | Historical script drift | Medium | Owner to confirm live bucket & align scripts | **Open** | Documented in `DEPLOYMENT_GUIDE.md` |
+| WW-033 | ESLint 9 upstream EOL & deferred major upgrades | `stripe@23`, `dotenv@18`, `google-auth-library@11`, `eslint@10` | Major breaking-change evaluation needed | Low | Upgrade in dedicated branch with staging E2E | **Deferred** | Documented in `SECURITY_AUDIT.md` |
+| WW-034 | Unconfirmed profile details for Rajat Ranjan Mishra & second Priyanshu Singh spelling | `FrontEnd/src/data/teamMembers.js` | Owner input pending | Low | Populate approved photo/bio/role/LinkedIn | **Open (Input Pending)** | Neutral placeholder verified |

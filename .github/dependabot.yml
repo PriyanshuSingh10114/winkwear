@@ -1,0 +1,118 @@
+version: 2
+updates:
+  # Backend (Node.js / Express / Mongoose)
+  - package-ecosystem: "npm"
+    directory: "/BackEnd"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "backend"
+    groups:
+      backend-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      express-ecosystem:
+        patterns:
+          - "express*"
+          - "compression"
+          - "cors"
+          - "helmet"
+      database-ecosystem:
+        patterns:
+          - "mongoose"
+          - "mongodb"
+
+  # FrontEnd (React / Vite / Tailwind)
+  - package-ecosystem: "npm"
+    directory: "/FrontEnd"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "frontend"
+    groups:
+      frontend-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      react-ecosystem:
+        patterns:
+          - "react*"
+          - "@types/react*"
+      vite-and-eslint:
+        patterns:
+          - "vite*"
+          - "@vitejs/*"
+          - "eslint*"
+          - "@eslint/*"
+          - "globals"
+
+  # Admin Panel (React / Vite)
+  - package-ecosystem: "npm"
+    directory: "/Admin"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "admin"
+    groups:
+      admin-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Backend Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/BackEnd"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    labels:
+      - "dependencies"
+      - "docker"
+      - "backend"
+
+  # FrontEnd Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/FrontEnd"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    labels:
+      - "dependencies"
+      - "docker"
+      - "frontend"
+
+  # GitHub Actions Workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Kolkata"
+    labels:
+      - "dependencies"
+      - "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
