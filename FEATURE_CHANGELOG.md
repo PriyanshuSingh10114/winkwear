@@ -21,7 +21,7 @@
 - **Automation & Maintenance:** `.github/dependabot.yml`, `.github/workflows/ci.yml`, `FrontEnd/nginx.conf`, `FrontEnd/.dockerignore`, and `BackEnd/src/utils/escapeHtml.js`.
 
 ## Changed
-- **About Us:** Rebuilt around reusable `FrontEnd/src/data/teamMembers.js` rendering exactly 3 profiles (Priyanshu Singh, Priyanshu Singh, Rajat Ranjan Mishra) in a responsive 3/2/1 card grid. Removed the previously listed extra team profile.
+- **About Us:** Rebuilt around reusable `FrontEnd/src/data/teamMembers.js` rendering exactly 3 profiles (Priyanshu Singh, Priyansh Singh, Rajat Ranjan Mishra — Growth & Go-to-Market Associate) in a responsive 3/2/1 card grid. Removed the previously listed extra team profile.
 - **Mobile Responsiveness:** Fixed horizontal overflow in `CartItems.css`, `PlaceOrder.css`, `ShopCategory.css`, `ProductDisplay.css`, `Navbar.css`, `Chatbot.css`, and `CreatorPicks.css`. Switched mobile product grid to clean 2-col (1-col at `<=340px`).
 - **SEO:** Locked canonical `SITE_URL`, fixed `Product.jsx` JSON-LD INR conversion, added default canonical/OG tags to `index.html`, added `/business-enquiries` and `/products` discovery links.
 - **Security:** Hardened CORS, JWT expiration, Helmet, rate limiting, Multer upload restrictions, TLS verification, server-side COD pricing, duplicate COD order guard, and HTML escaping.

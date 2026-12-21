@@ -43,7 +43,7 @@
 - `GET /api/pincode/abc` → HTTP `400`
 - `POST /subscribe` (empty email) → HTTP `400`
 - `promoUtils` calculations (`SAVE25`, `FLAT50`) → PASS
-- `teamMembers.js` exact 3 names → `["Priyanshu Singh","Priyanshu Singh","Rajat Ranjan Mishra"]`
+- `teamMembers.js` exact 3 names → `["Priyanshu Singh","Priyansh Singh","Rajat Ranjan Mishra"]`
 - `sitemap.xml` valid URLs → 101 URLs (includes `/business-enquiries`)
 - PWA `manifest.json`, `offline.html`, `sw.js` exclusion rules → PASS
 - Zero hardcoded credentials / `"secret_ecom"` in `BackEnd/src` → PASS

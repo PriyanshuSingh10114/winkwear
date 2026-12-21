@@ -139,9 +139,9 @@ Created `.github/dependabot.yml` with weekly Monday (`06:00 Asia/Kolkata`) check
 
 - Created reusable data module: `FrontEnd/src/data/teamMembers.js` (`TEAM_MEMBERS`).
 - **Exact three profiles rendered:**
-  1. **Priyanshu Singh** — Lead Developer / Visionary (`https://github.com/PriyanshuSingh10114`)
-  2. **Priyanshu Singh** — Frontend Developer / Logic Analyzer (`https://github.com/priyanshsingh11`) — *preserved as a distinct individual; note that earlier README/About.jsx spelled this name as "Priyansh Singh". Please confirm preferred public spelling.*
-  3. **Rajat Ranjan Mishra** — Neutral avatar placeholder, configurable `role`, `bio`, `photo`, `github`, and `linkedin` fields left empty (`isConfirmed: false`) so no achievements, titles, or links are fabricated.
+  1. **Priyanshu Singh** — Lead Developer/Visionary (`https://github.com/PriyanshuSingh10114`)
+  2. **Priyansh Singh** — Frontend Developer/Logic Analyzer (`https://github.com/priyanshsingh11`) — *preserved verbatim from original site.*
+  3. **Rajat Ranjan Mishra** — Growth & Go-to-Market Associate *(forward-looking growth responsibilities; photo and LinkedIn left blank until supplied; no historical SEO attribution).*
 - Removed the previously listed extra team profile completely.
 - Grid layout: 3 columns on desktop (`>992px`), 2 columns on tablet (`<=992px`), 1 column on mobile (`<=640px`).
 
