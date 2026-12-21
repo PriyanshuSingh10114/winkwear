@@ -48,15 +48,22 @@ const PlaceOrder = () => {
 
   /* ================= PINCODE HANDLER ================= */
   const handlePincodeChange = async (e) => {
-    const value = e.target.value.replace(/\D/g, "");
+    const value = e.target.value.replace(/\D/g, "").slice(0, 6);
     setFormData((prev) => ({ ...prev, zipCode: value }));
 
-    if (!/^\d{6}$/.test(value)) return;
+    if (value.length < 6) return;
+    if (!/^[1-9]\d{5}$/.test(value)) {
+      toast.error("Please enter a valid 6-digit Indian PIN code (cannot start with 0).", {
+        position: "top-center",
+      });
+      return;
+    }
 
     try {
       setPincodeLoading(true);
       const res = await axios.get(
-        `${import.meta.env.VITE_API_BACKEND_URL}/api/pincode/${value}`
+        `${import.meta.env.VITE_API_BACKEND_URL}/api/pincode/${value}`,
+        { timeout: 6000 }
       );
 
       if (res.data.success) {
@@ -67,10 +74,12 @@ const PlaceOrder = () => {
           country: res.data.country || "India",
         }));
       }
-    } catch {
-      toast.error("Invalid or unsupported pincode", {
-        position: "top-center",
-      });
+    } catch (err) {
+      toast.error(
+        err.response?.data?.message ||
+          "Postal verification service is temporarily unavailable.",
+        { position: "top-center" }
+      );
     } finally {
       setPincodeLoading(false);
     }

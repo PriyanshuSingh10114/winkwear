@@ -44,18 +44,59 @@ const ProductDisplay = ({ product }) => {
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
 
-  const galleryImages = product?.gallery && product.gallery.length
+  const rawGallery = Array.isArray(product?.gallery) && product.gallery.length
     ? product.gallery
-    : [product?.image, product?.image, product?.image];
+    : product?.image || product?.images
+    ? [product.image || product.images]
+    : [];
+  // Deduplicate URLs and never fabricate duplicate thumbnails when only 1 verified image exists
+  const galleryImages = [...new Set(rawGallery.filter((u) => typeof u === "string" && u.trim().length > 0))];
 
   const currentImageIdx = galleryImages.indexOf(mainImage) !== -1 ? galleryImages.indexOf(mainImage) : 0;
   const isWishlisted = product ? isInWishlist(product.id) : false;
 
+  /* PIN code delivery check state */
+  const [pinInput, setPinInput] = useState("");
+  const [pinLoading, setPinLoading] = useState(false);
+  const [pinResult, setPinResult] = useState(null);
+
+  const handleCheckPincode = async (e) => {
+    e.preventDefault();
+    const cleaned = pinInput.trim();
+    if (!/^[1-9]\d{5}$/.test(cleaned)) {
+      setPinResult({
+        type: "error",
+        text: "Enter a valid 6-digit Indian PIN code (cannot start with 0).",
+      });
+      return;
+    }
+    try {
+      setPinLoading(true);
+      setPinResult(null);
+      const apiBase = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/+$/, "");
+      const res = await axios.get(`${apiBase}/api/pincode/${cleaned}`, { timeout: 6000 });
+      if (res.data?.success) {
+        setPinResult({
+          type: "info",
+          text: res.data.message || `Location found: ${res.data.city}, ${res.data.state}. Shipping availability cannot currently be confirmed.`,
+        });
+      }
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        "Postal verification service is temporarily unavailable. Please try again later.";
+      setPinResult({ type: "error", text: msg });
+    } finally {
+      setPinLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (product) {
-      setMainImage(product.image);
+      setMainImage(product.image || product.images || "");
       setSelectedSize("");
       setQuantity(1);
+      setPinResult(null);
 
       /* Fetch Live Rating Stats */
       axios
@@ -202,17 +243,19 @@ const ProductDisplay = ({ product }) => {
       <div className="productdisplay" role="main">
         {/* LEFT */}
         <div className="productdisplay-left">
-          <div className="productdisplay-img-list">
-            {galleryImages.map((src, idx) => (
-              <button
-                key={idx}
-                className={`thumb-btn ${mainImage === src ? "active" : ""}`}
-                onClick={() => setMainImage(src)}
-              >
-                <img src={src} alt={`${product.name} thumbnail ${idx + 1}`} />
-              </button>
-            ))}
-          </div>
+          {galleryImages.length > 1 && (
+            <div className="productdisplay-img-list">
+              {galleryImages.map((src, idx) => (
+                <button
+                  key={`${product.id}-thumb-${idx}`}
+                  className={`thumb-btn ${mainImage === src ? "active" : ""}`}
+                  onClick={() => setMainImage(src)}
+                >
+                  <img src={src} alt={`${product.name} thumbnail ${idx + 1}`} />
+                </button>
+              ))}
+            </div>
+          )}
 
           <div
             className="productdisplay-img"
@@ -400,6 +443,36 @@ const ProductDisplay = ({ product }) => {
             <p className="productdisplay-right-category">
               <span>Returns:</span> 7-day return &amp; exchange for unused items with tags intact.
             </p>
+            <form className="pd-pincode-form" onSubmit={handleCheckPincode}>
+              <label htmlFor="pd-pincode-input" className="pd-pincode-label">
+                Check PIN Code Location
+              </label>
+              <div className="pd-pincode-row">
+                <input
+                  id="pd-pincode-input"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  placeholder="Enter 6-digit PIN"
+                  value={pinInput}
+                  onChange={(e) => {
+                    setPinInput(e.target.value.replace(/\D/g, "").slice(0, 6));
+                    setPinResult(null);
+                  }}
+                />
+                <button type="submit" disabled={pinLoading}>
+                  {pinLoading ? "Checking..." : "Check"}
+                </button>
+              </div>
+              {pinResult && (
+                <p
+                  role="status"
+                  className={`pd-pincode-msg ${pinResult.type}`}
+                >
+                  {pinResult.text}
+                </p>
+              )}
+            </form>
             <div className="pd-share-row">
               <button
                 type="button"

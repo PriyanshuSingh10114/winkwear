@@ -198,6 +198,63 @@
   border-color: rgba(0, 0, 0, 0.12);
 }
 
+.pd-pincode-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+.pd-pincode-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.pd-pincode-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pd-pincode-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  font-size: 14px;
+}
+
+.pd-pincode-row button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  background: var(--color-gold);
+  color: #0d0d0d;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pd-pincode-msg {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.pd-pincode-msg.info {
+  color: var(--color-gold);
+}
+
+.pd-pincode-msg.error {
+  color: #e63946;
+}
+
 .pd-title {
   font-size: 36px;
   font-weight: 700;
