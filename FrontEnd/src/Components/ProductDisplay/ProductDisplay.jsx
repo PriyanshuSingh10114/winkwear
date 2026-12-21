@@ -5,7 +5,7 @@ import star_dull_icon from "../Assets/star_dull_icon.png";
 import { ShopContext } from "../../Context/ShopContext";
 import { WishlistContext } from "../../Context/WishlistContext";
 import { formatPrice } from "../../utils/formatPrice";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import Item from "../Item/Item";
 import { FaHeart, FaRegHeart, FaRulerHorizontal, FaTimes, FaShareAlt, FaWhatsapp } from "react-icons/fa";
@@ -16,6 +16,7 @@ const MAX_QTY_PER_PRODUCT = 10;
 
 const ProductDisplay = ({ product }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { addToCart, all_product } = useContext(ShopContext);
   const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
@@ -115,7 +116,11 @@ const ProductDisplay = ({ product }) => {
       return;
     }
 
-    addToCart(product.id, quantity);
+    const ok = addToCart(product.id, quantity);
+    if (!ok) {
+      navigate("/login", { state: { from: location.pathname } });
+      return;
+    }
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -282,7 +287,7 @@ const ProductDisplay = ({ product }) => {
             <div className="productdisplay-right-price-new">
               {formatPrice(product.new_price)}
             </div>
-            {product.old_price && (
+            {product.old_price && Number(product.old_price) > Number(product.new_price) && (
               <div className="productdisplay-right-price-old">
                 {formatPrice(product.old_price)}
               </div>
@@ -361,7 +366,11 @@ const ProductDisplay = ({ product }) => {
                   alert("Please select a size first.");
                   return;
                 }
-                addToCart(product.id, quantity);
+                const ok = addToCart(product.id, quantity);
+                if (!ok) {
+                  navigate("/login", { state: { from: location.pathname } });
+                  return;
+                }
                 navigate("/place-order");
               }}
             >

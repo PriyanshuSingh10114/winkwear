@@ -1,11 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./CSS/LoginSignup.css";
 import bgIntro from "../Components/Assets/bgintro.webp";
 import SEO from "../Components/SEO/SEO";
 
 const LoginSignup = () => {
-  const [state, setState] = useState("Login");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTarget =
+    typeof location.state?.from === "string" && location.state.from.startsWith("/")
+      ? location.state.from
+      : "/";
 
+  const [state, setState] = useState("Login");
+  const [agreed, setAgreed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -14,9 +24,43 @@ const LoginSignup = () => {
     confirmPassword: "",
   });
 
+  const handleGoogleResponse = useCallback(
+    async (response) => {
+      setErrorMsg("");
+      try {
+        const res = await fetch(
+          `${import.meta.env.VITE_API_BACKEND_URL}/auth/google`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ credential: response.credential }),
+          }
+        );
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem("auth-token", data.token);
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              name: data.name || "User",
+              email: data.email || "",
+            })
+          );
+          navigate(redirectTarget, { replace: true });
+        } else {
+          setErrorMsg(data.message || "Google authentication failed.");
+        }
+      } catch {
+        setErrorMsg("Unable to reach authentication server. Please try again.");
+      }
+    },
+    [navigate, redirectTarget]
+  );
+
   /* ================= GOOGLE AUTH INIT ================= */
   useEffect(() => {
-    if (!window.google) return;
+    if (!window.google || !import.meta.env.VITE_GOOGLE_CLIENT_ID) return;
 
     window.google.accounts.id.initialize({
       client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
@@ -32,85 +76,50 @@ const LoginSignup = () => {
         width: 300,
       });
     }
-  }, [state]);
+  }, [state, handleGoogleResponse]);
 
-  /* ================= GOOGLE CALLBACK ================= */
-  const handleGoogleResponse = async (response) => {
-    try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_BACKEND_URL}/auth/google`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ credential: response.credential }),
-        }
-      );
-
-      const data = await res.json();
-
-      if (data.success) {
-        localStorage.setItem("auth-token", data.token);
-
-        // ✅ SAVE USER INFO
-        localStorage.setItem(
-          "user",
-          JSON.stringify({
-            name: data.name || "User",
-            email: data.email || "",
-          })
-        );
-
-        window.location.replace("/");
-      } else {
-        alert("Google authentication failed");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Google login error");
-    }
-  };
-
-  /* ================= FORM HANDLER ================= */
   const changeHandler = (e) => {
+    setErrorMsg("");
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   /* ================= LOGIN ================= */
   const login = async () => {
-    if (!formData.email || !formData.password) {
-      alert("Please enter email and password");
+    if (!formData.email.trim() || !formData.password) {
+      setErrorMsg("Please enter your email and password.");
       return;
     }
 
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/login`,
-      {
+    try {
+      setSubmitting(true);
+      setErrorMsg("");
+      const res = await fetch(`${import.meta.env.VITE_API_BACKEND_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: formData.email,
+          email: formData.email.trim(),
           password: formData.password,
         }),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem("auth-token", data.token);
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            name: data.name || "User",
+            email: data.email || formData.email.trim(),
+          })
+        );
+        navigate(redirectTarget, { replace: true });
+      } else {
+        setErrorMsg(data.message || "Invalid email or password.");
       }
-    );
-
-    const data = await res.json();
-
-    if (data.success) {
-      localStorage.setItem("auth-token", data.token);
-
-      // ✅ SAVE USER INFO
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          name: data.name || "User",
-          email: formData.email,
-        })
-      );
-
-      window.location.replace("/");
-    } else {
-      alert("Invalid credentials");
+    } catch {
+      setErrorMsg("Unable to connect to server. Please try again later.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -118,44 +127,47 @@ const LoginSignup = () => {
   const signup = async () => {
     const { name, email, password, confirmPassword } = formData;
 
-    if (!name || !email || !password || !confirmPassword) {
-      alert("Please fill all fields");
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      setErrorMsg("Please fill in all fields.");
       return;
     }
-
     if (password.length < 8) {
-      alert("Password must be at least 8 characters long");
+      setErrorMsg("Password must be at least 8 characters long.");
       return;
     }
-
     if (password !== confirmPassword) {
-      alert("Passwords do not match");
+      setErrorMsg("Passwords do not match.");
+      return;
+    }
+    if (!agreed) {
+      setErrorMsg("Please agree to the terms and privacy policy.");
       return;
     }
 
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/signup`,
-      {
+    try {
+      setSubmitting(true);
+      setErrorMsg("");
+      const res = await fetch(`${import.meta.env.VITE_API_BACKEND_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem("auth-token", data.token);
+        localStorage.setItem(
+          "user",
+          JSON.stringify({ name: data.name || name.trim(), email: data.email || email.trim() })
+        );
+        navigate(redirectTarget, { replace: true });
+      } else {
+        setErrorMsg(data.message || "Signup failed. Please check your details.");
       }
-    );
-
-    const data = await res.json();
-
-    if (data.success) {
-      localStorage.setItem("auth-token", data.token);
-
-      // ✅ SAVE USER INFO
-      localStorage.setItem(
-        "user",
-        JSON.stringify({ name: data.name || name, email: data.email || email })
-      );
-
-      window.location.replace("/");
-    } else {
-      alert(data.message || "Signup failed");
+    } catch {
+      setErrorMsg("Unable to connect to server. Please try again later.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -165,8 +177,14 @@ const LoginSignup = () => {
       style={{ background: `url(${bgIntro}) center/cover` }}
     >
       <SEO title="Account Login & Sign Up | Wink & Wear" robots="noindex, nofollow" />
-      <div className="loginsignup-container">
-
+      <form
+        className="loginsignup-container"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (state === "Login") login();
+          else signup();
+        }}
+      >
         <h1>{state}</h1>
 
         <div className="loginsignup-fields">
@@ -174,6 +192,7 @@ const LoginSignup = () => {
             <input
               type="text"
               name="name"
+              autoComplete="name"
               value={formData.name}
               onChange={changeHandler}
               placeholder="Your Name"
@@ -183,6 +202,8 @@ const LoginSignup = () => {
           <input
             type="email"
             name="email"
+            autoComplete="email"
+            inputMode="email"
             value={formData.email}
             onChange={changeHandler}
             placeholder="Email"
@@ -191,6 +212,7 @@ const LoginSignup = () => {
           <input
             type="password"
             name="password"
+            autoComplete={state === "Login" ? "current-password" : "new-password"}
             value={formData.password}
             onChange={changeHandler}
             placeholder="Password"
@@ -200,6 +222,7 @@ const LoginSignup = () => {
             <input
               type="password"
               name="confirmPassword"
+              autoComplete="new-password"
               value={formData.confirmPassword}
               onChange={changeHandler}
               placeholder="Confirm Password"
@@ -207,8 +230,14 @@ const LoginSignup = () => {
           )}
         </div>
 
-        <button onClick={state === "Login" ? login : signup}>
-          Continue
+        {errorMsg && (
+          <p role="alert" style={{ color: "#e63946", fontSize: "0.9rem", margin: "10px 0 0" }}>
+            {errorMsg}
+          </p>
+        )}
+
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Please wait..." : "Continue"}
         </button>
 
         <div className="google-auth">
@@ -221,20 +250,27 @@ const LoginSignup = () => {
         {state === "Sign Up" ? (
           <p className="loginsignup-login">
             Already have an account?
-            <span onClick={() => setState("Login")}> Login here</span>
+            <span onClick={() => { setState("Login"); setErrorMsg(""); }}> Login here</span>
           </p>
         ) : (
           <p className="loginsignup-login">
             Create an account?
-            <span onClick={() => setState("Sign Up")}> Click here</span>
+            <span onClick={() => { setState("Sign Up"); setErrorMsg(""); }}> Click here</span>
           </p>
         )}
 
-        <div className="loginsignup-agree">
-          <input type="checkbox" />
-          <p>I agree to the terms & privacy policy</p>
-        </div>
-      </div>
+        <label className="loginsignup-agree" style={{ cursor: "pointer" }}>
+          <input
+            type="checkbox"
+            checked={agreed}
+            onChange={(e) => {
+              setAgreed(e.target.checked);
+              setErrorMsg("");
+            }}
+          />
+          <span>I agree to the terms &amp; privacy policy</span>
+        </label>
+      </form>
     </div>
   );
 };

@@ -3,18 +3,21 @@ import "./QuickViewModal.css";
 import { ShopContext } from "../../Context/ShopContext";
 import { WishlistContext } from "../../Context/WishlistContext";
 import { formatPrice } from "../../utils/formatPrice";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { createProductSlug } from "../../utils/slugify";
-import { FaHeart, FaRegHeart, FaTimes, FaStar } from "react-icons/fa";
+import { FaHeart, FaRegHeart, FaTimes } from "react-icons/fa";
 
 const sizes = ["S", "M", "L", "XL", "XXL"];
 
 const QuickViewModal = ({ product, onClose }) => {
   const { addToCart } = useContext(ShopContext);
   const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [selectedSize, setSelectedSize] = useState("");
   const [added, setAdded] = useState(false);
+  const [sizeError, setSizeError] = useState("");
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -35,10 +38,16 @@ const QuickViewModal = ({ product, onClose }) => {
 
   const handleAddToCart = () => {
     if (!selectedSize) {
-      alert("Please select a size before adding to cart.");
+      setSizeError("Please select a size before adding to cart.");
       return;
     }
-    addToCart(product.id, 1);
+    setSizeError("");
+    const ok = addToCart(product.id, 1);
+    if (!ok) {
+      onClose();
+      navigate("/login", { state: { from: location.pathname } });
+      return;
+    }
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -81,12 +90,20 @@ const QuickViewModal = ({ product, onClose }) => {
                   <button
                     key={sz}
                     className={`size-btn ${selectedSize === sz ? "active" : ""}`}
-                    onClick={() => setSelectedSize(sz)}
+                    onClick={() => {
+                      setSelectedSize(sz);
+                      setSizeError("");
+                    }}
                   >
                     {sz}
                   </button>
                 ))}
               </div>
+              {sizeError && (
+                <p role="alert" style={{ color: "#e63946", fontSize: "0.85rem", marginTop: "6px" }}>
+                  {sizeError}
+                </p>
+              )}
             </div>
 
             {/* Actions */}
