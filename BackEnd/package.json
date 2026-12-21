@@ -32,6 +32,6 @@
     "mongoose": "^9.13.6",
     "multer": "^2.5.0",
     "nodemailer": "^10.6.10",
-    "stripe": "22.2.0"
+    "stripe": "23.4.0"
   }
 }
