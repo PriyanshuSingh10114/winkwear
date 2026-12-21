@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './ListProduct.css';
-import crossIcon from '../../Assets/cross_icon.png';
+import crossIcon from '../../assets/cross_icon.png';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
