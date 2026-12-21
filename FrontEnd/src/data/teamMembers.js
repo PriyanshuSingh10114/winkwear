@@ -42,7 +42,7 @@ export const TEAM_MEMBERS = [
   {
     id: "rajat-ranjan-mishra",
     name: "Rajat Ranjan Mishra",
-    role: "Growth & Go-to-Market Associate",
+    role: "Growth & Marketing Associate",
     bio: "Focused on market research, customer acquisition, SEO strategy, competitor analysis, marketing campaigns, and business development for Wink & Wear’s next phase of growth. Combines commercial focus with hands-on technical curiosity across JavaScript, TypeScript, Python, and notebook-based data work reflected in his public GitHub projects.",
     highlights: [
       "Market Research & Competitor Analysis",
@@ -56,7 +56,7 @@ export const TEAM_MEMBERS = [
       transform: "scale(2.85)",
       transformOrigin: "48% 41%",
     },
-    photoAlt: "Rajat Ranjan Mishra, Growth & Go-to-Market Associate at Wink & Wear",
+    photoAlt: "Rajat Ranjan Mishra, Growth & Marketing Associate at Wink & Wear",
     initials: "RM",
     github: "https://github.com/rajat1818",
     linkedin: "",

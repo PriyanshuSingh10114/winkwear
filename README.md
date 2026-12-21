@@ -163,4 +163,4 @@ npm run lint --prefix Admin && npm run build --prefix Admin
 
 - **Priyanshu Singh** — Lead Developer/Visionary ([GitHub](https://github.com/PriyanshuSingh10114))
 - **Priyansh Singh** — Frontend Developer/Logic Analyzer ([GitHub](https://github.com/priyanshsingh11))
-- **Rajat Ranjan Mishra** — Growth & Go-to-Market Associate ([GitHub](https://github.com/rajat1818)) *(photo and LinkedIn pending)*
+- **Rajat Ranjan Mishra** — Growth & Marketing Associate ([GitHub](https://github.com/rajat1818)) *(LinkedIn pending)*
