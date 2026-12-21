@@ -1,6 +1,7 @@
 const crypto = require("crypto");
+const path = require("path");
 require("dotenv").config({
-  path: require("path").join(process.cwd(), ".env"),
+  path: path.resolve(__dirname, "../../.env"),
 });
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -46,4 +47,13 @@ module.exports = {
     process.env.CLIENT_URL ||
     process.env.VITE_API_FRONTEND_URL ||
     "http://localhost:5173",
+  // Cashfree Payment Gateway (optional — disabled until configured)
+  CASHFREE_APP_ID: process.env.CASHFREE_APP_ID || "",
+  CASHFREE_SECRET_KEY: process.env.CASHFREE_SECRET_KEY || "",
+  CASHFREE_ENV: (process.env.CASHFREE_ENV || "sandbox").toLowerCase(),
+  CASHFREE_API_VERSION: process.env.CASHFREE_API_VERSION || "2025-01-01",
+  CASHFREE_WEBHOOK_URL: process.env.CASHFREE_WEBHOOK_URL || "",
+  CASHFREE_RETURN_URL: process.env.CASHFREE_RETURN_URL || "",
+  CASHFREE_UPI_QR_ENABLED:
+    String(process.env.CASHFREE_UPI_QR_ENABLED || "false").toLowerCase() === "true",
 };

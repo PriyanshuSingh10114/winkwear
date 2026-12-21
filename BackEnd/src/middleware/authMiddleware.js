@@ -17,18 +17,36 @@ const extractToken = (req) => {
 const authMiddleware = async (req, res, next) => {
   const token = extractToken(req);
   if (!token) {
-    return res.status(401).json({ success: false, errors: "Authentication required" });
+    return res.status(401).json({
+      success: false,
+      code: "AUTH_REQUIRED",
+      message: "Please log in to continue.",
+      errors: "Authentication required",
+    });
   }
 
   try {
     const data = jwt.verify(token, env.JWT_SECRET);
     if (!data?.user?.id) {
-      return res.status(401).json({ success: false, errors: "Invalid token payload" });
+      return res.status(401).json({
+        success: false,
+        code: "TOKEN_INVALID",
+        message: "Your session is invalid. Please log in again.",
+        errors: "Invalid token payload",
+      });
     }
     req.user = data.user;
     next();
-  } catch {
-    return res.status(401).json({ success: false, errors: "Invalid or expired token" });
+  } catch (err) {
+    const isExpired = err?.name === "TokenExpiredError";
+    return res.status(401).json({
+      success: false,
+      code: isExpired ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
+      message: isExpired
+        ? "Your session has expired. Please log in again."
+        : "Your session is invalid or has reset. Please log in again.",
+      errors: "Invalid or expired token",
+    });
   }
 };
 

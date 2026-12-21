@@ -20,10 +20,23 @@ const Orders = () => {
 
     axios
       .get(`${import.meta.env.VITE_API_BACKEND_URL}/api/orders/myorders`, {
-        headers: { "auth-token": token },
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "auth-token": token,
+        },
       })
       .then((res) => setOrders(Array.isArray(res.data) ? res.data : []))
-      .catch(() => setError("Unable to load your orders right now."))
+      .catch((err) => {
+        if (err.response?.status === 401) {
+          localStorage.removeItem("auth-token");
+          localStorage.removeItem("user");
+          setError(
+            err.response?.data?.message || "Your session has expired. Please log in again."
+          );
+          return;
+        }
+        setError("Unable to load your orders right now.");
+      })
       .finally(() => setLoading(false));
   }, []);
 

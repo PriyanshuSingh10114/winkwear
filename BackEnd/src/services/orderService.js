@@ -7,6 +7,13 @@ const { calculateOrderTotals } = require("../utils/promoUtils");
 const env = require("../config/env");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const INDIAN_PIN_REGEX = /^[1-9]\d{5}$/;
+
+const createHttpError = (status, message) => {
+  const err = new Error(message);
+  err.status = status;
+  return err;
+};
 
 const placeOrder = async (userId, orderData = {}) => {
   const { email, name, order, address, items, couponCode } = orderData;
@@ -15,15 +22,35 @@ const placeOrder = async (userId, orderData = {}) => {
     !email ||
     !EMAIL_REGEX.test(String(email).trim()) ||
     !name ||
+    !String(name).trim() ||
     !order ||
     !address ||
     !Array.isArray(items) ||
     !items.length
   ) {
-    throw new Error("Invalid order payload");
+    throw createHttpError(400, "Invalid order payload");
   }
 
-  // Fetch authoritative prices from MongoDB when products exist in DB
+  const cleanStreet = String(address.street || "").trim();
+  const cleanPhone = String(address.phone || "").replace(/\D/g, "");
+  const cleanPincode = String(address.pincode || address.zipCode || "").trim();
+
+  if (!cleanStreet || cleanPhone.length < 10) {
+    throw createHttpError(400, "Invalid shipping address or phone number");
+  }
+  if (!INDIAN_PIN_REGEX.test(cleanPincode)) {
+    throw createHttpError(400, "Invalid 6-digit Indian PIN code");
+  }
+
+  const requestedMethod = String(order.paymentMethod || "COD").toUpperCase().trim();
+  if (requestedMethod !== "COD") {
+    throw createHttpError(
+      400,
+      "Selected payment method is not currently available for direct order placement."
+    );
+  }
+
+  // Fetch authoritative prices & stock from MongoDB when products exist in DB
   const productIds = items.map((i) => Number(i.productId)).filter(Boolean);
   const dbProducts = await Product.find({ id: { $in: productIds } }).lean();
   const dbProductMap = new Map(dbProducts.map((p) => [p.id, p]));
@@ -37,12 +64,26 @@ const placeOrder = async (userId, orderData = {}) => {
     if (!productId || quantity <= 0) continue;
 
     const dbProduct = dbProductMap.get(productId);
+    if (dbProduct) {
+      if (dbProduct.available === false) {
+        throw createHttpError(400, `Product "${dbProduct.name}" is currently unavailable.`);
+      }
+      if (typeof dbProduct.stock === "number" && dbProduct.stock < quantity) {
+        throw createHttpError(
+          400,
+          dbProduct.stock <= 0
+            ? `Product "${dbProduct.name}" is out of stock.`
+            : `Only ${dbProduct.stock} unit(s) available for "${dbProduct.name}".`
+        );
+      }
+    }
+
     const unitPrice = dbProduct ? Number(dbProduct.new_price) : Number(item.price);
     const itemName = dbProduct ? String(dbProduct.name) : String(item.name || "").trim();
     const itemImage = dbProduct ? String(dbProduct.images || dbProduct.image || "") : String(item.image || "");
 
     if (!itemName || !Number.isFinite(unitPrice) || unitPrice <= 0) {
-      throw new Error(`Invalid price or item data for product #${productId}`);
+      throw createHttpError(400, `Invalid price or item data for product #${productId}`);
     }
 
     subtotal += unitPrice * quantity;
@@ -56,12 +97,16 @@ const placeOrder = async (userId, orderData = {}) => {
   }
 
   if (!detailedItems.length) {
-    throw new Error("Invalid cart items");
+    throw createHttpError(400, "Invalid cart items");
   }
 
   // Recompute totals authoritatively server-side
   const totals = calculateOrderTotals(subtotal, couponCode || order.promoCode || "");
-  const allowedPaymentMethod = order.paymentMethod === "COD" ? "COD" : "COD";
+  if (totals.total <= 0) {
+    throw createHttpError(400, "Invalid order total");
+  }
+
+  const allowedPaymentMethod = "COD";
 
   // Duplicate order guard: block accidental double-submit within 15 seconds
   const recentCutoff = new Date(Date.now() - 15 * 1000);
@@ -85,18 +130,21 @@ const placeOrder = async (userId, orderData = {}) => {
     address: {
       name: String(name).trim().slice(0, 100),
       phone: String(address.phone || "").trim().slice(0, 20),
-      street: String(address.street || "").trim().slice(0, 200),
+      street: cleanStreet.slice(0, 200),
       city: String(address.city || "").trim().slice(0, 100),
       state: String(address.state || "").trim().slice(0, 100),
-      pincode: String(address.pincode || address.zipCode || "").trim().slice(0, 20),
+      pincode: cleanPincode,
       country: String(address.country || "India").trim().slice(0, 80),
     },
     subtotal: totals.subtotal,
     discount: totals.discount,
     shipping: totals.shipping,
     total: totals.total,
+    currency: "INR",
     promoCode: totals.appliedCode,
     paymentMethod: allowedPaymentMethod,
+    paymentProvider: "cod",
+    paymentStatus: "pending",
     status: "Placed",
     tracking: [{ step: "Order Placed", date: new Date() }],
   });
@@ -213,10 +261,33 @@ const getPaymentStatus = async (userId, orderId) => {
     .lean();
 };
 
+const getAllOrdersAdmin = async () => {
+  return await Order.find({})
+    .sort({ createdAt: -1 })
+    .populate("userId", "name email")
+    .lean();
+};
+
+const updateOrderStatusAdmin = async (orderId, nextStatus) => {
+  const allowed = ["Pending Payment", "Placed", "Processing", "Shipped", "Delivered", "Cancelled"];
+  if (!mongoose.Types.ObjectId.isValid(orderId) || !allowed.includes(nextStatus)) {
+    throw createHttpError(400, "Invalid order ID or status.");
+  }
+  const order = await Order.findById(orderId);
+  if (!order) return null;
+
+  order.status = nextStatus;
+  order.tracking.push({ step: `Status updated to ${nextStatus}`, date: new Date() });
+  await order.save();
+  return order;
+};
+
 module.exports = {
   placeOrder,
   getMyOrders,
   getOrderById,
   cancelOrder,
   getPaymentStatus,
+  getAllOrdersAdmin,
+  updateOrderStatusAdmin,
 };

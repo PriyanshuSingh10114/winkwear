@@ -30,13 +30,40 @@ const orderSchema = new mongoose.Schema(
 
     paymentMethod: {
       type: String,
+      enum: ["COD", "CASHFREE", "CASHFREE_UPI_QR"],
       default: "COD",
+    },
+
+    paymentProvider: {
+      type: String,
+      default: "cod",
     },
 
     paymentStatus: {
       type: String,
       enum: ["pending", "paid", "failed", "refunded"],
       default: "pending",
+    },
+
+    cashfreeOrderId: {
+      type: String,
+      sparse: true,
+      index: true,
+    },
+
+    paymentSessionId: {
+      type: String,
+      sparse: true,
+    },
+
+    cfPaymentId: {
+      type: String,
+      sparse: true,
+    },
+
+    webhookIdempotencyKeys: {
+      type: [String],
+      default: [],
     },
 
     stripeSessionId: {
@@ -63,12 +90,12 @@ const orderSchema = new mongoose.Schema(
     total: Number,
     currency: {
       type: String,
-      default: "usd",
+      default: "INR",
     },
 
     status: {
       type: String,
-      enum: ["Placed", "Processing", "Shipped", "Delivered", "Cancelled"],
+      enum: ["Pending Payment", "Placed", "Processing", "Shipped", "Delivered", "Cancelled"],
       default: "Placed",
     },
 

@@ -1,20 +1,23 @@
 const orderService = require("../services/orderService");
 
-const placeOrder = async (req, res, next) => {
+const placeOrder = async (req, res) => {
   try {
     const orderId = await orderService.placeOrder(req.user.id, req.body);
     res.json({
       success: true,
       orderId,
+      paymentMethod: "COD",
+      paymentStatus: "pending",
+      status: "Placed",
     });
   } catch (error) {
-    if (error.message.includes("Invalid")) {
+    if (error.status === 400 || error.message?.includes("Invalid")) {
       return res.status(400).json({
         success: false,
         message: error.message,
       });
     }
-    console.error("Order error:", error);
+    console.error("Order error:", error.message);
     res.status(500).json({
       success: false,
       message: "Server error while placing order",
@@ -80,10 +83,36 @@ const getPaymentStatus = async (req, res, next) => {
   }
 };
 
+const getAllOrdersAdmin = async (req, res, next) => {
+  try {
+    const orders = await orderService.getAllOrdersAdmin();
+    res.json({ success: true, orders });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateOrderStatusAdmin = async (req, res, next) => {
+  try {
+    const order = await orderService.updateOrderStatusAdmin(req.params.id, req.body?.status);
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+    res.json({ success: true, order });
+  } catch (error) {
+    if (error.status === 400) {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+    next(error);
+  }
+};
+
 module.exports = {
   placeOrder,
   getMyOrders,
   getOrderById,
   cancelOrder,
   getPaymentStatus,
+  getAllOrdersAdmin,
+  updateOrderStatusAdmin,
 };

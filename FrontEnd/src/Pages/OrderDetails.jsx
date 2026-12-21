@@ -17,18 +17,33 @@ const OrderDetails = () => {
 
   /* ================= FETCH ORDER ================= */
   useEffect(() => {
+    const token = localStorage.getItem("auth-token");
+    if (!token) {
+      toast.error("Please log in to view this order.");
+      navigate("/login", { state: { from: `/orders/${orderId}` }, replace: true });
+      return;
+    }
+
     const fetchOrder = async () => {
       try {
         const res = await axios.get(
           `${import.meta.env.VITE_API_BACKEND_URL}/api/orders/${orderId}`,
           {
             headers: {
-              "auth-token": localStorage.getItem("auth-token"),
+              Authorization: `Bearer ${token}`,
+              "auth-token": token,
             },
           }
         );
         setOrder(res.data);
-      } catch {
+      } catch (err) {
+        if (err.response?.status === 401) {
+          localStorage.removeItem("auth-token");
+          localStorage.removeItem("user");
+          toast.error("Your session has expired. Please log in again.");
+          navigate("/login", { state: { from: `/orders/${orderId}` }, replace: true });
+          return;
+        }
         toast.error("Unable to load order");
       } finally {
         setLoading(false);
@@ -36,7 +51,7 @@ const OrderDetails = () => {
     };
 
     fetchOrder();
-  }, [orderId]);
+  }, [orderId, navigate]);
 
   /* ================= CANCEL ORDER ================= */
   const handleCancelOrder = async () => {
@@ -44,12 +59,14 @@ const OrderDetails = () => {
 
     try {
       setCancelLoading(true);
+      const token = localStorage.getItem("auth-token");
       await axios.put(
         `${import.meta.env.VITE_API_BACKEND_URL}/api/orders/cancel/${orderId}`,
         {},
         {
           headers: {
-            "auth-token": localStorage.getItem("auth-token"),
+            Authorization: `Bearer ${token}`,
+            "auth-token": token,
           },
         }
       );
@@ -81,6 +98,8 @@ const OrderDetails = () => {
       <div className="order-meta">
         <p><strong>Order ID:</strong> {order._id}</p>
         <p><strong>Status:</strong> {order.status}</p>
+        <p><strong>Payment Method:</strong> {order.paymentMethod === "COD" ? "Cash on Delivery" : order.paymentMethod}</p>
+        <p><strong>Payment Status:</strong> {order.paymentStatus ? order.paymentStatus.charAt(0).toUpperCase() + order.paymentStatus.slice(1) : "Pending"}</p>
         <p>
           <strong>Placed On:</strong>{" "}
           {new Date(order.createdAt).toDateString()}
