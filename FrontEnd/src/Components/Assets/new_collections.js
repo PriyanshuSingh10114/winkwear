@@ -21,8 +21,8 @@ let new_collections = [
     style: "casual",
     occasion: "vacation",
     image: p5_img,
-    new_price: 38.0,
-    old_price: 74.99,
+    new_price: 849,
+    old_price: 1649,
     description:
       "A lightweight beach cover-up designed for sunny days. Breathable fabric makes it perfect for layering over swimwear during vacations."
   },
@@ -35,8 +35,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: img8,
-    new_price: 50.0,
-    old_price: 99.99,
+    new_price: 1099,
+    old_price: 2199,
     description:
       "A cozy knit cardigan sweater designed for layering. Offers warmth and comfort with a versatile everyday look."
   },
@@ -49,8 +49,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: img10,
-    new_price: 36.0,
-    old_price: 69.99,
+    new_price: 799,
+    old_price: 1549,
     description:
       "Classic denim shorts crafted for summer comfort. Perfect for casual outings and relaxed styling."
   },
@@ -63,8 +63,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: img14,
-    new_price: 50.0,
-    old_price: 99.99,
+    new_price: 1099,
+    old_price: 2199,
     description:
       "A fashionable blouse featuring puffed sleeves for a modern feminine look. Comfortable and versatile."
   },
@@ -77,8 +77,8 @@ let new_collections = [
     style: "smart casual",
     occasion: "daily",
     image: men6,
-    new_price: 35.0,
-    old_price: 69.99,
+    new_price: 749,
+    old_price: 1549,
     description:
       "A striped polo shirt blending casual comfort with a smart finish. Perfect for relaxed outings and semi-casual events."
   },
@@ -91,8 +91,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: men8,
-    new_price: 52.0,
-    old_price: 99.99,
+    new_price: 1149,
+    old_price: 2199,
     description:
       "Slim fit jeans designed for modern casual wear. Comfortable stretch fabric with a sharp everyday look."
   },
@@ -105,8 +105,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: men9,
-    new_price: 42.0,
-    old_price: 79.99,
+    new_price: 899,
+    old_price: 1749,
     description:
       "A breathable linen shirt crafted for warm weather comfort. Ideal for casual outings and summer styling."
   },
@@ -119,8 +119,8 @@ let new_collections = [
     style: "athletic",
     occasion: "daily",
     image: p20_img,
-    new_price: 68.0,
-    old_price: 129.99,
+    new_price: 1499,
+    old_price: 2849,
     description:
       "A performance sports jacket engineered for mobility and durability. Suitable for training and active lifestyles."
   },
@@ -133,8 +133,8 @@ let new_collections = [
     style: "formal",
     occasion: "office",
     image: p21_img,
-    new_price: 110.0,
-    old_price: 199.0,
+    new_price: 2399,
+    old_price: 2999,
     description:
       "A formal blazer jacket designed for sharp silhouettes and professional styling. Ideal for office and events."
   },
@@ -147,8 +147,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: p22_img,
-    new_price: 60.0,
-    old_price: 115.0,
+    new_price: 1299,
+    old_price: 2549,
     description:
       "A layered winter hoodie offering enhanced warmth and comfort. Perfect for cold-weather casual wear."
   },
@@ -161,8 +161,8 @@ let new_collections = [
     style: "casual",
     occasion: "daily",
     image: p3_img,
-    new_price: 42.0,
-    old_price: 79.99,
+    new_price: 899,
+    old_price: 1749,
     description:
       "A vintage-inspired sweater with retro charm, offering warmth and comfort. Perfect for relaxed winter outfits with a nostalgic aesthetic."
   },
@@ -175,8 +175,8 @@ let new_collections = [
     style: "formal",
     occasion: "office",
     image: p4_img,
-    new_price: 68.0,
-    old_price: 125.99,
+    new_price: 1499,
+    old_price: 2749,
     description:
       "A premium silk blouse designed with a luxurious feel and refined finish. Ideal for professional settings and elegant day-to-night looks."
   }

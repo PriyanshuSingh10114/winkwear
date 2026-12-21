@@ -106,7 +106,7 @@ const placeOrder = async (userId, orderData = {}) => {
   const itemsHtml = detailedItems
     .map(
       (item) =>
-        `<tr><td>${escapeHtml(item.name)}</td><td align="center">${item.quantity}</td><td align="right">${escapeHtml(item.price.toFixed(2))}</td></tr>`
+        `<tr><td>${escapeHtml(item.name)}</td><td align="center">${item.quantity}</td><td align="right">₹${Math.round(item.price)}</td></tr>`
     )
     .join("");
 
@@ -140,11 +140,11 @@ const placeOrder = async (userId, orderData = {}) => {
               </tbody>
             </table>
             <hr style="margin:20px 0;" />
-            <p><strong>Subtotal:</strong> ${escapeHtml(newOrder.subtotal.toFixed(2))}</p>
-            ${newOrder.discount > 0 ? `<p><strong>Discount:</strong> -${escapeHtml(newOrder.discount.toFixed(2))}</p>` : ""}
-            <p><strong>Shipping:</strong> ${escapeHtml(newOrder.shipping.toFixed(2))}</p>
+            <p><strong>Subtotal:</strong> ₹${Math.round(newOrder.subtotal)}</p>
+            ${newOrder.discount > 0 ? `<p><strong>Discount:</strong> -₹${Math.round(newOrder.discount)}</p>` : ""}
+            <p><strong>Shipping:</strong> ₹${Math.round(newOrder.shipping)}</p>
             <p style="font-size:18px;">
-              <strong>Total:</strong> ${escapeHtml(newOrder.total.toFixed(2))}
+              <strong>Total:</strong> ₹${Math.round(newOrder.total)}
             </p>
             <h3 style="margin-top:24px;">Delivery Address</h3>
             <p>

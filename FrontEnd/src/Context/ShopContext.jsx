@@ -21,12 +21,15 @@ const loadSavedCart = () => {
   }
 };
 
-/* ================= PROMO CONFIG ================= */
+/* ================= PROMO CONFIG (INR) ================= */
+const FREE_SHIPPING_THRESHOLD = 999;
+const STANDARD_SHIPPING_FEE = 79;
+
 const PROMO_CODES = {
-  SAVE15: { type: "percent", value: 15, min: 100 },
-  SAVE25: { type: "percent", value: 25, min: 200 },
-  FLAT50: { type: "flat", value: 50, min: 350 },
-  FREESHIP: { type: "shipping", value: 15 },
+  SAVE15: { type: "percent", value: 15, min: 999 },
+  SAVE25: { type: "percent", value: 25, min: 1999 },
+  FLAT50: { type: "flat", value: 50, min: 499 },
+  FREESHIP: { type: "shipping", value: STANDARD_SHIPPING_FEE },
   BLACKFRIDAY: { type: "percent", value: 50, fridayOnly: true },
 };
 
@@ -97,19 +100,16 @@ const addToCart = (id, qty = 1) => {
   const token = localStorage.getItem("auth-token");
 
   if (!token) {
-  toast.error("Please login first");
-
-  setTimeout(() => {
-    window.location.href = "/login";
-  }, 1500);
-  return;
-}
+    toast.error("Please login first");
+    return false;
+  }
 
   setCartItems((prev) => ({
     ...prev,
     [id]: Math.min((prev[id] || 0) + qty, MAX_QTY_PER_PRODUCT),
   }));
   trackEvent("product_added_to_cart", { product_id: id, quantity: qty });
+  return true;
 };
 
   const incrementQuantity = (id) => {
@@ -164,7 +164,10 @@ const addToCart = (id, qty = 1) => {
   const getOrderSummary = () => {
     const subtotal = Number(getTotalCartAmount()) || 0;
     let discount = 0;
-    let shipping = subtotal > 300 ? 0 : 15;
+    let shipping =
+      subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD
+        ? 0
+        : STANDARD_SHIPPING_FEE;
 
     if (appliedCode && PROMO_CODES[appliedCode]) {
       const promo = PROMO_CODES[appliedCode];
@@ -178,7 +181,7 @@ const addToCart = (id, qty = 1) => {
       }
 
       if (promo.type === "percent") {
-        discount = (subtotal * promo.value) / 100;
+        discount = Math.round((subtotal * promo.value) / 100);
       }
 
       if (promo.type === "flat") {
@@ -190,7 +193,7 @@ const addToCart = (id, qty = 1) => {
       }
     }
 
-    const total = Math.max(0, subtotal - discount + shipping);
+    const total = Math.max(0, Math.round(subtotal - discount + shipping));
 
     return { subtotal, discount, shipping, total, appliedCode };
   };

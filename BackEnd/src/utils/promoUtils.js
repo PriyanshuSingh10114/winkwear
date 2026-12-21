@@ -1,31 +1,31 @@
 /**
- * Server-Side Promo & Coupon Verification for Wink & Wear
- * 
+ * Server-Side Promo & Coupon Verification for Wink & Wear (INR)
+ *
  * Guarantees that discount and total calculations cannot be tampered with by the client.
+ * All amounts and thresholds are in Indian Rupees (INR / ₹).
  */
 
+const FREE_SHIPPING_THRESHOLD = 999;
+const STANDARD_SHIPPING_FEE = 79;
+
 const PROMO_CODES = {
-  SAVE15: { type: "percent", value: 15, min: 100 },
-  SAVE25: { type: "percent", value: 25, min: 200 },
-  FLAT50: { type: "flat", value: 50, min: 350 },
-  FREESHIP: { type: "shipping", value: 15 },
+  SAVE15: { type: "percent", value: 15, min: 999 },
+  SAVE25: { type: "percent", value: 25, min: 1999 },
+  FLAT50: { type: "flat", value: 50, min: 499 },
+  FREESHIP: { type: "shipping", value: STANDARD_SHIPPING_FEE },
   BLACKFRIDAY: { type: "percent", value: 50, fridayOnly: true },
 };
 
 const isFriday = () => new Date().getDay() === 5;
 
-/**
- * Calculates server-authoritative discount, shipping, and total based on subtotal and coupon code.
- * 
- * @param {number} subtotal - Verified server subtotal
- * @param {string} rawCode - User submitted coupon code
- * @returns {{ subtotal: number, discount: number, shipping: number, total: number, appliedCode: string }}
- */
 const calculateOrderTotals = (subtotal, rawCode = "") => {
-  const safeSubtotal = Number(subtotal) || 0;
+  const safeSubtotal = Math.max(0, Number(subtotal) || 0);
   let discount = 0;
-  let shipping = safeSubtotal > 300 ? 0 : 15;
-  const code = (rawCode || "").trim().toUpperCase();
+  let shipping =
+    safeSubtotal === 0 || safeSubtotal >= FREE_SHIPPING_THRESHOLD
+      ? 0
+      : STANDARD_SHIPPING_FEE;
+  const code = String(rawCode || "").trim().toUpperCase();
   let appliedCode = "";
 
   if (code && PROMO_CODES[code]) {
@@ -52,20 +52,21 @@ const calculateOrderTotals = (subtotal, rawCode = "") => {
     }
   }
 
-  // Ensure discount never exceeds subtotal and total cannot be negative
-  discount = Math.min(discount, safeSubtotal);
-  const total = Math.max(0, safeSubtotal - discount + shipping);
+  discount = Math.min(Math.round(discount), safeSubtotal);
+  const total = Math.max(0, Math.round(safeSubtotal - discount + shipping));
 
   return {
-    subtotal: safeSubtotal,
-    discount: Number(discount.toFixed(2)),
+    subtotal: Math.round(safeSubtotal),
+    discount,
     shipping,
-    total: Number(total.toFixed(2)),
+    total,
     appliedCode,
   };
 };
 
 module.exports = {
+  FREE_SHIPPING_THRESHOLD,
+  STANDARD_SHIPPING_FEE,
   PROMO_CODES,
   calculateOrderTotals,
 };

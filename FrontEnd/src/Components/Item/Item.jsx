@@ -90,7 +90,7 @@ const Item = (props) => {
           <div className="item-price-new">
             {formatPrice(props.new_price)}
           </div>
-          {props.old_price && (
+          {props.old_price && Number(props.old_price) > Number(props.new_price) && (
             <div className="item-price-old">
               {formatPrice(props.old_price)}
             </div>

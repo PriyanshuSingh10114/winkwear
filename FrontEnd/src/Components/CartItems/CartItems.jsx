@@ -1,8 +1,8 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useState } from "react";
 import "./CartItems.css";
 import { ShopContext } from "../../Context/ShopContext";
 import remove_icon from "../Assets/cart_cross_icon.png";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { formatPrice } from "../../utils/formatPrice";
 
@@ -10,13 +10,7 @@ const MAX_QTY_PER_PRODUCT = 10;
 
 const CartItems = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const token = localStorage.getItem("auth-token");
-    if (!token) {
-      navigate("/login");
-    }
-  }, [navigate]);
+  const isLoggedIn = Boolean(localStorage.getItem("auth-token"));
 
   const {
     all_product,
@@ -33,6 +27,35 @@ const CartItems = () => {
   const [promoCodeInput, setPromoCodeInput] = useState("");
 
   const { subtotal, discount, shipping, total } = getOrderSummary();
+
+  if (!isLoggedIn) {
+    return (
+      <div className="cartitems" style={{ textAlign: "center", padding: "60px 20px" }}>
+        <h2>Sign in to view your shopping bag</h2>
+        <p style={{ margin: "12px 0 24px", opacity: 0.8 }}>
+          Log in or create an account to save items, apply offers, and checkout.
+        </p>
+        <Link
+          to="/login"
+          state={{ from: "/cart" }}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "48px",
+            padding: "0 28px",
+            borderRadius: "10px",
+            background: "var(--color-gold)",
+            color: "#0d0d0d",
+            fontWeight: 700,
+            textDecoration: "none",
+          }}
+        >
+          Login / Sign Up
+        </Link>
+      </div>
+    );
+  }
 
   /* ================= APPLY PROMO ================= */
   const handlePromoSubmit = () => {
@@ -228,16 +251,16 @@ const CartItems = () => {
           <h3>Available Offers</h3>
           <ul>
             <li>
-              ✨ <strong>SAVE15</strong> — 15% OFF above <strong>{formatPrice(100)}</strong>
+              ✨ <strong>SAVE15</strong> — 15% OFF above <strong>{formatPrice(999)}</strong>
             </li>
             <li>
-              ⭐ <strong>SAVE25</strong> — 25% OFF above <strong>{formatPrice(200)}</strong>
+              ⭐ <strong>SAVE25</strong> — 25% OFF above <strong>{formatPrice(1999)}</strong>
             </li>
             <li>
-              💎 <strong>FLAT50</strong> — {formatPrice(50)} OFF above <strong>{formatPrice(350)}</strong>
+              💎 <strong>FLAT50</strong> — {formatPrice(50)} OFF above <strong>{formatPrice(499)}</strong>
             </li>
             <li>
-              🚚 <strong>FREESHIP</strong> — Free Shipping
+              🚚 <strong>FREESHIP</strong> — Free Shipping (also free above {formatPrice(999)})
             </li>
             <li>
               🔥 <strong>BLACKFRIDAY</strong> — 50% OFF (Friday only)

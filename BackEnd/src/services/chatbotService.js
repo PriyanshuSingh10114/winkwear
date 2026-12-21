@@ -44,7 +44,7 @@ Tell me what you’re looking for, and I’ll take care of the rest."
 
 Product Format:
 • Product Name
-  Price: $XX (approx. INR shown on product page)
+  Price: ₹XXXX
   Category: Men / Women / Kids`;
 
 /* ================= FAST PATH (NO GEMINI) ================= */
@@ -111,7 +111,7 @@ const detectFilters = (message) => {
 const formatProducts = (products) => {
   if (!products.length) return "No matching products found.";
   return products
-    .map((p) => `• ${p.name}\n  Price: $${p.new_price}\n  Category: ${p.category}`)
+    .map((p) => `• ${p.name}\n  Price: ₹${Math.round(p.new_price)}\n  Category: ${p.category}`)
     .join("\n\n");
 };
 
