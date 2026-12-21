@@ -2,7 +2,6 @@ import React, { useContext, useState, useEffect } from "react";
 import "./CSS/PlaceOrder.css";
 import CartTotal from "../Components/CartTotal/CartTotal";
 import razor_pay from "../Components/Assets/razorpay_logo.png";
-import stripe_logo from "../Components/Assets/stripe_logo.png";
 import { ShopContext } from "../Context/ShopContext";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
@@ -16,9 +15,9 @@ const PlaceOrder = () => {
 
   const navigate = useNavigate();
   useEffect(() => {
-  const token = localStorage.getItem("auth-token");
+    const token = localStorage.getItem("auth-token");
     if (!token) {
-      navigate("/login");
+      navigate("/login", { state: { from: "/place-order" }, replace: true });
     }
   }, [navigate]);
 
@@ -34,19 +33,6 @@ const PlaceOrder = () => {
   const [method, setMethod] = useState("cod");
   const [pincodeLoading, setPincodeLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Check for Stripe cancellation redirect on mount
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("cancelled") === "true") {
-      toast.info("Stripe checkout was cancelled. Your cart items have been preserved.", {
-        position: "top-center",
-        autoClose: 4000,
-      });
-    } else {
-      trackEvent("checkout_initiated", { total: orderSummary.total });
-    }
-  }, [orderSummary.total]);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -170,41 +156,7 @@ const PlaceOrder = () => {
 
     try {
       setIsSubmitting(true);
-
-      // STRIPE HOSTED CHECKOUT FLOW
-      if (method === "stripe") {
-        const res = await axios.post(
-          `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/create-checkout-session`,
-          {
-            email: formData.email,
-            name: `${formData.firstName} ${formData.lastName}`.trim(),
-            items,
-            couponCode: orderSummary.appliedCode || "",
-            address: {
-              name: `${formData.firstName} ${formData.lastName}`.trim(),
-              phone: formData.phone,
-              street: formData.street,
-              city: formData.city,
-              state: formData.state,
-              pincode: formData.zipCode,
-              country: formData.country || "India",
-            },
-          },
-          {
-            headers: {
-              "auth-token": token,
-            },
-          }
-        );
-
-        if (res.data?.url) {
-          // Redirect to Stripe Hosted Checkout
-          window.location.href = res.data.url;
-          return;
-        } else {
-          throw new Error("Failed to retrieve checkout redirect URL");
-        }
-      }
+      trackEvent("checkout_initiated", { total: orderSummary.total });
 
       // CASH ON DELIVERY (COD) FLOW
       await axios.post(
@@ -368,16 +320,6 @@ const PlaceOrder = () => {
           <div className="payment-method-selection">
             <div
               className={`payment-option ${
-                method === "stripe" ? "selected" : ""
-              }`}
-              onClick={() => setMethod("stripe")}
-            >
-              <img src={stripe_logo} alt="Stripe" />
-              <span>Pay with Card (Stripe)</span>
-            </div>
-
-            <div
-              className={`payment-option ${
                 method === "cod" ? "selected" : ""
               }`}
               onClick={() => setMethod("cod")}
@@ -387,21 +329,17 @@ const PlaceOrder = () => {
 
             <div className="payment-option disabled">
               <img src={razor_pay} alt="Razorpay" />
-              <span>Razorpay (Coming Soon)</span>
+              <span>Online Payments (Coming Soon)</span>
             </div>
           </div>
 
           <div className="place-order">
-            <button 
-              onClick={handlePlaceOrder} 
+            <button
+              onClick={handlePlaceOrder}
               disabled={isSubmitting}
               className={isSubmitting ? "loading" : ""}
             >
-              {isSubmitting
-                ? "Creating secure checkout..."
-                : method === "stripe"
-                ? "Proceed to Stripe Payment"
-                : "Place Order"}
+              {isSubmitting ? "Placing your order..." : "Place Order"}
             </button>
           </div>
         </div>

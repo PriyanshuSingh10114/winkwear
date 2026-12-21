@@ -11,15 +11,12 @@ if (env.EMAIL_USER && env.EMAIL_PASS) {
       pass: env.EMAIL_PASS,
     },
   });
-} else {
-  console.warn(
-    "⚠️ EMAIL_USER / EMAIL_PASS not configured. Outbound emails will be skipped."
-  );
 }
+
+const isEmailConfigured = () => Boolean(transporter);
 
 const sendEmail = async (mailOptions) => {
   if (!transporter) {
-    console.warn("[EMAIL] Skipping outbound email: transporter not configured.");
     return false;
   }
   try {
@@ -34,4 +31,4 @@ const sendEmail = async (mailOptions) => {
   }
 };
 
-module.exports = { sendEmail, transporter };
+module.exports = { sendEmail, transporter, isEmailConfigured };

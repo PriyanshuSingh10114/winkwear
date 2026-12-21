@@ -14,12 +14,10 @@ const userRoutes = require("./routes/userRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const orderRoutes = require("./routes/orderRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
 const newsletterRoutes = require("./routes/newsletterRoutes");
 const pincodeRoutes = require("./routes/pincodeRoutes");
 const chatbotRoutes = require("./routes/chatbotRoutes");
 const businessEnquiryRoutes = require("./routes/businessEnquiryRoutes");
-const paymentController = require("./controllers/paymentController");
 const seoController = require("./controllers/seoController");
 
 const app = express();
@@ -119,14 +117,6 @@ const newsletterLimiter = rateLimit({
   message: { success: false, message: "Too many subscription requests. Try again later." },
 });
 
-const paymentLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: "Too many checkout requests. Try again later." },
-});
-
 const businessEnquiryLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
@@ -134,14 +124,6 @@ const businessEnquiryLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: "Too many enquiry submissions. Please try again later." },
 });
-
-/* ================= STRIPE RAW WEBHOOK ================= */
-// Must precede express.json() for cryptographic signature validation
-app.post(
-  "/api/payment/webhook",
-  express.raw({ type: "application/json" }),
-  paymentController.handleWebhook
-);
 
 /* ================= BODY PARSER ================= */
 app.use(express.json({ limit: "1mb" }));
@@ -169,7 +151,6 @@ app.use("/auth/google", authLimiter);
 app.use("/subscribe", newsletterLimiter);
 app.use("/api/chatbot", chatbotLimiter);
 app.use("/api/business-enquiries", businessEnquiryLimiter);
-app.use("/api/payment/create-checkout-session", paymentLimiter);
 app.use(apiLimiter);
 
 /* ================= ROUTES ================= */
@@ -180,7 +161,6 @@ app.use("/", reviewRoutes);
 app.use("/", newsletterRoutes);
 
 app.use("/api/orders", orderRoutes);
-app.use("/api/payment", paymentRoutes);
 app.use("/api/pincode", pincodeRoutes);
 app.use("/api/chatbot", chatbotRoutes);
 app.use("/api/business-enquiries", businessEnquiryRoutes);
