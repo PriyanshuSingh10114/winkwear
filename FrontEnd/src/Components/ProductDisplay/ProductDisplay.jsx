@@ -22,6 +22,7 @@ const ProductDisplay = ({ product }) => {
   const { toggleWishlist, isInWishlist } = useContext(WishlistContext);
 
   const [selectedSize, setSelectedSize] = useState("");
+  const [sizeError, setSizeError] = useState("");
   const [added, setAdded] = useState(false);
   const [limitPopup, setLimitPopup] = useState(false);
   const [mainImage, setMainImage] = useState(product?.image || "");
@@ -91,10 +92,18 @@ const ProductDisplay = ({ product }) => {
     }
   };
 
+  const isOutOfStock =
+    product?.available === false ||
+    (typeof product?.stock === "number" && product.stock <= 0);
+
   useEffect(() => {
     if (product) {
       setMainImage(product.image || product.images || "");
       setSelectedSize("");
+      setSizeError("");
+      setAdded(false);
+      setZoomOpen(false);
+      setSizeGuideOpen(false);
       setQuantity(1);
       setPinResult(null);
 
@@ -147,10 +156,17 @@ const ProductDisplay = ({ product }) => {
 
   /* ADD TO CART */
   const handleAddToCart = () => {
-    if (!selectedSize) {
-      alert("Please select a size before adding to cart.");
+    if (isOutOfStock) {
+      setSizeError("This item is currently out of stock.");
       return;
     }
+
+    if (!selectedSize) {
+      setSizeError("Please select a size before adding to cart.");
+      return;
+    }
+
+    setSizeError("");
 
     if (quantity >= MAX_QTY_PER_PRODUCT) {
       showLimitPopup();
@@ -164,6 +180,27 @@ const ProductDisplay = ({ product }) => {
     }
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
+  };
+
+  /* BUY NOW */
+  const handleBuyNow = () => {
+    if (isOutOfStock) {
+      setSizeError("This item is currently out of stock.");
+      return;
+    }
+
+    if (!selectedSize) {
+      setSizeError("Please select a size to continue to checkout.");
+      return;
+    }
+
+    setSizeError("");
+    const ok = addToCart(product.id, quantity);
+    if (!ok) {
+      navigate("/login", { state: { from: location.pathname } });
+      return;
+    }
+    navigate("/place-order");
   };
 
   const inc = () => {
@@ -367,57 +404,62 @@ const ProductDisplay = ({ product }) => {
             <div className="size-options">
               {sizes.map((size) => (
                 <button
+                  type="button"
                   key={size}
                   className={`size-option ${selectedSize === size ? "active" : ""}`}
-                  onClick={() => setSelectedSize(size)}
+                  onClick={() => {
+                    setSelectedSize(size);
+                    setSizeError("");
+                  }}
+                  aria-pressed={selectedSize === size}
                 >
                   {size}
                 </button>
               ))}
             </div>
+            {sizeError && (
+              <p role="alert" style={{ color: "#e63946", fontSize: "0.88rem", marginTop: "8px", marginBottom: 0 }}>
+                {sizeError}
+              </p>
+            )}
           </div>
 
           {/* QUANTITY + ADD TO CART */}
           <div className="cart-controls">
             <div className="quantity-controls">
-              <button className="qty-btn" onClick={dec}>−</button>
+              <button type="button" className="qty-btn" onClick={dec} aria-label="Decrease quantity">−</button>
               <div className="qty-display">{quantity}</div>
               <button
+                type="button"
                 className="qty-btn"
                 onClick={inc}
-                disabled={quantity >= MAX_QTY_PER_PRODUCT}
+                disabled={quantity >= MAX_QTY_PER_PRODUCT || isOutOfStock}
+                aria-label="Increase quantity"
               >
                 +
               </button>
             </div>
 
             <button
+              type="button"
               ref={mainBtnRef}
               className="add-cart-btn"
               onClick={handleAddToCart}
+              disabled={isOutOfStock}
             >
-              ADD TO CART
+              {isOutOfStock ? "OUT OF STOCK" : "ADD TO CART"}
             </button>
           </div>
 
           {/* QUICK BUY ACTIONS */}
           <div className="cart-quick-actions">
             <button
+              type="button"
               className="buy-now-btn"
-              onClick={() => {
-                if (!selectedSize) {
-                  alert("Please select a size first.");
-                  return;
-                }
-                const ok = addToCart(product.id, quantity);
-                if (!ok) {
-                  navigate("/login", { state: { from: location.pathname } });
-                  return;
-                }
-                navigate("/place-order");
-              }}
+              onClick={handleBuyNow}
+              disabled={isOutOfStock}
             >
-              BUY NOW
+              {isOutOfStock ? "OUT OF STOCK" : "BUY NOW"}
             </button>
 
             <button

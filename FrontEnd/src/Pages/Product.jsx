@@ -55,7 +55,15 @@ const Product = () => {
     }
   }, [product?.id]);
 
-  // 🔒 Safety check
+  // 🔒 Loading / safety check
+  if (!Array.isArray(all_product) || all_product.length === 0) {
+    return (
+      <div className="page-loader-container" aria-busy="true" aria-label="Loading product details">
+        <div className="page-loader-spinner" />
+      </div>
+    );
+  }
+
   if (!product) {
     return (
       <div style={{ textAlign: "center", padding: "4rem 1rem", color: "#fff" }}>

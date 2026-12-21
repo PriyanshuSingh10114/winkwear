@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Footer from './Components/Footer/Footer';
 import Shop from './Pages/Shop';
 import BackToTop from './Components/BackToTop/BackToTop';
+import ScrollManager from './Components/ScrollManager/ScrollManager';
 import { captureUtmParams } from './utils/analytics';
 
 // Route-level Code Splitting for ultra-fast initial page bundle
@@ -41,6 +42,7 @@ function App() {
   return (
     <div>
       <BrowserRouter>
+        <ScrollManager />
         <Navbar />
         <Suspense fallback={<PageLoader />}>
           <Routes>
