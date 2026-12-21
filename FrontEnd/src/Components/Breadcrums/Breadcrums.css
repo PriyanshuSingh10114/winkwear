@@ -1,80 +1,80 @@
 .breadcrums {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 16px;
-    font-weight: 500;
-    margin: 50px 170px;
-    color: #cfcfcf; /* Soft white-gray for readability */
-    text-transform: capitalize;
-    letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 1440px;
+  margin: 24px auto;
+  padding: 0 40px;
+  color: #cfcfcf;
+  text-transform: capitalize;
+  letter-spacing: 0.4px;
 }
 
-/* Responsive styles */
+.breadcrums a {
+  color: #cfcfcf;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrums a:hover,
+.breadcrums a:focus-visible {
+  color: #d4a045;
+  text-decoration: underline;
+}
+
+.breadcrums span {
+  color: #d4a045;
+}
+
+.breadcrums img {
+  width: 8px;
+  height: 12px;
+  opacity: 0.7;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .breadcrums,
+[data-theme="light"] .breadcrums a {
+  color: #4a4a4a;
+}
+
+[data-theme="light"] .breadcrums span {
+  color: #9c6a14;
+}
+
+[data-theme="light"] .breadcrums img {
+  filter: none;
+}
+
 @media (max-width: 1024px) {
-    .breadcrums {
-        margin: 40px 40px;
-        font-size: 15px;
-    }
-}
-
-/* ===== STRICT MOBILE BREADCRUMBS ===== */
-@media (max-width: 480px) {
-
   .breadcrums {
-    margin: 14px 10px;
-    font-size: 13px;
-    gap: 6px;
-
-    /* 🔑 Mobile behavior */
-    white-space: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-
-    scrollbar-width: none;       /* Firefox */
-  }
-
-  .breadcrums::-webkit-scrollbar {
-    display: none;               /* Chrome / Safari */
-  }
-
-  .breadcrums span {
-    flex-shrink: 0;
-  }
-
-  .breadcrums .divider {
-    margin: 0 4px;
+    margin: 20px auto;
+    padding: 0 20px;
   }
 }
 
-/* ===== LARGE MOBILE / BIG PHONES (≤ 540px) ===== */
 @media (max-width: 540px) {
-
   .breadcrums {
-    margin: 16px 14px;
-    font-size: 14px;
-    gap: 8px;
-
-    /* allow single-line scrolling but more relaxed */
+    margin: 14px auto;
+    padding: 0 14px;
+    font-size: 13px;
+    flex-wrap: nowrap;
     white-space: nowrap;
     overflow-x: auto;
-    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: none;
   }
 
   .breadcrums::-webkit-scrollbar {
     display: none;
   }
 
+  .breadcrums a,
   .breadcrums span {
     flex-shrink: 0;
   }
-
-  .breadcrums .divider {
-    margin: 0 6px;
-  }
 }
-

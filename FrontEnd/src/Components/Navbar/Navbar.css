@@ -964,11 +964,23 @@
 
 @media (max-width: 768px) {
   .nav-right-actions {
-    gap: 8px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .nav-right-actions .wishlist-btn,
-  .nav-right-actions .user-dropdown-container {
-    display: none; /* Accessible in drawer on mobile to keep header clean */
+  .nav-right-actions .user-dropdown-container,
+  .nav-right-actions .theme-toggle-btn {
+    display: none; /* Accessible inside mobile drawer to prevent logo overlap */
+  }
+  .nav-action-btn {
+    padding: 8px;
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .nav-left {
+    gap: 8px;
+    min-width: 0;
   }
   .mobile-drawer-backdrop {
     z-index: 10000;
@@ -996,8 +1008,14 @@
 
 @media (max-width: 390px) {
   .nav-brand-text {
-    font-size: 15px;
+    font-size: 16px;
     display: inline-block;
+  }
+  .nav-brand-logo {
+    height: 28px;
+  }
+  .navbar-container {
+    padding: 0 8px;
   }
 }
 

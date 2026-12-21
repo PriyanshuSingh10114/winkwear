@@ -671,22 +671,53 @@
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width: 900px) {
   :root {
-    --page-side-gap: 20px;
+    --page-side-gap: 16px;
   }
 
   .productdisplay {
     flex-direction: column;
-    margin: 20px var(--page-side-gap);
+    margin: 16px 0;
+    padding: 0 14px 96px;
+    gap: 24px;
+    width: 100%;
+    overflow-x: clip;
   }
 
-  .productdisplay-left,
+  .productdisplay-left {
+    flex-direction: column-reverse;
+    width: 100%;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .productdisplay-img-list {
+    flex-direction: row;
+    margin-top: 0;
+    gap: 10px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .thumb-btn img {
+    height: 76px;
+    width: 60px;
+  }
+
+  .thumb-btn.active {
+    transform: none;
+  }
+
   .productdisplay-right {
     width: 100%;
+    min-width: 0;
   }
 
   .productdisplay-img {
-    min-width: 100%;
-    min-height: 360px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 280px;
   }
 
   .pd-mobile-dots {
@@ -694,7 +725,7 @@
   }
 
   .pd-title {
-    font-size: 26px;
+    font-size: 24px;
   }
 }
 

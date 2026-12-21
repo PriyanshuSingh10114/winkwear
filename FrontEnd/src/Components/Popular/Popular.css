@@ -57,27 +57,27 @@
     }
 }
 
-/* Mobile Layout (≤ 640px) — 3 PRODUCTS PER ROW AS REQUESTED */
+/* Mobile Layout (≤ 640px) — Clean 2-column readable grid */
 @media (max-width: 640px) {
     .popular {
-        padding: 40px 10px;
+        padding: 40px 12px;
         gap: 8px;
     }
     .popular-item {
         margin-top: 20px;
-        grid-template-columns: repeat(3, 1fr); /* ✅ 3 products per line */
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }
 
-/* Micro Screen (≤ 360px) */
-@media (max-width: 360px) {
+/* Micro Screen (≤ 340px) — Single-column fallback */
+@media (max-width: 340px) {
     .popular {
-        padding: 32px 6px;
+        padding: 32px 10px;
     }
     .popular-item {
-        grid-template-columns: repeat(3, 1fr); /* ✅ 3 products per line */
-        gap: 6px;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
 

@@ -7,8 +7,8 @@ const Breadcrums = ({ product }) => {
   if (!product) return null;
 
   const catLower = (product.category || "").toLowerCase();
-  const categoryPath = (catLower === 'men' || catLower === 'mens') ? '/mens' : (catLower === 'women' || catLower === 'womens') ? '/womens' : '/kids';
-  const categoryName = product.category ? (catLower === 'kid' ? 'Kids' : product.category.charAt(0).toUpperCase() + product.category.slice(1)) : "Collection";
+  const categoryPath = (catLower === 'men' || catLower === 'mens') ? '/mens' : (catLower === 'women' || catLower === 'womens') ? '/womens' : (catLower === 'kid' || catLower === 'kids') ? '/kids' : '/products';
+  const categoryName = product.category ? ((catLower === 'kid' || catLower === 'kids') ? 'Kids' : product.category.charAt(0).toUpperCase() + product.category.slice(1)) : "Products";
 
   return (
     <div className='breadcrums' aria-label="Breadcrumb">
