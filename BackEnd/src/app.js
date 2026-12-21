@@ -18,6 +18,7 @@ const newsletterRoutes = require("./routes/newsletterRoutes");
 const pincodeRoutes = require("./routes/pincodeRoutes");
 const chatbotRoutes = require("./routes/chatbotRoutes");
 const businessEnquiryRoutes = require("./routes/businessEnquiryRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 const seoController = require("./controllers/seoController");
 
 const app = express();
@@ -126,7 +127,16 @@ const businessEnquiryLimiter = rateLimit({
 });
 
 /* ================= BODY PARSER ================= */
-app.use(express.json({ limit: "1mb" }));
+app.use(
+  express.json({
+    limit: "1mb",
+    verify: (req, res, buf) => {
+      if (req.originalUrl && req.originalUrl.startsWith("/api/payments/cashfree/webhook")) {
+        req.rawBody = buf.toString("utf8");
+      }
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 /* ================= STATIC FILES ================= */
@@ -161,6 +171,7 @@ app.use("/", reviewRoutes);
 app.use("/", newsletterRoutes);
 
 app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
 app.use("/api/pincode", pincodeRoutes);
 app.use("/api/chatbot", chatbotRoutes);
 app.use("/api/business-enquiries", businessEnquiryRoutes);

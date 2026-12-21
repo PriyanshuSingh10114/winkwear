@@ -224,15 +224,76 @@
   }
 
   .payment-option {
+    width: 100%;
+    text-align: left;
     border: 1.5px solid var(--border);
-    padding: 18px 20px;
+    padding: 16px 18px;
     border-radius: var(--radius-md);
     background: #111111;
     display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: space-between;
+    gap: 12px;
     cursor: pointer;
-    transition: 0.3s ease;
+    color: var(--text);
+    transition: 0.25s ease;
+  }
+
+  .payment-option-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .payment-option-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .payment-option-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .payment-badge {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .payment-badge.available {
+    background: rgba(34, 197, 94, 0.14);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+
+  .payment-badge.soon {
+    background: rgba(212, 160, 69, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(212, 160, 69, 0.35);
+  }
+
+  .payment-option.disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .payment-option.disabled:hover {
+    border-color: var(--border);
+    background: #111111;
+  }
+
+  .place-order button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
   }
 
   .payment-option img {
