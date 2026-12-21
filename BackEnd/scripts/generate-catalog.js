@@ -635,7 +635,7 @@ function buildCatalog() {
       colors: def.colors,
       image: img1,
       images: img1,
-      gallery: [img1, img2, img3],
+      gallery: [img1],
       available: true,
       date: new Date(Date.now() - index * 86400000 * 2).toISOString()
     });
@@ -677,7 +677,7 @@ function buildCatalog() {
       colors: def.colors,
       image: img1,
       images: img1,
-      gallery: [img1, img2, img3],
+      gallery: [img1],
       available: true,
       date: new Date(Date.now() - index * 86400000 * 2).toISOString()
     });
@@ -719,7 +719,7 @@ function buildCatalog() {
       colors: def.colors,
       image: img1,
       images: img1,
-      gallery: [img1, img2, img3],
+      gallery: [img1],
       available: true,
       date: new Date(Date.now() - index * 86400000 * 2).toISOString()
     });

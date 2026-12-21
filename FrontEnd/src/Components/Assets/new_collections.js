@@ -14,23 +14,23 @@ import p4_img from "./women4.webp";
 let new_collections = [
   {
     id: 17,
-    name: "Summer Beach Cover-up",
+    name: "Mint Graphic Crewneck Sweatshirt",
     category: "women",
-    type: "cover-up",
-    season: "summer",
-    style: "casual",
-    occasion: "vacation",
+    type: "sweatshirt",
+    season: "winter",
+    style: "streetwear",
+    occasion: "daily",
     image: p5_img,
-    new_price: 849,
+    new_price: 899,
     old_price: 1649,
     description:
-      "A lightweight beach cover-up designed for sunny days. Breathable fabric makes it perfect for layering over swimwear during vacations."
+      "A relaxed-fit mint green crewneck sweatshirt featuring all-over black line-art and Japanese typography graphics with ribbed cuffs and hem."
   },
   {
     id: 50,
-    name: "Knit Cardigan Sweater",
+    name: "Blush Pink Ribbed Knit Sweater",
     category: "women",
-    type: "cardigan",
+    type: "sweater",
     season: "winter",
     style: "casual",
     occasion: "daily",
@@ -38,27 +38,27 @@ let new_collections = [
     new_price: 1099,
     old_price: 2199,
     description:
-      "A cozy knit cardigan sweater designed for layering. Offers warmth and comfort with a versatile everyday look."
+      "A soft blush pink ribbed knit cropped sweater with a wide neckline, ideal for casual layering with skirts or high-waisted bottoms."
   },
   {
     id: 52,
-    name: "Denim Shorts",
+    name: "Blue Denim Wide-Leg Overalls",
     category: "women",
-    type: "shorts",
-    season: "summer",
+    type: "overalls",
+    season: "all-season",
     style: "casual",
     occasion: "daily",
     image: img10,
-    new_price: 799,
-    old_price: 1549,
+    new_price: 1299,
+    old_price: 1999,
     description:
-      "Classic denim shorts crafted for summer comfort. Perfect for casual outings and relaxed styling."
+      "Full-length blue denim overalls featuring a relaxed wide-leg silhouette, front chest pocket, and adjustable shoulder straps."
   },
   {
     id: 56,
-    name: "Puffed Sleeve Blouse",
+    name: "Olive Knit Layering Midi Dress",
     category: "women",
-    type: "blouse",
+    type: "dress",
     season: "all-season",
     style: "casual",
     occasion: "daily",
@@ -66,7 +66,7 @@ let new_collections = [
     new_price: 1099,
     old_price: 2199,
     description:
-      "A fashionable blouse featuring puffed sleeves for a modern feminine look. Comfortable and versatile."
+      "A sleeveless olive knit midi dress with a scooped neckline and relaxed straight silhouette for easy layering."
   },
   {
     id: 63,
@@ -154,31 +154,31 @@ let new_collections = [
   },
   {
     id: 15,
-    name: "Vintage Retro Sweater",
+    name: "Charcoal Colorblock Graphic Hoodie",
     category: "women",
-    type: "sweater",
+    type: "hoodie",
     season: "winter",
-    style: "casual",
+    style: "streetwear",
     occasion: "daily",
     image: p3_img,
-    new_price: 899,
-    old_price: 1749,
+    new_price: 1199,
+    old_price: 2199,
     description:
-      "A vintage-inspired sweater with retro charm, offering warmth and comfort. Perfect for relaxed winter outfits with a nostalgic aesthetic."
+      "A charcoal and black colorblock pullover hoodie with graphic chest and sleeve lettering, drawstring hood, and front kangaroo pocket."
   },
   {
     id: 16,
-    name: "Designer Silk Blouse",
+    name: "Black Tropical Vibes Oversized Tee",
     category: "women",
-    type: "blouse",
-    season: "all-season",
-    style: "formal",
-    occasion: "office",
+    type: "t-shirt",
+    season: "summer",
+    style: "casual",
+    occasion: "daily",
     image: p4_img,
-    new_price: 1499,
-    old_price: 2749,
+    new_price: 599,
+    old_price: 1099,
     description:
-      "A premium silk blouse designed with a luxurious feel and refined finish. Ideal for professional settings and elegant day-to-night looks."
+      "An oversized black short-sleeve t-shirt featuring a bold floral-filled Tropical Vibes graphic print for relaxed everyday wear."
   }
 ];
 

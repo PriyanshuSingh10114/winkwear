@@ -1,0 +1,376 @@
+{
+  "generatedAt": "2026-12-21T19:22:19.996Z",
+  "totalSeedProducts": 450,
+  "uniquePrimaryImages": 54,
+  "productsWithMixedGalleryUrls": 450,
+  "productsWithReusedPrimaryImage": 450,
+  "sampleMixedGalleries": [
+    {
+      "id": 1001,
+      "name": "Urban Oversized Heavyweight Cotton T-Shirt",
+      "primary": "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Vintage Wash Acid Drop Graphic Tee",
+      "primary": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Classic Supima Crew Neck Basic Tee",
+      "primary": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": 1004,
+      "name": "Slub Cotton Textured Henley T-Shirt",
+      "primary": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": 1005,
+      "name": "Athletic Quick-Dry Moisture Wicking Tee",
+      "primary": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80"
+      ]
+    }
+  ],
+  "reusedImageGroups": [
+    {
+      "url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "count": 17,
+      "categories": [
+        "women:dress",
+        "women:blouse",
+        "women:top",
+        "women:jeans",
+        "women:trouser",
+        "women:kurti",
+        "women:blazer",
+        "kids:tshirt",
+        "kids:top",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:shorts",
+        "kids:kurti"
+      ],
+      "sampleIds": [
+        1162,
+        1182,
+        1202,
+        1222,
+        1242
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1301,
+        1316,
+        1331,
+        1346,
+        1361
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:top",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:sweatshirt",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1302,
+        1317,
+        1332,
+        1347,
+        1362
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:polo",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:hoodie",
+        "kids:co-ord"
+      ],
+      "sampleIds": [
+        1303,
+        1318,
+        1333,
+        1348,
+        1363
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:sweatshirt",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1304,
+        1319,
+        1334,
+        1349,
+        1364
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1543332164-6e82f355badc?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:sweatshirt",
+        "kids:hoodie",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1305,
+        1320,
+        1335,
+        1350,
+        1365
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:top",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:shorts",
+        "kids:kurti"
+      ],
+      "sampleIds": [
+        1306,
+        1321,
+        1336,
+        1351,
+        1366
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:gown",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:trouser",
+        "kids:sweatshirt",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1307,
+        1322,
+        1337,
+        1352,
+        1367
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:jeans",
+        "kids:hoodie",
+        "kids:shorts",
+        "kids:jacket"
+      ],
+      "sampleIds": [
+        1308,
+        1323,
+        1338,
+        1353,
+        1368
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:gown",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:sweatshirt",
+        "kids:shorts",
+        "kids:kurti"
+      ],
+      "sampleIds": [
+        1310,
+        1325,
+        1340,
+        1355,
+        1370
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1595454223600-91fbdd776785?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:gown",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:sweatshirt",
+        "kids:co-ord"
+      ],
+      "sampleIds": [
+        1311,
+        1326,
+        1341,
+        1356,
+        1371
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1560506840-ec148e8267f3?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:top",
+        "kids:tshirt",
+        "kids:dress",
+        "kids:gown",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:shorts",
+        "kids:kurti"
+      ],
+      "sampleIds": [
+        1312,
+        1327,
+        1342,
+        1357,
+        1372
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1592659762303-90081d34b277?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:top",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:trouser",
+        "kids:sweatshirt",
+        "kids:shorts"
+      ],
+      "sampleIds": [
+        1313,
+        1328,
+        1343,
+        1358,
+        1373
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:jeans",
+        "kids:trouser",
+        "kids:sweatshirt",
+        "kids:shorts",
+        "kids:kurti"
+      ],
+      "sampleIds": [
+        1314,
+        1329,
+        1344,
+        1359,
+        1374
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1503944546559-009abbc530d2?auto=format&fit=crop&w=800&q=80",
+      "count": 10,
+      "categories": [
+        "kids:tshirt",
+        "kids:dress",
+        "kids:shirt",
+        "kids:trouser",
+        "kids:hoodie",
+        "kids:co-ord"
+      ],
+      "sampleIds": [
+        1315,
+        1330,
+        1345,
+        1360,
+        1375
+      ]
+    }
+  ]
+}

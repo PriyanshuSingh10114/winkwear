@@ -24,8 +24,8 @@ let data_product = [
     name: "Slim Fit Jeans",
     category: "men",
     image: men8,
-    new_price: 52.0,
-    old_price: 99.99,
+    new_price: 1149,
+    old_price: 2199,
     description:
       "Slim fit jeans designed for modern casual wear. Comfortable stretch fabric with a sharp everyday look."
   },
@@ -34,8 +34,8 @@ let data_product = [
     name: "Lightweight Linen Shirt",
     category: "men",
     image: men9,
-    new_price: 42.0,
-    old_price: 79.99,
+    new_price: 899,
+    old_price: 1749,
     description:
       "A breathable linen shirt crafted for warm weather comfort. Ideal for casual outings and summer styling."
   },
@@ -44,8 +44,8 @@ let data_product = [
     name: "Wool Overcoat",
     category: "men",
     image: men10,
-    new_price: 95.0,
-    old_price: 179.99,
+    new_price: 2099,
+    old_price: 2999,
     description:
       "A premium wool overcoat designed for cold weather elegance. Provides warmth while maintaining a sophisticated look."
   },
@@ -54,8 +54,8 @@ let data_product = [
     name: "Sport Performance Jacket",
     category: "men",
     image: men11,
-    new_price: 62.0,
-    old_price: 119.99,
+    new_price: 1349,
+    old_price: 2649,
     description:
       "A performance-driven jacket designed for active lifestyles. Lightweight and flexible for sports and training wear."
   },
@@ -68,8 +68,8 @@ let data_product = [
     style: "casual",
     occasion: "daily",
     image: img325,
-    new_price: 49.0,
-    old_price: 92.0,
+    new_price: 1099,
+    old_price: 1999,
     description:
       "This crewneck sweatshirt is designed for everyday winter comfort. Made from soft cotton-blend fabric for warmth. Relaxed fit allows easy movement throughout the day. Ideal for casual wear and travel. Breathable construction prevents overheating indoors. Easy to layer under jackets. Maintains shape after repeated use. Simple design supports versatile styling. A dependable winter staple."
   },
@@ -82,8 +82,8 @@ let data_product = [
     style: "smart casual",
     occasion: "office",
     image: img326,
-    new_price: 46.0,
-    old_price: 89.0,
+    new_price: 999,
+    old_price: 1949,
     description:
       "This checked shirt blends smart and casual styling effortlessly. Crafted from breathable fabric for all-day comfort. Tailored fit enhances a clean silhouette. Suitable for office and casual meetings. Lightweight construction supports long wear. Easy to pair with chinos or jeans. Retains color vibrancy after washing. Comfortable for all seasons. A refined everyday shirt."
   },
@@ -93,8 +93,8 @@ let data_product = [
     name: "Kids Sneakers",
     category: "kid",
     image: p27_img,
-    new_price: 55.0,
-    old_price: 109.99,
+    new_price: 1199,
+    old_price: 2399,
     description:
       "Durable and comfortable sneakers designed for daily wear and active movement."
   },
@@ -103,8 +103,8 @@ let data_product = [
     name: "Girls Skirt",
     category: "kid",
     image: p28_img,
-    new_price: 38.0,
-    old_price: 74.99,
+    new_price: 849,
+    old_price: 1649,
     description:
       "A lightweight skirt offering comfort and style for everyday summer wear."
   },
@@ -113,8 +113,8 @@ let data_product = [
     name: "Boys Plaid Shirt",
     category: "kid",
     image: p38_img,
-    new_price: 32.0,
-    old_price: 64.99,
+    new_price: 699,
+    old_price: 1449,
     description:
       "A classic plaid shirt suitable for casual outings and everyday comfort."
   },
@@ -123,8 +123,8 @@ let data_product = [
     name: "Kids Denim Jacket",
     category: "kid",
     image: p39_img,
-    new_price: 50.0,
-    old_price: 99.99,
+    new_price: 1099,
+    old_price: 2199,
     description:
       "A timeless denim jacket designed for warmth, durability, and everyday style."
   },
@@ -137,8 +137,8 @@ let data_product = [
     style: "casual",
     occasion: "loungewear",
     image: p37_img,
-    new_price: 34.0,
-    old_price: 69.0,
+    new_price: 749,
+    old_price: 1499,
     description:
       "This printed pajama set is designed for comfortable sleep and lounging. Made from soft, skin-friendly fabric suitable for kids. Lightweight construction ensures comfort throughout the night. Relaxed fit allows free movement. Ideal for daily nightwear and home wear. Breathable fabric prevents discomfort. Easy to wash and maintain. Retains softness after washing. A cozy sleepwear essential for kids."
   },
@@ -151,79 +151,79 @@ let data_product = [
     style: "casual",
     occasion: "daily",
     image: p38_img,
-    new_price: 58.0,
-    old_price: 109.0,
+    new_price: 1299,
+    old_price: 2399,
     description:
       "This winter puffer jacket is designed to keep kids warm in cold weather. Insulated fabric traps heat effectively. Lightweight padding ensures comfort without bulk. Secure fit allows easy movement during play. Ideal for school and outdoor activities. Durable outer layer resists cold winds. Comfortable inner lining adds warmth. Easy to layer over sweaters. A reliable winter jacket for kids."
   },
 
   {
     id: 203,
-    name: "Night City Party Dress",
+    name: "Orange Fresh Daisy Graphic Tee",
     category: "women",
     image: img203,
-    new_price: 72.0,
-    old_price: 149.0,
+    new_price: 599,
+    old_price: 1099,
     description:
-      "A sleek party dress crafted to make a bold statement during evening events and celebrations."
+      "An oversized orange short-sleeve crewneck t-shirt featuring a playful daisy graphic print for relaxed casual styling."
   },
   {
     id: 204,
-    name: "Everyday Autumn Cardigan",
+    name: "Black Cropped Ribbed Knit Sweater",
     category: "women",
     image: img204,
-    new_price: 58.0,
-    old_price: 110.0,
+    new_price: 1199,
+    old_price: 2199,
     description:
-      "A cozy autumn cardigan ideal for layering, offering warmth and comfort for everyday wear."
+      "A black cropped ribbed-knit pullover sweater ideal for cool-weather layering with skirts or high-waisted bottoms."
   },
   {
     id: 205,
     name: "Dark Sweater Cozy Fit",
     category: "women",
     image: img205,
-    new_price: 52.0,
-    old_price: 99.0,
+    new_price: 1149,
+    old_price: 2199,
     description:
-      "A cozy-fit winter sweater designed to keep you warm while maintaining a clean, modern look."
+      "A relaxed-fit black mock-neck sweater offering soft everyday warmth and clean minimalist styling."
   },
   {
     id: 206,
-    name: "Minimal Aesthetic Top",
+    name: "Cream Floral Puff-Sleeve Mini Dress",
     category: "women",
     image: img206,
-    new_price: 45.0,
-    old_price: 85.0,
+    new_price: 1299,
+    old_price: 2299,
     description:
-      "A minimal aesthetic top with a versatile silhouette, perfect for everyday styling."
+      "A cream square-neck mini dress with puff sleeves and all-over floral motif prints for warm-weather outings."
   },
   {
   id: 211,
-  name: "Soft Knit Winter Turtleneck",
+  name: "Black Puff-Sleeve Mini Dress",
   category: "women",
-  type: "sweater",
-  season: "winter",
-  style: "casual",
-  occasion: "daily",
-  image: img211, // add image import
-  new_price: 54.0,
-  old_price: 105.0,
+  type: "dress",
+  season: "all-season",
+  style: "partywear",
+  occasion: "party",
+  image: img211,
+  new_price: 1399,
+  old_price: 2499,
   description:
-    "This soft knit turtleneck sweater is designed for cozy winter comfort. Crafted from warm, breathable fabric that feels gentle on the skin. The turtleneck design provides extra warmth during cold days. Relaxed fit allows easy layering. Ideal for daily wear and casual outings. Lightweight yet insulating construction. Easy to style with jeans or skirts. Maintains softness after washing. A winter wardrobe essential."
+    "A black V-neck mini dress with puff sleeves and a gathered waist silhouette, suited for evening and party occasions."
 },
 {
   id: 212,
-  name: "Elegant Pleated Midi Skirt",
+  name: "Plum Glossy Trench Coat",
   category: "women",
-  type: "skirt",
-  season: "all-season",
-  style: "formal",
-  occasion: "office",
+  type: "coat",
+  season: "winter",
+  style: "streetwear",
+  occasion: "daily",
   image: img212,
-  new_price: 62.0,
-  old_price: 119.0,
+  new_price: 1999,
+  old_price: 2999,
   description:
-    "This pleated midi skirt is designed for elegant everyday styling. Crafted from lightweight fabric with a graceful flow. Structured pleats add a refined and professional look. Comfortable waistband ensures all-day wear. Ideal for office and semi-formal occasions. Easy to pair with blouses and tops. Breathable material supports all-season use. Retains shape after washing. A versatile formal essential."
+    "A deep plum button-front trench coat with a glossy textured finish and classic collar for statement outerwear layering."
 }
 
 ];

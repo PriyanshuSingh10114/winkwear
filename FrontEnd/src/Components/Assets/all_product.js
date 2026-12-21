@@ -123,45 +123,45 @@ let all_product = [
   },
   {
     id: 15,
-    name: "Vintage Retro Sweater",
+    name: "Charcoal Colorblock Graphic Hoodie",
     category: "women",
-    type: "sweater",
+    type: "hoodie",
     season: "winter",
-    style: "casual",
+    style: "streetwear",
     occasion: "daily",
     image: p3_img,
-    new_price: 899,
-    old_price: 1749,
+    new_price: 1199,
+    old_price: 2199,
     description:
-      "This vintage-inspired sweater blends classic charm with modern comfort. Crafted from warm knit fabric to protect against cold weather. Designed with a relaxed fit for easy layering. The retro design adds character to everyday winter outfits. Ideal for daily wear, travel, or casual outings. Soft texture ensures comfort throughout the day. Durable knit construction retains shape after multiple washes. Pairs well with jeans, skirts, or trousers. A cozy staple for winter wardrobes."
+      "A charcoal and black colorblock pullover hoodie with graphic chest and sleeve lettering, drawstring hood, and front kangaroo pocket. Designed with a relaxed fit for everyday streetwear layering."
   },
   {
     id: 16,
-    name: "Designer Silk Blouse",
+    name: "Black Tropical Vibes Oversized Tee",
     category: "women",
-    type: "blouse",
-    season: "all-season",
-    style: "formal",
-    occasion: "office",
+    type: "t-shirt",
+    season: "summer",
+    style: "casual",
+    occasion: "daily",
     image: p4_img,
-    new_price: 1499,
-    old_price: 2749,
+    new_price: 599,
+    old_price: 1099,
     description:
-      "This designer silk blouse offers a premium feel with a polished appearance. Crafted from smooth, high-quality silk fabric for a luxurious touch. Designed to provide a clean and elegant silhouette. Ideal for office wear and professional settings. Lightweight fabric ensures comfort throughout long workdays. The refined finish elevates formal outfits effortlessly. Easy to pair with tailored pants or skirts. Retains color and texture after repeated wear. A must-have for sophisticated formal wardrobes."
+      "An oversized black short-sleeve t-shirt featuring a bold floral-filled Tropical Vibes graphic print. Relaxed silhouette for effortless warm-weather casual outfits."
   },
   {
     id: 17,
-    name: "Summer Beach Cover-up",
+    name: "Mint Graphic Crewneck Sweatshirt",
     category: "women",
-    type: "cover-up",
-    season: "summer",
-    style: "casual",
-    occasion: "vacation",
+    type: "sweatshirt",
+    season: "winter",
+    style: "streetwear",
+    occasion: "daily",
     image: p5_img,
-    new_price: 849,
+    new_price: 899,
     old_price: 1649,
     description:
-      "This summer beach cover-up is designed for relaxed vacation styling. Made from lightweight and breathable fabric for hot weather comfort. Allows easy layering over swimwear. The loose fit provides freedom of movement and airflow. Perfect for beach walks, poolside lounging, or resort stays. Dries quickly and feels soft against the skin. Simple design enhances effortless summer fashion. Easy to pack and travel-friendly. A practical essential for sunny getaways."
+      "A relaxed-fit mint green crewneck sweatshirt featuring all-over black line-art and Japanese typography graphics with ribbed cuffs and hem. Easy to pair with black denim or joggers for casual streetwear."
   },
   {
     id: 44,
@@ -249,9 +249,9 @@ let all_product = [
   },
   {
     id: 50,
-    name: "Knit Cardigan Sweater",
+    name: "Blush Pink Ribbed Knit Sweater",
     category: "women",
-    type: "cardigan",
+    type: "sweater",
     season: "winter",
     style: "casual",
     occasion: "daily",
@@ -259,7 +259,7 @@ let all_product = [
     new_price: 1099,
     old_price: 2199,
     description:
-      "This knit cardigan sweater offers warmth with everyday comfort. Crafted from soft knit fabric for cozy layering. Designed with a relaxed silhouette for casual wear. Ideal for winter mornings and cool evenings. Easy to layer over tops or dresses. Breathable knit prevents overheating. Durable stitching ensures long-term use. Retains softness after repeated washes. A winter layering essential."
+      "A soft blush pink ribbed knit cropped sweater with a wide neckline, ideal for casual layering over camisoles and pairing with pleated skirts or high-waisted bottoms."
   },
   {
     id: 51,
@@ -277,17 +277,17 @@ let all_product = [
   },
   {
     id: 52,
-    name: "Denim Shorts",
+    name: "Blue Denim Wide-Leg Overalls",
     category: "women",
-    type: "shorts",
-    season: "summer",
+    type: "overalls",
+    season: "all-season",
     style: "casual",
     occasion: "daily",
     image: img10,
-    new_price: 799,
-    old_price: 1549,
+    new_price: 1299,
+    old_price: 1999,
     description:
-      "These denim shorts are designed for comfort and durability. Made from sturdy denim fabric for long-lasting wear. Ideal for summer days and casual outings. Relaxed fit ensures ease of movement. Lightweight construction prevents discomfort in heat. Easy to style with t-shirts or tops. Maintains shape after repeated use. Suitable for travel and daily wear. A summer essential for casual wardrobes."
+      "Full-length blue denim overalls featuring a relaxed wide-leg silhouette, front chest pocket, and adjustable shoulder straps. Easy to layer over tops and tees for casual everyday wear."
   },
   {
     id: 53,
@@ -333,9 +333,9 @@ let all_product = [
   },
   {
     id: 56,
-    name: "Puffed Sleeve Blouse",
+    name: "Olive Knit Layering Midi Dress",
     category: "women",
-    type: "blouse",
+    type: "dress",
     season: "all-season",
     style: "casual",
     occasion: "daily",
@@ -343,7 +343,7 @@ let all_product = [
     new_price: 1099,
     old_price: 2199,
     description:
-      "This puffed sleeve blouse blends modern design with comfort. Crafted from soft fabric for all-day wear. Puffed sleeves add volume and elegance. Relaxed fit enhances everyday styling. Suitable for casual outings and daily wear. Easy to style with jeans or skirts. Breathable material ensures comfort year-round. Maintains shape after washing. A stylish everyday essential."
+      "A sleeveless olive knit midi dress with a scooped neckline and relaxed straight silhouette. Styled for easy layering over long-sleeve tops and paired seamlessly with boots for transitional weather."
   },
   {
     id: 57,
@@ -643,91 +643,91 @@ let all_product = [
       "This performance sports jacket is engineered for active use. Flexible fabric supports unrestricted movement. Breathable material enhances comfort. Suitable for training and casual wear. Lightweight design allows year-round use. Athletic fit improves mobility. Moisture-resistant finish adds durability. Easy to maintain and wash. A dependable sportswear essential."
   },
   {
-    "id": 321,
-    "name": "Formal Blazer Jacket",
-    "category": "men",
-    "type": "blazer",
-    "season": "winter",
-    "style": "formal",
-    "occasion": "office",
+    id: 321,
+    name: "Formal Blazer Jacket",
+    category: "men",
+    type: "blazer",
+    season: "winter",
+    style: "formal",
+    occasion: "office",
     image: img321,
-    "new_price": 110.0,
-    "old_price": 199.0,
+    new_price: 2399,
+    old_price: 2999,
     description:
     "This formal blazer jacket is tailored for a sharp and professional appearance. Crafted from premium winter-grade fabric to provide warmth without bulk. The structured silhouette enhances confidence and posture. Designed specifically for office wear and formal events. Smooth inner lining ensures comfort during long hours. Maintains a crisp look throughout the day. Pairs effortlessly with formal trousers and shirts. Durable stitching ensures long-lasting shape retention. A refined essential for modern professional wardrobes."
 
   },
   {
-    "id": 322,
-    "name": "Layered Winter Hoodie",
-    "category": "men",
-    "type": "hoodie",
-    "season": "winter",
-    "style": "casual",
-    "occasion": "daily",
+    id: 322,
+    name: "Layered Winter Hoodie",
+    category: "men",
+    type: "hoodie",
+    season: "winter",
+    style: "casual",
+    occasion: "daily",
     image: img322,
-    "new_price": 60.0,
-    "old_price": 115.0,
+    new_price: 1299,
+    old_price: 2549,
     description:
     "This layered winter hoodie is designed to deliver superior warmth and comfort. Constructed using insulated fabric suitable for cold weather. The layered design adds extra protection without feeling heavy. Relaxed fit allows easy movement throughout the day. Ideal for daily casual wear during winter. Soft inner lining feels gentle on the skin. Easy to style with jeans or joggers. Retains softness after repeated washes. A reliable hoodie for cold-weather comfort."
 
   },
   {
-    "id": 323,
-    "name": "Street Casual Pullover",
-    "category": "men",
-    "type": "sweatshirt",
-    "season": "winter",
-    "style": "streetwear",
-    "occasion": "daily",
+    id: 323,
+    name: "Street Casual Pullover",
+    category: "men",
+    type: "sweatshirt",
+    season: "winter",
+    style: "streetwear",
+    occasion: "daily",
     image: img323,
-    "new_price": 48.0,
-    "old_price": 89.0,
+    new_price: 1099,
+    old_price: 1999,
     description:
     "This street casual pullover blends urban style with everyday comfort. Made from warm fabric to handle winter temperatures. Designed with a relaxed fit for streetwear appeal. Ideal for daily wear and casual outings. Breathable construction prevents overheating indoors. Soft texture ensures long-lasting comfort. Easy to layer under jackets or coats. Maintains shape after frequent use. A versatile piece for modern street fashion."
 
   },
   {
-    "id": 324,
-    "name": "Daily Wear Cotton Shirt",
-    "category": "men",
-    "type": "shirt",
-    "season": "all-season",
-    "style": "casual",
-    "occasion": "daily",
+    id: 324,
+    name: "Daily Wear Cotton Shirt",
+    category: "men",
+    type: "shirt",
+    season: "all-season",
+    style: "casual",
+    occasion: "daily",
     image: img324,
-    "new_price": 40.0,
-    "old_price": 75.0,
+    new_price: 899,
+    old_price: 1699,
     description:
     "This daily wear cotton shirt is crafted for all-season comfort. Made from breathable cotton fabric for easy everyday use. Designed with a relaxed yet neat silhouette. Suitable for casual outings, travel, and daily routines. Lightweight construction ensures comfort in warm and cool weather. Easy to pair with jeans or trousers. Soft fabric feels gentle on the skin. Maintains color and fit after washing. A dependable everyday wardrobe staple."
 
   },
   {
-    "id": 325,
-    "name": "Premium Winter Jacket",
-    "category": "men",
-    "type": "jacket",
-    "season": "winter",
-    "style": "formal",
-    "occasion": "party",
+    id: 325,
+    name: "Premium Winter Jacket",
+    category: "men",
+    type: "jacket",
+    season: "winter",
+    style: "formal",
+    occasion: "party",
     image: img325,
-    "new_price": 98.0,
-    "old_price": 179.0,
+    new_price: 2199,
+    old_price: 2999,
     description:
     "This premium winter jacket is designed for warmth with elevated style. Crafted using insulated materials for cold evenings. Structured design enhances formal and party-ready looks. Ideal for winter gatherings and special occasions. Comfortable inner lining allows extended wear. Durable outer layer protects against cold winds. Easy to style with formal and semi-formal outfits. Retains shape and finish over time. A statement jacket for winter elegance."
 
   },
   {
-    "id": 326,
-    "name": "Modern Street Fashion Jacket",
-    "category": "men",
-    "type": "jacket",
-    "season": "winter",
-    "style": "streetwear",
-    "occasion": "daily",
+    id: 326,
+    name: "Modern Street Fashion Jacket",
+    category: "men",
+    type: "jacket",
+    season: "winter",
+    style: "streetwear",
+    occasion: "daily",
     image: img326,
-    "new_price": 72.0,
-    "old_price": 139.0,
+    new_price: 1649,
+    old_price: 2999,
     description:
     "This modern street fashion jacket is built for everyday urban wear. Designed with contemporary streetwear aesthetics. Provides warmth suitable for winter conditions. Comfortable fit allows unrestricted movement. Ideal for daily outings and casual city life. Durable fabric supports long-term use. Easy to pair with sneakers and denim. Maintains texture after repeated wear. A bold addition to modern street wardrobes."
 
@@ -1144,59 +1144,59 @@ let all_product = [
 // womens new arrivals
 {
   id: 201,
-  name: "Urban Streetwear Jacket",
-  category: "women",
-  type: "jacket",
-  season: "winter",
-  style: "streetwear",
-  occasion: "daily",
-  image: img201,
-  new_price: 1449,
-  old_price: 2849,
-  description:
-    "This urban streetwear jacket is designed for modern winter fashion. Crafted from durable, insulated fabric to provide warmth in cold weather. The structured silhouette enhances contemporary street styling. Comfortable inner lining ensures ease of movement throughout the day. Ideal for daily wear and city outings. Breathable construction prevents overheating indoors. Easy to layer over hoodies and tops. Retains shape and color after repeated wear. A versatile essential for urban wardrobes."
-},
-{
-  id: 202,
-  name: "Golden Hour Knit Top",
-  category: "women",
-  type: "top",
-  season: "summer",
-  style: "casual",
-  occasion: "daily",
-  image: img202,
-  new_price: 1049,
-  old_price: 1949,
-  description:
-    "This lightweight knit top is crafted for relaxed summer comfort. Made from soft, breathable fabric that feels gentle on the skin. Designed with a comfortable fit for everyday wear. Ideal for casual outings and daily routines. Allows airflow to keep you cool during warm days. Easy to style with jeans or skirts. Maintains softness after multiple washes. Minimal design enhances versatility. A summer staple for effortless fashion."
-},
-{
-  id: 203,
-  name: "Night City Party Dress",
+  name: "Black Sheer Polka-Dot Maxi Dress",
   category: "women",
   type: "dress",
   season: "all-season",
   style: "partywear",
   occasion: "party",
-  image: img203,
-  new_price: 1599,
-  old_price: 2999,
+  image: img201,
+  new_price: 1449,
+  old_price: 2849,
   description:
-    "This sleek party dress is designed to make a bold evening statement. Crafted from premium fabric with a smooth finish. Flattering silhouette enhances confidence and elegance. Suitable for parties, events, and night celebrations. Comfortable fit allows extended wear. Easy to accessorize with heels and jewelry. Maintains structure throughout the evening. Designed for all-season use. A standout piece for special occasions."
+    "A long-sleeve black sheer polka-dot tulle maxi shirt dress with a belted waist and collared neckline. Designed for evening outings and standout layered styling."
+},
+{
+  id: 202,
+  name: "Black Double-Breasted Blazer",
+  category: "women",
+  type: "blazer",
+  season: "all-season",
+  style: "formal",
+  occasion: "office",
+  image: img202,
+  new_price: 1599,
+  old_price: 2799,
+  description:
+    "A tailored black double-breasted blazer with structured shoulders and classic lapel collar. Suitable for formal office dressing and elevated evening layering."
+},
+{
+  id: 203,
+  name: "Orange Fresh Daisy Graphic Tee",
+  category: "women",
+  type: "t-shirt",
+  season: "summer",
+  style: "casual",
+  occasion: "daily",
+  image: img203,
+  new_price: 599,
+  old_price: 1099,
+  description:
+    "An oversized orange short-sleeve crewneck t-shirt featuring a playful daisy graphic print. Relaxed everyday silhouette ideal for casual warm-weather outfits."
 },
 {
   id: 204,
-  name: "Everyday Autumn Cardigan",
+  name: "Black Cropped Ribbed Knit Sweater",
   category: "women",
-  type: "cardigan",
+  type: "sweater",
   season: "winter",
   style: "casual",
   occasion: "daily",
   image: img204,
-  new_price: 1299,
-  old_price: 2399,
+  new_price: 1199,
+  old_price: 2199,
   description:
-    "This everyday cardigan is designed for warmth and comfort during winter. Crafted from soft knit fabric suitable for layering. Relaxed fit ensures ease of movement. Ideal for daily wear and casual outings. Provides warmth without feeling heavy. Breathable material supports long wear. Easy to style over tops and dresses. Retains softness after washing. A cozy winter essential."
+    "A black cropped ribbed-knit pullover sweater with long sleeves and a relaxed boxy fit. Easy to pair with mini skirts or high-waisted trousers for cool-weather styling."
 },
 {
   id: 205,
@@ -1210,105 +1210,105 @@ let all_product = [
   new_price: 1149,
   old_price: 2199,
   description:
-    "This cozy-fit sweater is designed for everyday winter comfort. Made from warm, soft fabric to protect against cold weather. Relaxed silhouette ensures easy layering. Ideal for daily wear and casual outings. Breathable knit prevents overheating indoors. Soft texture feels gentle on the skin. Easy to pair with jeans or trousers. Maintains shape after repeated use. A reliable winter staple."
+    "A relaxed-fit black mock-neck sweater offering soft everyday warmth and clean minimalist styling for cooler days."
 },
 {
   id: 206,
-  name: "Minimal Aesthetic Top",
+  name: "Cream Floral Puff-Sleeve Mini Dress",
   category: "women",
-  type: "top",
-  season: "all-season",
+  type: "dress",
+  season: "summer",
   style: "casual",
   occasion: "daily",
   image: img206,
-  new_price: 999,
-  old_price: 1849,
+  new_price: 1299,
+  old_price: 2299,
   description:
-    "This minimal aesthetic top is crafted for versatile everyday styling. Designed with a clean silhouette for modern looks. Soft fabric ensures comfort throughout the day. Suitable for all-season wear. Easy to style for casual and semi-casual outfits. Lightweight construction supports long wear. Maintains color and texture over time. Simple design enhances wardrobe flexibility. A timeless everyday essential."
+    "A cream square-neck mini dress with puff sleeves and colorful all-over floral motif prints. Designed for daytime outings and warm-weather casual wear."
 },
 {
   id: 207,
-  name: "Magnificent Fashion Coat",
+  name: "Black Asymmetrical Button Shirt Dress",
   category: "women",
-  type: "coat",
-  season: "winter",
-  style: "formal",
-  occasion: "party",
-  image: img207,
-  new_price: 2099,
-  old_price: 2999,
-  description:
-    "This fashion-forward coat is designed for elegance and warmth. Crafted from premium winter fabric for insulation. Structured design enhances formal styling. Ideal for parties and special occasions. Comfortable inner lining allows extended wear. Protects against cold weather effectively. Easy to layer over dresses and outfits. Maintains shape and finish over time. A statement winter coat."
-},
-{
-  id: 208,
-  name: "Business Formal Suit",
-  category: "women",
-  type: "suit",
+  type: "dress",
   season: "all-season",
   style: "formal",
   occasion: "office",
-  image: img208,
-  new_price: 2649,
+  image: img207,
+  new_price: 1699,
   old_price: 2999,
   description:
-    "This business formal suit is tailored for professional excellence. Crafted from premium fabric for a polished look. Designed with a structured fit for office wear. Comfortable construction supports long workdays. Suitable for meetings and formal environments. Enhances confidence with its refined silhouette. Easy to style with formal footwear. Maintains crisp appearance after use. A professional wardrobe essential."
+    "A sleek black collared long-sleeve shirt dress featuring an asymmetrical diagonal button-front placket. Modern structured look for smart-casual and evening settings."
+},
+{
+  id: 208,
+  name: "Blue Striped Graphic Crop Tee",
+  category: "women",
+  type: "t-shirt",
+  season: "summer",
+  style: "casual",
+  occasion: "daily",
+  image: img208,
+  new_price: 649,
+  old_price: 1199,
+  description:
+    "A dusty blue cropped short-sleeve t-shirt with white horizontal stripes and retro graphic print across the front. Relaxed fit for casual everyday wear."
 },
 {
   id: 209,
-  name: "Outdoor Street Fashion Jacket",
+  name: "Tropical Leaf Belted Shirt Dress",
   category: "women",
-  type: "jacket",
-  season: "winter",
-  style: "streetwear",
-  occasion: "daily",
+  type: "dress",
+  season: "summer",
+  style: "casual",
+  occasion: "vacation",
   image: img209,
   new_price: 1349,
-  old_price: 2649,
+  old_price: 2499,
   description:
-    "This outdoor street fashion jacket blends comfort with urban design. Crafted for winter weather protection. Durable fabric shields against cold winds. Relaxed fit allows easy movement. Ideal for daily wear and outdoor activities. Breathable lining ensures comfort. Easy to style with casual outfits. Maintains structure after repeated wear. A versatile streetwear essential."
+    "A short-sleeve button-front midi shirt dress in a vibrant tropical leaf print with a matching tie waist belt. Great for daytime outings and vacations."
 },
 {
   id: 210,
-  name: "Elegant High-Fashion Dress",
+  name: "Black Wrap Tie Midi Dress",
   category: "women",
   type: "dress",
   season: "all-season",
   style: "partywear",
   occasion: "party",
   image: img210,
-  new_price: 1949,
+  new_price: 1799,
   old_price: 2999,
   description:
-    "This high-fashion dress is designed for glamorous occasions. Crafted from premium fabric with elegant detailing. Flattering fit enhances body contours. Ideal for parties and premium events. Comfortable construction allows extended wear. Easy to accessorize for a complete look. Maintains elegance throughout the event. Suitable for all seasons. A standout piece for luxury fashion."
+    "A black kimono-style wrap midi dress featuring wide three-quarter sleeves and minimalist side tie closures for effortless evening elegance."
 },
 {
   id: 211,
-  name: "Boho Pisces Aesthetic Wear",
+  name: "Black Puff-Sleeve Mini Dress",
   category: "women",
   type: "dress",
-  season: "summer",
-  style: "ethnic",
-  occasion: "festive",
+  season: "all-season",
+  style: "partywear",
+  occasion: "party",
   image: img211,
-  new_price: 1199,
-  old_price: 2199,
+  new_price: 1399,
+  old_price: 2499,
   description:
-    "This boho-inspired outfit is designed for festive summer styling. Crafted from lightweight fabric for breathability. Ethnic detailing adds artistic charm. Comfortable fit allows easy movement. Ideal for festivals and special occasions. Soft texture feels gentle on the skin. Easy to style with accessories. Maintains vibrancy after washing. A unique festive wardrobe addition."
+    "A black V-neck mini dress with dramatic puff sleeves and a gathered waist silhouette, finished with a subtle sheen for evening and party occasions."
 },
 {
   id: 212,
-  name: "Sunglasses Summer Outfit",
+  name: "Plum Glossy Trench Coat",
   category: "women",
-  type: "outfit",
-  season: "summer",
-  style: "casual",
+  type: "coat",
+  season: "winter",
+  style: "streetwear",
   occasion: "daily",
   image: img212,
-  new_price: 1299,
-  old_price: 2549,
+  new_price: 1999,
+  old_price: 2999,
   description:
-    "This summer outfit is crafted for effortless daily comfort. Made from breathable fabric to keep you cool. Designed for relaxed casual styling. Comfortable fit supports everyday wear. Ideal for warm-weather outings. Lightweight construction prevents discomfort. Easy to pair with accessories. Maintains softness after washing. A fresh and stylish summer essential."
+    "A deep plum button-front trench coat with a glossy textured finish and classic collar, styled for statement outerwear layering."
 }
 
 ];
