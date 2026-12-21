@@ -114,7 +114,7 @@ const LoginSignup = () => {
         );
         navigate(redirectTarget, { replace: true });
       } else {
-        setErrorMsg(data.message || "Invalid email or password.");
+        setErrorMsg(data.message || data.errors || "Invalid email or password.");
       }
     } catch {
       setErrorMsg("Unable to connect to server. Please try again later.");
@@ -162,7 +162,7 @@ const LoginSignup = () => {
         );
         navigate(redirectTarget, { replace: true });
       } else {
-        setErrorMsg(data.message || "Signup failed. Please check your details.");
+        setErrorMsg(data.message || data.errors || "Signup failed. Please check your details.");
       }
     } catch {
       setErrorMsg("Unable to connect to server. Please try again later.");

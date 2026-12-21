@@ -37,6 +37,15 @@ const addProduct = async (productData = {}) => {
     throw err;
   }
 
+  if (productData.stock !== undefined) {
+    const stock = Number(productData.stock);
+    if (!Number.isInteger(stock) || stock < 0) {
+      const err = new Error("Valid non-negative stock quantity is required.");
+      err.status = 400;
+      throw err;
+    }
+  }
+
   const lastProduct = await Product.findOne({})
     .sort({ id: -1 })
     .select("id")
@@ -52,6 +61,9 @@ const addProduct = async (productData = {}) => {
   });
   safeData.name = productData.name.trim();
   safeData.new_price = newPrice;
+  if (productData.stock !== undefined) {
+    safeData.stock = Number(productData.stock);
+  }
   if (productData.old_price !== undefined && productData.old_price !== "") {
     const oldPrice = Number(productData.old_price);
     if (Number.isFinite(oldPrice) && oldPrice >= 0) {

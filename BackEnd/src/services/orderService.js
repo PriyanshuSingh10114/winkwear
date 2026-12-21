@@ -124,32 +124,73 @@ const placeOrder = async (userId, orderData = {}) => {
     return duplicate._id;
   }
 
-  const newOrder = new Order({
-    userId,
-    items: detailedItems,
-    address: {
-      name: String(name).trim().slice(0, 100),
-      phone: String(address.phone || "").trim().slice(0, 20),
-      street: cleanStreet.slice(0, 200),
-      city: String(address.city || "").trim().slice(0, 100),
-      state: String(address.state || "").trim().slice(0, 100),
-      pincode: cleanPincode,
-      country: String(address.country || "India").trim().slice(0, 80),
-    },
-    subtotal: totals.subtotal,
-    discount: totals.discount,
-    shipping: totals.shipping,
-    total: totals.total,
-    currency: "INR",
-    promoCode: totals.appliedCode,
-    paymentMethod: allowedPaymentMethod,
-    paymentProvider: "cod",
-    paymentStatus: "pending",
-    status: "Placed",
-    tracking: [{ step: "Order Placed", date: new Date() }],
-  });
+  // Atomically reserve inventory for products managed in MongoDB (rollback on failure)
+  const reservedItems = [];
+  try {
+    for (const item of detailedItems) {
+      if (!dbProductMap.has(item.productId)) continue;
+      const reserved = await Product.findOneAndUpdate(
+        {
+          id: item.productId,
+          available: { $ne: false },
+          stock: { $gte: item.quantity },
+        },
+        { $inc: { stock: -item.quantity } },
+        { new: true }
+      ).lean();
 
-  await newOrder.save();
+      if (!reserved) {
+        throw createHttpError(409, `Insufficient stock for product #${item.productId}`);
+      }
+      reservedItems.push(item);
+    }
+  } catch (error) {
+    for (const item of reservedItems) {
+      await Product.updateOne(
+        { id: item.productId },
+        { $inc: { stock: item.quantity } }
+      );
+    }
+    throw error;
+  }
+
+  let newOrder;
+  try {
+    newOrder = new Order({
+      userId,
+      items: detailedItems,
+      address: {
+        name: String(name).trim().slice(0, 100),
+        phone: String(address.phone || "").trim().slice(0, 20),
+        street: cleanStreet.slice(0, 200),
+        city: String(address.city || "").trim().slice(0, 100),
+        state: String(address.state || "").trim().slice(0, 100),
+        pincode: cleanPincode,
+        country: String(address.country || "India").trim().slice(0, 80),
+      },
+      subtotal: totals.subtotal,
+      discount: totals.discount,
+      shipping: totals.shipping,
+      total: totals.total,
+      currency: "INR",
+      promoCode: totals.appliedCode,
+      paymentMethod: allowedPaymentMethod,
+      paymentProvider: "cod",
+      paymentStatus: "pending",
+      status: "Placed",
+      tracking: [{ step: "Order Placed", date: new Date() }],
+    });
+
+    await newOrder.save();
+  } catch (error) {
+    for (const item of reservedItems) {
+      await Product.updateOne(
+        { id: item.productId },
+        { $inc: { stock: item.quantity } }
+      );
+    }
+    throw error;
+  }
 
   const itemsHtml = detailedItems
     .map(
@@ -247,6 +288,14 @@ const cancelOrder = async (userId, orderId) => {
   });
 
   await order.save();
+  await Promise.all(
+    order.items.map((item) =>
+      Product.updateOne(
+        { id: item.productId },
+        { $inc: { stock: item.quantity } }
+      )
+    )
+  );
   return true;
 };
 
