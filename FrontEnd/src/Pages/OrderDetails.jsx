@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import apiClient, { clearAuthSession, getAuthToken } from "../services/api";
 import { toast } from "react-toastify";
 import { formatPrice } from "../utils/formatPrice";
 import "./CSS/OrderDetails.css";
@@ -17,7 +17,7 @@ const OrderDetails = () => {
 
   /* ================= FETCH ORDER ================= */
   useEffect(() => {
-    const token = localStorage.getItem("auth-token");
+    const token = getAuthToken();
     if (!token) {
       toast.error("Please log in to view this order.");
       navigate("/login", { state: { from: `/orders/${orderId}` }, replace: true });
@@ -26,20 +26,11 @@ const OrderDetails = () => {
 
     const fetchOrder = async () => {
       try {
-        const res = await axios.get(
-          `${import.meta.env.VITE_API_BACKEND_URL}/api/orders/${orderId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "auth-token": token,
-            },
-          }
-        );
+        const res = await apiClient.get(`/api/orders/${orderId}`);
         setOrder(res.data);
       } catch (err) {
         if (err.response?.status === 401) {
-          localStorage.removeItem("auth-token");
-          localStorage.removeItem("user");
+          clearAuthSession();
           toast.error("Your session has expired. Please log in again.");
           navigate("/login", { state: { from: `/orders/${orderId}` }, replace: true });
           return;
@@ -59,17 +50,7 @@ const OrderDetails = () => {
 
     try {
       setCancelLoading(true);
-      const token = localStorage.getItem("auth-token");
-      await axios.put(
-        `${import.meta.env.VITE_API_BACKEND_URL}/api/orders/cancel/${orderId}`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "auth-token": token,
-          },
-        }
-      );
+      await apiClient.put(`/api/orders/cancel/${orderId}`, {});
 
       toast.success("Order cancelled successfully");
       navigate("/orders");

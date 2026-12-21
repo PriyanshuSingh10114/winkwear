@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import apiClient, { clearAuthSession, getAuthToken } from "../services/api";
 import { formatPrice } from "../utils/formatPrice";
 import "./CSS/Orders.css";
 import SEO from "../Components/SEO/SEO";
@@ -11,25 +11,19 @@ const Orders = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("auth-token");
+    const token = getAuthToken();
     if (!token) {
       setError("Please login to view your orders.");
       setLoading(false);
       return;
     }
 
-    axios
-      .get(`${import.meta.env.VITE_API_BACKEND_URL}/api/orders/myorders`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "auth-token": token,
-        },
-      })
+    apiClient
+      .get("/api/orders/myorders")
       .then((res) => setOrders(Array.isArray(res.data) ? res.data : []))
       .catch((err) => {
         if (err.response?.status === 401) {
-          localStorage.removeItem("auth-token");
-          localStorage.removeItem("user");
+          clearAuthSession();
           setError(
             err.response?.data?.message || "Your session has expired. Please log in again."
           );

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
+import apiClient, { buildApiUrl, clearAuthSession, getAuthToken } from "../services/api";
 import SEO from "../Components/SEO/SEO";
 import CheckoutSteps from "../Components/CheckoutSteps/CheckoutSteps";
 import { trackEvent } from "../utils/analytics";
@@ -72,9 +73,8 @@ const PlaceOrder = () => {
 
   /* ================= FETCH PAYMENT CAPABILITIES ================= */
   useEffect(() => {
-    const apiBase = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/+$/, "");
-    axios
-      .get(`${apiBase}/api/payments/config`, { timeout: 5000 })
+    apiClient
+      .get("/api/payments/config", { timeout: 5000 })
       .then((res) => {
         if (res.data?.success) {
           setPaymentConfig({
@@ -109,8 +109,7 @@ const PlaceOrder = () => {
 
     try {
       setPincodeLoading(true);
-      const apiBase = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/+$/, "");
-      const res = await axios.get(`${apiBase}/api/pincode/${value}`, { timeout: 6000 });
+      const res = await axios.get(buildApiUrl(`/api/pincode/${value}`), { timeout: 6000 });
 
       if (res.data.success) {
         setFormData((prev) => ({
@@ -165,7 +164,7 @@ const PlaceOrder = () => {
   const handlePlaceOrder = async () => {
     if (submitLockRef.current || isSubmitting) return;
 
-    const token = localStorage.getItem("auth-token");
+    const token = getAuthToken();
     if (!token) {
       toast.error("Please log in to place your order.", { position: "top-center" });
       navigate("/login", { state: { from: "/place-order" }, replace: true });
@@ -218,9 +217,8 @@ const PlaceOrder = () => {
       setIsSubmitting(true);
       trackEvent("checkout_initiated", { total: orderSummary.total, method: "COD" });
 
-      const apiBase = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/+$/, "");
-      const res = await axios.post(
-        `${apiBase}/api/orders/placeorder`,
+      const res = await apiClient.post(
+        "/api/orders/placeorder",
         {
           email: formData.email.trim(),
           name: `${formData.firstName} ${formData.lastName}`.trim(),
@@ -241,13 +239,6 @@ const PlaceOrder = () => {
             pincode: formData.zipCode.trim(),
             country: formData.country.trim() || "India",
           },
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "auth-token": token,
-          },
-          timeout: 15000,
         }
       );
 
@@ -275,8 +266,7 @@ const PlaceOrder = () => {
         error.response?.data?.message || error.response?.data?.errors;
 
       if (status === 401) {
-        localStorage.removeItem("auth-token");
-        localStorage.removeItem("user");
+        clearAuthSession();
         toast.error(
           serverMessage || "Your session has expired. Please log in again to complete your order.",
           { position: "top-center" }
