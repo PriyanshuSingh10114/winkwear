@@ -18,6 +18,10 @@ const TeamMemberCard = ({ member }) => {
             src={member.photo}
             alt={member.photoAlt || `${member.name} portrait`}
             className="team-card-photo"
+            style={{
+              objectPosition: member.photoPosition || "center top",
+              ...(member.photoStyle || {}),
+            }}
             loading="lazy"
             decoding="async"
           />
