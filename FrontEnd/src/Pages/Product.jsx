@@ -155,7 +155,7 @@ const Product = () => {
       <Breadcrums product={product} />
       <ProductDisplay product={product} />
       <DescriptionBox product={product} />
-      <RelatedProducts category={product.category} />
+      <RelatedProducts category={product.category} currentProductId={product.id} />
       <RecentlyViewed items={recentItems} />
     </div>
   );

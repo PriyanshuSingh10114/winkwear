@@ -38,11 +38,12 @@
 /* Grid Layout System */
 .collections {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: 48px;
-    gap: 32px;
+    gap: 28px;
     width: 100%;
     max-width: 1440px;
+    align-items: stretch;
     box-sizing: border-box;
 }
 
@@ -53,8 +54,8 @@
         padding: 0 20px;
     }
     .collections {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
         margin-top: 36px;
     }
 }

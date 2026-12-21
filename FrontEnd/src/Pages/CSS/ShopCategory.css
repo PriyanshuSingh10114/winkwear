@@ -74,8 +74,9 @@
 .shopcategory-products {
   margin: 24px 40px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
 /* Tablet Layout (769px – 1024px) */

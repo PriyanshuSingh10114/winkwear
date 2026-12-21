@@ -80,7 +80,7 @@ const Item = (props) => {
           </button>
         </div>
 
-        <p>
+        <p title={props.name}>
           <Link to={productUrl} onClick={() => window.scrollTo(0, 0)}>
             {props.name}
           </Link>
